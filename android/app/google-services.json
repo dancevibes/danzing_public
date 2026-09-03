@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "103598002455",
+    "project_id": "danzing-4ee46",
+    "storage_bucket": "danzing-4ee46.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:103598002455:android:4b654eb60e796492732752",
+        "android_client_info": {
+          "package_name": "com.mycompany.danzing"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCT4oJ0cPwwPLqZ9qMzwqPicuxCpQ6QRM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

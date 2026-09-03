@@ -1,0 +1,9 @@
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+android/.gradle/
+android/local.properties
+ios/Flutter/ephemeral/
+firebase/*/node_modules/
+firebase/*/npm-debug.log*

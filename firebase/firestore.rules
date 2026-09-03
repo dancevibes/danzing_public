@@ -1,0 +1,143 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userRef() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function isTeamAdmin(teamRef) {
+      return signedIn() &&
+        (get(userRef()).data.isAdmin == true ||
+         get(userRef()).data.userRole == 'admin') &&
+        get(userRef()).data.teamRef == teamRef;
+    }
+
+    match /users/{document} {
+      allow create: if signedIn() &&
+        request.auth.uid == document &&
+        request.resource.data.isAdmin != true &&
+        request.resource.data.userRole != 'admin' &&
+        request.resource.data.teamRef == null;
+      allow read: if signedIn() &&
+        (request.auth.uid == document ||
+         (resource.data.teamRef != null &&
+          resource.data.teamRef == get(userRef()).data.teamRef));
+      allow update: if signedIn() &&
+        (request.auth.uid == document &&
+         request.resource.data.userRole == resource.data.userRole &&
+         request.resource.data.isAdmin == resource.data.isAdmin &&
+         request.resource.data.teamRef == resource.data.teamRef ||
+         isTeamAdmin(resource.data.teamRef));
+      allow delete: if false;
+    }
+
+    match /teams/{document} {
+      allow create: if signedIn() &&
+        (request.resource.data.adminRef == userRef() ||
+         request.resource.data.studioOwnerRef == userRef());
+      allow read: if signedIn() &&
+        (resource.data.adminRef == userRef() ||
+         resource.data.studioOwnerRef == userRef() ||
+         userRef() in resource.data.adminUsers ||
+         get(userRef()).data.teamRef == resource.id);
+      allow update: if signedIn() &&
+        (resource.data.adminRef == userRef() ||
+         resource.data.studioOwnerRef == userRef() ||
+         userRef() in resource.data.adminUsers);
+      allow delete: if false;
+    }
+
+    match /routines/{document} {
+      allow create: if signedIn() &&
+        (request.resource.data.createdBy == userRef() ||
+         isTeamAdmin(request.resource.data.teamRef));
+      allow read: if signedIn() &&
+        (resource.data.createdBy == userRef() ||
+         userRef() in resource.data.invitedUsers ||
+         isTeamAdmin(resource.data.teamRef));
+      allow update: if signedIn() &&
+        (resource.data.createdBy == userRef() ||
+         isTeamAdmin(resource.data.teamRef));
+      allow delete: if false;
+    }
+
+    match /corrections/{document} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    match /FeedbackSession/{document} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    match /CorrectionItem/{document} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    match /files/{document} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    match /feedback/{document} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    match /checklistItems/{document} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    match /notes/{document} {
+      allow create: if request.auth != null;
+      allow read: if resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow write: if request.auth != null;
+      allow delete: if resource.data.userRef == /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    match /users/{parent}/timelineEvents/{document} {
+      allow create: if request.auth.uid == parent;
+      allow read: if request.auth.uid == parent;
+      allow write: if request.auth.uid == parent;
+      allow delete: if request.auth.uid == parent;
+    }
+
+    match /users/{parent}/checklists/{document} {
+      allow create: if request.auth.uid == parent;
+      allow read: if request.auth.uid == parent;
+      allow write: if request.auth.uid == parent;
+      allow delete: if request.auth.uid == parent;
+    }
+
+    match /costumes/{document} {
+      allow create: if signedIn();
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /ff_user_push_notifications/{id} {
+      allow read, update, delete: if false;
+      allow create: if /databases/$(database)/documents/users/$(request.auth.uid) == request.resource.data.sender;
+    }
+  }
+}
