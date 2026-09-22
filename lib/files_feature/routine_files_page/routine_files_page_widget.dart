@@ -11,6 +11,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/components/global_list_controls/global_list_controls.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:math';
 import 'dart:ui';
@@ -53,6 +54,8 @@ class RoutineFilesPageWidget extends StatefulWidget {
 class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
     with TickerProviderStateMixin {
   late RoutineFilesPageModel _model;
+  final _listSearchController = TextEditingController();
+  GlobalListSort _listSort = GlobalListSort.latest;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -95,6 +98,7 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
 
   @override
   void dispose() {
+    _listSearchController.dispose();
     _model.dispose();
 
     super.dispose();
@@ -322,8 +326,7 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                               true),
                                                       child: Text('Yes'),
                                                     ),
-                                                  ],
-                                                );
+                                                  );
                                               },
                                             ) ??
                                             false;
@@ -550,15 +553,33 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                             );
                           }
                           List<FilesRecord> listViewFilesRecordList =
-                              snapshot.data!;
+                              filterAndSortList(
+                                items: snapshot.data!,
+                                query: _listSearchController.text,
+                                searchableText: (file) =>
+                                    '${file.fileName} ${file.musicName}',
+                                date: (file) => file.createdAt,
+                                sort: _listSort,
+                              );
 
-                          return ListView.separated(
-                            padding: EdgeInsets.zero,
-                            shrinkWrap: true,
-                            scrollDirection: Axis.vertical,
-                            itemCount: listViewFilesRecordList.length,
-                            separatorBuilder: (_, __) => SizedBox(height: 5.0),
-                            itemBuilder: (context, listViewIndex) {
+                          return Column(
+                            children: [
+                              GlobalListControls(
+                                controller: _listSearchController,
+                                sort: _listSort,
+                                hintText: 'Search files...',
+                                onQueryChanged: (_) => safeSetState(() {}),
+                                onSortChanged: (value) =>
+                                    safeSetState(() => _listSort = value),
+                              ),
+                              ListView.separated(
+                                padding: EdgeInsets.zero,
+                                shrinkWrap: true,
+                                scrollDirection: Axis.vertical,
+                                itemCount: listViewFilesRecordList.length,
+                                separatorBuilder: (_, __) =>
+                                    SizedBox(height: 5.0),
+                                itemBuilder: (context, listViewIndex) {
                               final listViewFilesRecord =
                                   listViewFilesRecordList[listViewIndex];
                               return Column(
@@ -663,10 +684,10 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                               .reference,
                                                       isClass:
                                                           containerRoutinesRecord
-                                                              .isClass,
+                                                                  .isClass,
                                                     ),
                                                   ),
-                                                );
+                                              );
                                               },
                                             );
                                           } else {
@@ -882,8 +903,7 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                                   ),
                                                               ],
                                                             ),
-                                                          ],
-                                                        );
+                                                          );
                                                       },
                                                     ),
                                                     AutoSizeText(

@@ -626,9 +626,7 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                                             .isClass !=
                                                         true) &&
                                                     (_model.selectedSubFolder ==
-                                                            null ||
-                                                        _model.selectedSubFolder ==
-                                                            '')))
+                                                        '')))
                                             ? null
                                             : () async {
                                                 var filesRecordReference =

@@ -3,6 +3,7 @@ import '/backend/backend.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
 import '/components/loading_overlay/loading_overlay_widget.dart';
 import '/components/routines_empty_state/routines_empty_state_widget.dart';
+import '/components/global_list_controls/global_list_controls.dart';
 import '/corrections_feature/add_correction_item/add_correction_item_widget.dart';
 import '/corrections_feature/dancer_names/dancer_names_widget.dart';
 import '/corrections_feature/edit_correction_item/edit_correction_item_widget.dart';
@@ -51,6 +52,8 @@ class ViewCorrectionItemsPageWidget extends StatefulWidget {
 class _ViewCorrectionItemsPageWidgetState
     extends State<ViewCorrectionItemsPageWidget> with TickerProviderStateMixin {
   late ViewCorrectionItemsPageModel _model;
+  final _listSearchController = TextEditingController();
+  GlobalListSort _listSort = GlobalListSort.latest;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -81,6 +84,7 @@ class _ViewCorrectionItemsPageWidgetState
 
   @override
   void dispose() {
+    _listSearchController.dispose();
     _model.dispose();
 
     super.dispose();
@@ -530,7 +534,14 @@ class _ViewCorrectionItemsPageWidgetState
                                         }
                                         List<CorrectionItemRecord>
                                             listViewCorrectionItemRecordList =
-                                            snapshot.data!;
+                                            filterAndSortList(
+                                          items: snapshot.data!,
+                                          query: _listSearchController.text,
+                                          searchableText: (item) =>
+                                              '${item.correctionText} ${item.taggedNames.join(' ')}',
+                                          date: (item) => item.createdTime,
+                                          sort: _listSort,
+                                        );
                                         if (listViewCorrectionItemRecordList
                                             .isEmpty) {
                                           return Center(
@@ -542,629 +553,636 @@ class _ViewCorrectionItemsPageWidgetState
                                           );
                                         }
 
-                                        return ListView.separated(
-                                          padding: EdgeInsets.zero,
-                                          shrinkWrap: true,
-                                          scrollDirection: Axis.vertical,
-                                          itemCount:
-                                              listViewCorrectionItemRecordList
-                                                  .length,
-                                          separatorBuilder: (_, __) =>
-                                              SizedBox(height: 5.0),
-                                          itemBuilder:
-                                              (context, listViewIndex) {
-                                            final listViewCorrectionItemRecord =
-                                                listViewCorrectionItemRecordList[
-                                                    listViewIndex];
-                                            return Column(
-                                              mainAxisSize: MainAxisSize.max,
-                                              children: [
-                                                Row(
+                                        return Column(
+                                          children: [
+                                            GlobalListControls(
+                                              controller: _listSearchController,
+                                              sort: _listSort,
+                                              hintText: 'Search corrections...',
+                                              onQueryChanged: (_) =>
+                                                  safeSetState(() {}),
+                                              onSortChanged: (value) =>
+                                                  safeSetState(
+                                                      () => _listSort = value),
+                                            ),
+                                            ListView.separated(
+                                              padding: EdgeInsets.zero,
+                                              shrinkWrap: true,
+                                              scrollDirection: Axis.vertical,
+                                              itemCount:
+                                                  listViewCorrectionItemRecordList
+                                                      .length,
+                                              separatorBuilder: (_, __) =>
+                                                  SizedBox(height: 5.0),
+                                              itemBuilder:
+                                                  (context, listViewIndex) {
+                                                final listViewCorrectionItemRecord =
+                                                    listViewCorrectionItemRecordList[
+                                                        listViewIndex];
+                                                return Column(
                                                   mainAxisSize:
                                                       MainAxisSize.max,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.center,
                                                   children: [
-                                                    if (listViewCorrectionItemRecord
-                                                                .audioUrl !=
-                                                            null &&
-                                                        listViewCorrectionItemRecord
-                                                                .audioUrl !=
-                                                            '')
-                                                      Builder(
-                                                        builder: (context) =>
-                                                            FlutterFlowIconButton(
-                                                          borderRadius: 8.0,
-                                                          buttonSize: 30.0,
-                                                          fillColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .primary,
-                                                          icon: Icon(
-                                                            Icons
-                                                                .play_arrow_rounded,
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
-                                                            size: 15.0,
-                                                          ),
-                                                          onPressed: () async {
-                                                            await showDialog(
-                                                              context: context,
-                                                              builder:
-                                                                  (dialogContext) {
-                                                                return Dialog(
-                                                                  elevation: 0,
-                                                                  insetPadding:
-                                                                      EdgeInsets
-                                                                          .zero,
-                                                                  backgroundColor:
-                                                                      Colors
-                                                                          .transparent,
-                                                                  alignment: AlignmentDirectional(
-                                                                          0.0,
-                                                                          0.0)
-                                                                      .resolve(
-                                                                          Directionality.of(
-                                                                              context)),
-                                                                  child:
-                                                                      GestureDetector(
-                                                                    onTap: () {
-                                                                      FocusScope.of(
-                                                                              dialogContext)
-                                                                          .unfocus();
-                                                                      FocusManager
-                                                                          .instance
-                                                                          .primaryFocus
-                                                                          ?.unfocus();
-                                                                    },
-                                                                    child:
-                                                                        PlayWidgetWidget(
-                                                                      startMs:
-                                                                          listViewCorrectionItemRecord
-                                                                              .startMs,
-                                                                      endMs: listViewCorrectionItemRecord
-                                                                          .endMs,
-                                                                      audioUrl:
-                                                                          listViewCorrectionItemRecord
-                                                                              .audioUrl,
-                                                                    ),
-                                                                  ),
+                                                    Row(
+                                                      mainAxisSize:
+                                                          MainAxisSize.max,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .center,
+                                                      children: [
+                                                        if (listViewCorrectionItemRecord
+                                                                    .audioUrl !=
+                                                                null &&
+                                                            listViewCorrectionItemRecord
+                                                                    .audioUrl !=
+                                                                '')
+                                                          Builder(
+                                                            builder: (context) =>
+                                                                FlutterFlowIconButton(
+                                                              borderRadius: 8.0,
+                                                              buttonSize: 30.0,
+                                                              fillColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primary,
+                                                              icon: Icon(
+                                                                Icons
+                                                                    .play_arrow_rounded,
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .secondaryBackground,
+                                                                size: 15.0,
+                                                              ),
+                                                              onPressed:
+                                                                  () async {
+                                                                await showDialog(
+                                                                  context:
+                                                                      context,
+                                                                  builder:
+                                                                      (dialogContext) {
+                                                                    return Dialog(
+                                                                      elevation:
+                                                                          0,
+                                                                      insetPadding:
+                                                                          EdgeInsets
+                                                                              .zero,
+                                                                      backgroundColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      alignment: AlignmentDirectional(
+                                                                              0.0,
+                                                                              0.0)
+                                                                          .resolve(
+                                                                              Directionality.of(context)),
+                                                                      child:
+                                                                          GestureDetector(
+                                                                        onTap:
+                                                                            () {
+                                                                          FocusScope.of(dialogContext)
+                                                                              .unfocus();
+                                                                          FocusManager
+                                                                              .instance
+                                                                              .primaryFocus
+                                                                              ?.unfocus();
+                                                                        },
+                                                                        child:
+                                                                            PlayWidgetWidget(
+                                                                          startMs:
+                                                                              listViewCorrectionItemRecord.startMs,
+                                                                          endMs:
+                                                                              listViewCorrectionItemRecord.endMs,
+                                                                          audioUrl:
+                                                                              listViewCorrectionItemRecord.audioUrl,
+                                                                        ),
+                                                                      ),
+                                                                    );
+                                                                  },
                                                                 );
                                                               },
-                                                            );
-                                                          },
-                                                        ),
-                                                      ),
-                                                    Align(
-                                                      alignment:
-                                                          AlignmentDirectional(
-                                                              0.0, 0.0),
-                                                      child: Theme(
-                                                        data: ThemeData(
-                                                          checkboxTheme:
-                                                              CheckboxThemeData(
-                                                            visualDensity:
-                                                                VisualDensity
-                                                                    .compact,
-                                                            materialTapTargetSize:
-                                                                MaterialTapTargetSize
-                                                                    .shrinkWrap,
-                                                            shape:
-                                                                RoundedRectangleBorder(
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          4.0),
                                                             ),
                                                           ),
-                                                          unselectedWidgetColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .success,
-                                                        ),
-                                                        child: Checkbox(
-                                                          value: _model
-                                                                      .checkboxValueMap[
-                                                                  listViewCorrectionItemRecord] ??=
-                                                              listViewCorrectionItemRecord
-                                                                  .isDone,
-                                                          onChanged:
-                                                              (newValue) async {
-                                                            safeSetState(() =>
-                                                                _model.checkboxValueMap[
-                                                                        listViewCorrectionItemRecord] =
-                                                                    newValue!);
-                                                            if (newValue!) {
-                                                              if (valueOrDefault(
-                                                                      currentUserDocument
-                                                                          ?.userRole,
-                                                                      '') !=
-                                                                  'parent') {
-                                                                await widget!
-                                                                    .sessionRef!
-                                                                    .update({
-                                                                  ...mapToFirestore(
-                                                                    {
-                                                                      'doneCount':
-                                                                          FieldValue.increment(
-                                                                              1.0),
-                                                                    },
-                                                                  ),
-                                                                });
-
-                                                                await listViewCorrectionItemRecord
-                                                                    .reference
-                                                                    .update(
-                                                                        createCorrectionItemRecordData(
-                                                                  isDone: true,
-                                                                ));
-                                                                triggerPushNotification(
-                                                                  notificationTitle:
-                                                                      'Corrections completed',
-                                                                  notificationText:
-                                                                      '${currentUserDisplayName} have checked a correction item',
-                                                                  notificationSound:
-                                                                      'default',
-                                                                  userRefs: [
-                                                                    listViewCorrectionItemRecord
-                                                                        .createdBy!
-                                                                  ],
-                                                                  initialPageName:
-                                                                      'ViewCorrectionItemsPage',
-                                                                  parameterData: {
-                                                                    'sessionRef':
-                                                                        widget!
-                                                                            .sessionRef,
-                                                                    'routineRef':
-                                                                        widget!
-                                                                            .routineRef,
-                                                                    'audioUrl':
-                                                                        widget!
-                                                                            .audioUrl,
-                                                                  },
-                                                                );
-                                                                ScaffoldMessenger.of(
-                                                                        context)
-                                                                    .showSnackBar(
-                                                                  SnackBar(
-                                                                    content:
-                                                                        Text(
-                                                                      'Correction marked as completed',
-                                                                      style:
-                                                                          TextStyle(
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .primaryText,
-                                                                      ),
-                                                                    ),
-                                                                    duration: Duration(
-                                                                        milliseconds:
-                                                                            4000),
-                                                                    backgroundColor:
-                                                                        FlutterFlowTheme.of(context)
-                                                                            .secondary,
-                                                                  ),
-                                                                );
-                                                              }
-                                                            } else {
-                                                              if (valueOrDefault(
-                                                                      currentUserDocument
-                                                                          ?.userRole,
-                                                                      '') !=
-                                                                  'parent') {
-                                                                await viewCorrectionItemsPageFeedbackSessionRecord
-                                                                    .reference
-                                                                    .update({
-                                                                  ...mapToFirestore(
-                                                                    {
-                                                                      'doneCount':
-                                                                          FieldValue.increment(
-                                                                              -(1.0)),
-                                                                    },
-                                                                  ),
-                                                                });
-
-                                                                await listViewCorrectionItemRecord
-                                                                    .reference
-                                                                    .update(
-                                                                        createCorrectionItemRecordData(
-                                                                  isDone: false,
-                                                                ));
-                                                                triggerPushNotification(
-                                                                  notificationTitle:
-                                                                      'Correction unchecked',
-                                                                  notificationText:
-                                                                      '${currentUserDisplayName} have unchecked a correction item',
-                                                                  notificationSound:
-                                                                      'default',
-                                                                  userRefs: [
-                                                                    listViewCorrectionItemRecord
-                                                                        .createdBy!
-                                                                  ],
-                                                                  initialPageName:
-                                                                      'ViewCorrectionItemsPage',
-                                                                  parameterData: {
-                                                                    'sessionRef':
-                                                                        widget!
-                                                                            .sessionRef,
-                                                                    'routineRef':
-                                                                        widget!
-                                                                            .routineRef,
-                                                                    'audioUrl':
-                                                                        widget!
-                                                                            .audioUrl,
-                                                                  },
-                                                                );
-                                                                ScaffoldMessenger.of(
-                                                                        context)
-                                                                    .showSnackBar(
-                                                                  SnackBar(
-                                                                    content:
-                                                                        Text(
-                                                                      'Correction marked as uncompleted',
-                                                                      style:
-                                                                          TextStyle(
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .primaryText,
-                                                                      ),
-                                                                    ),
-                                                                    duration: Duration(
-                                                                        milliseconds:
-                                                                            4000),
-                                                                    backgroundColor:
-                                                                        FlutterFlowTheme.of(context)
-                                                                            .secondary,
-                                                                  ),
-                                                                );
-                                                              }
-                                                            }
-                                                          },
-                                                          side: (FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .success !=
-                                                                  null)
-                                                              ? BorderSide(
-                                                                  width: 2,
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .success!,
-                                                                )
-                                                              : null,
-                                                          activeColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .success,
-                                                          checkColor:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .primaryBackground,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Align(
-                                                      alignment:
-                                                          AlignmentDirectional(
-                                                              0.0, 0.0),
-                                                      child: Container(
-                                                        width: 180.0,
-                                                        height: 50.0,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      12.0),
-                                                          border: Border.all(
-                                                            color: () {
-                                                              if (listViewCorrectionItemRecord
-                                                                      .noteType ==
-                                                                  'drill') {
-                                                                return FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .drill;
-                                                              } else if (listViewCorrectionItemRecord
-                                                                      .noteType ==
-                                                                  'mindset') {
-                                                                return FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .mindset;
-                                                              } else if (listViewCorrectionItemRecord
-                                                                      .noteType ==
-                                                                  'idea') {
-                                                                return FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .idea;
-                                                              } else {
-                                                                return FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .secondaryBackground;
-                                                              }
-                                                            }(),
-                                                          ),
-                                                        ),
-                                                        child: Row(
-                                                          mainAxisSize:
-                                                              MainAxisSize.max,
-                                                          children: [
-                                                            if (listViewCorrectionItemRecord
-                                                                    .noteType ==
-                                                                'drill')
-                                                              Icon(
-                                                                Icons
-                                                                    .fitness_center_rounded,
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .drill,
-                                                                size: 24.0,
-                                                              ),
-                                                            if (listViewCorrectionItemRecord
-                                                                    .noteType ==
-                                                                'mindset')
-                                                              Icon(
-                                                                Icons
-                                                                    .note_add_rounded,
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .mindset,
-                                                                size: 24.0,
-                                                              ),
-                                                            if (listViewCorrectionItemRecord
-                                                                    .noteType ==
-                                                                'idea')
-                                                              Icon(
-                                                                Icons
-                                                                    .lightbulb_rounded,
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .idea,
-                                                                size: 24.0,
-                                                              ),
-                                                            Builder(
-                                                              builder:
-                                                                  (context) =>
-                                                                      InkWell(
-                                                                splashColor: Colors
-                                                                    .transparent,
-                                                                focusColor: Colors
-                                                                    .transparent,
-                                                                hoverColor: Colors
-                                                                    .transparent,
-                                                                highlightColor:
-                                                                    Colors
-                                                                        .transparent,
-                                                                onLongPress:
-                                                                    () async {
-                                                                  await showDialog(
-                                                                    context:
-                                                                        context,
-                                                                    builder:
-                                                                        (dialogContext) {
-                                                                      return Dialog(
-                                                                        elevation:
-                                                                            0,
-                                                                        insetPadding:
-                                                                            EdgeInsets.zero,
-                                                                        backgroundColor:
-                                                                            Colors.transparent,
-                                                                        alignment:
-                                                                            AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
-                                                                        child:
-                                                                            GestureDetector(
-                                                                          onTap:
-                                                                              () {
-                                                                            FocusScope.of(dialogContext).unfocus();
-                                                                            FocusManager.instance.primaryFocus?.unfocus();
-                                                                          },
-                                                                          child:
-                                                                              EditCorrectionItemWidget(
-                                                                            correctionText:
-                                                                                listViewCorrectionItemRecord.correctionText,
-                                                                            sessionRef:
-                                                                                viewCorrectionItemsPageFeedbackSessionRecord.reference,
-                                                                            correctionItems:
-                                                                                listViewCorrectionItemRecord.reference,
-                                                                            noteType:
-                                                                                listViewCorrectionItemRecord.noteType,
-                                                                          ),
-                                                                        ),
-                                                                      );
-                                                                    },
-                                                                  );
-                                                                },
-                                                                child:
-                                                                    Container(
-                                                                  width: 180.0,
-                                                                  height: 50.0,
-                                                                  child: custom_widgets
-                                                                      .WrappingCorrectionText(
-                                                                    width:
-                                                                        180.0,
-                                                                    height:
-                                                                        50.0,
-                                                                    text: listViewCorrectionItemRecord
-                                                                        .correctionText,
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    if (valueOrDefault(
-                                                            currentUserDocument
-                                                                ?.userRole,
-                                                            '') !=
-                                                        'parent')
-                                                      Align(
-                                                        alignment:
-                                                            AlignmentDirectional(
-                                                                1.0, 1.0),
-                                                        child:
-                                                            AuthUserStreamWidget(
-                                                          builder: (context) =>
-                                                              FlutterFlowIconButton(
-                                                            borderColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .error,
-                                                            borderRadius: 8.0,
-                                                            buttonSize: 30.0,
-                                                            fillColor: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .primaryBackground,
-                                                            icon: Icon(
-                                                              Icons
-                                                                  .delete_forever,
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .error,
-                                                              size: 15.0,
-                                                            ),
-                                                            onPressed:
-                                                                () async {
-                                                              if (valueOrDefault(
-                                                                      currentUserDocument
-                                                                          ?.userRole,
-                                                                      '') !=
-                                                                  'parent') {
-                                                                var confirmDialogResponse =
-                                                                    await showDialog<
-                                                                            bool>(
-                                                                          context:
-                                                                              context,
-                                                                          builder:
-                                                                              (alertDialogContext) {
-                                                                            return AlertDialog(
-                                                                              content: Text('Are you sure you want to delete this correction?'),
-                                                                              actions: [
-                                                                                TextButton(
-                                                                                  onPressed: () => Navigator.pop(alertDialogContext, false),
-                                                                                  child: Text('No'),
-                                                                                ),
-                                                                                TextButton(
-                                                                                  onPressed: () => Navigator.pop(alertDialogContext, true),
-                                                                                  child: Text('Yes'),
-                                                                                ),
-                                                                              ],
-                                                                            );
-                                                                          },
-                                                                        ) ??
-                                                                        false;
-                                                                if (confirmDialogResponse) {
-                                                                  await listViewCorrectionItemRecord
-                                                                      .reference
-                                                                      .delete();
-                                                                  if (viewCorrectionItemsPageFeedbackSessionRecord
-                                                                          .correctionCount ==
-                                                                      1.0) {
-                                                                    await listViewCorrectionItemRecord
-                                                                        .sessionRef!
-                                                                        .delete();
-
-                                                                    context
-                                                                        .pushNamed(
-                                                                      RoutineDetailsPageWidget
-                                                                          .routeName,
-                                                                      queryParameters:
-                                                                          {
-                                                                        'routineRef':
-                                                                            serializeParam(
-                                                                          widget!
-                                                                              .routineRef,
-                                                                          ParamType
-                                                                              .DocumentReference,
-                                                                        ),
-                                                                      }.withoutNulls,
-                                                                    );
-                                                                  }
-
-                                                                  await widget!
-                                                                      .sessionRef!
-                                                                      .update({
-                                                                    ...mapToFirestore(
-                                                                      {
-                                                                        'correctionCount':
-                                                                            FieldValue.increment(-(1.0)),
-                                                                      },
-                                                                    ),
-                                                                  });
-                                                                }
-                                                                if (viewCorrectionItemsPageFeedbackSessionRecord
-                                                                        .correctionCount ==
-                                                                    1.0) {
-                                                                  await listViewCorrectionItemRecord
-                                                                      .sessionRef!
-                                                                      .delete();
-
-                                                                  context
-                                                                      .pushNamed(
-                                                                    RoutineDetailsPageWidget
-                                                                        .routeName,
-                                                                    queryParameters:
-                                                                        {
-                                                                      'routineRef':
-                                                                          serializeParam(
-                                                                        widget!
-                                                                            .routineRef,
-                                                                        ParamType
-                                                                            .DocumentReference,
-                                                                      ),
-                                                                    }.withoutNulls,
-                                                                  );
-                                                                }
-                                                              }
-                                                            },
-                                                          ),
-                                                        ),
-                                                      ),
-                                                  ].addToEnd(
-                                                      SizedBox(width: 5.0)),
-                                                ),
-                                                Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          0.0, 0.0, 10.0, 0.0),
-                                                  child: Column(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.end,
-                                                    children: [
-                                                      if (listViewCorrectionItemRecord
-                                                          .taggedNames
-                                                          .isNotEmpty)
                                                         Align(
                                                           alignment:
                                                               AlignmentDirectional(
-                                                                  1.0, 0.0),
-                                                          child:
-                                                              DancerNamesWidget(
-                                                            key: Key(
-                                                                'Key9ym_${listViewIndex}_of_${listViewCorrectionItemRecordList.length}'),
-                                                            dancerNames:
-                                                                listViewCorrectionItemRecord
-                                                                    .taggedNames,
+                                                                  0.0, 0.0),
+                                                          child: Theme(
+                                                            data: ThemeData(
+                                                              checkboxTheme:
+                                                                  CheckboxThemeData(
+                                                                visualDensity:
+                                                                    VisualDensity
+                                                                        .compact,
+                                                                materialTapTargetSize:
+                                                                    MaterialTapTargetSize
+                                                                        .shrinkWrap,
+                                                                shape:
+                                                                    RoundedRectangleBorder(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              4.0),
+                                                                ),
+                                                              ),
+                                                              unselectedWidgetColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .success,
+                                                            ),
+                                                            child: Checkbox(
+                                                              value: _model
+                                                                          .checkboxValueMap[
+                                                                      listViewCorrectionItemRecord] ??=
+                                                                  listViewCorrectionItemRecord
+                                                                      .isDone,
+                                                              onChanged:
+                                                                  (newValue) async {
+                                                                safeSetState(() =>
+                                                                    _model.checkboxValueMap[
+                                                                            listViewCorrectionItemRecord] =
+                                                                        newValue!);
+                                                                if (newValue!) {
+                                                                  if (valueOrDefault(
+                                                                          currentUserDocument
+                                                                              ?.userRole,
+                                                                          '') !=
+                                                                      'parent') {
+                                                                    await widget!
+                                                                        .sessionRef!
+                                                                        .update({
+                                                                      ...mapToFirestore(
+                                                                        {
+                                                                          'doneCount':
+                                                                              FieldValue.increment(1.0),
+                                                                        },
+                                                                      ),
+                                                                    });
+
+                                                                    await listViewCorrectionItemRecord
+                                                                        .reference
+                                                                        .update(
+                                                                            createCorrectionItemRecordData(
+                                                                      isDone:
+                                                                          true,
+                                                                    ));
+                                                                    triggerPushNotification(
+                                                                      notificationTitle:
+                                                                          'Corrections completed',
+                                                                      notificationText:
+                                                                          '${currentUserDisplayName} have checked a correction item',
+                                                                      notificationSound:
+                                                                          'default',
+                                                                      userRefs: [
+                                                                        listViewCorrectionItemRecord
+                                                                            .createdBy!
+                                                                      ],
+                                                                      initialPageName:
+                                                                          'ViewCorrectionItemsPage',
+                                                                      parameterData: {
+                                                                        'sessionRef':
+                                                                            widget!.sessionRef,
+                                                                        'routineRef':
+                                                                            widget!.routineRef,
+                                                                        'audioUrl':
+                                                                            widget!.audioUrl,
+                                                                      },
+                                                                    );
+                                                                    ScaffoldMessenger.of(
+                                                                            context)
+                                                                        .showSnackBar(
+                                                                      SnackBar(
+                                                                        content:
+                                                                            Text(
+                                                                          'Correction marked as completed',
+                                                                          style:
+                                                                              TextStyle(
+                                                                            color:
+                                                                                FlutterFlowTheme.of(context).primaryText,
+                                                                          ),
+                                                                        ),
+                                                                        duration:
+                                                                            Duration(milliseconds: 4000),
+                                                                        backgroundColor:
+                                                                            FlutterFlowTheme.of(context).secondary,
+                                                                      ),
+                                                                    );
+                                                                  }
+                                                                } else {
+                                                                  if (valueOrDefault(
+                                                                          currentUserDocument
+                                                                              ?.userRole,
+                                                                          '') !=
+                                                                      'parent') {
+                                                                    await viewCorrectionItemsPageFeedbackSessionRecord
+                                                                        .reference
+                                                                        .update({
+                                                                      ...mapToFirestore(
+                                                                        {
+                                                                          'doneCount':
+                                                                              FieldValue.increment(-(1.0)),
+                                                                        },
+                                                                      ),
+                                                                    });
+
+                                                                    await listViewCorrectionItemRecord
+                                                                        .reference
+                                                                        .update(
+                                                                            createCorrectionItemRecordData(
+                                                                      isDone:
+                                                                          false,
+                                                                    ));
+                                                                    triggerPushNotification(
+                                                                      notificationTitle:
+                                                                          'Correction unchecked',
+                                                                      notificationText:
+                                                                          '${currentUserDisplayName} have unchecked a correction item',
+                                                                      notificationSound:
+                                                                          'default',
+                                                                      userRefs: [
+                                                                        listViewCorrectionItemRecord
+                                                                            .createdBy!
+                                                                      ],
+                                                                      initialPageName:
+                                                                          'ViewCorrectionItemsPage',
+                                                                      parameterData: {
+                                                                        'sessionRef':
+                                                                            widget!.sessionRef,
+                                                                        'routineRef':
+                                                                            widget!.routineRef,
+                                                                        'audioUrl':
+                                                                            widget!.audioUrl,
+                                                                      },
+                                                                    );
+                                                                    ScaffoldMessenger.of(
+                                                                            context)
+                                                                        .showSnackBar(
+                                                                      SnackBar(
+                                                                        content:
+                                                                            Text(
+                                                                          'Correction marked as uncompleted',
+                                                                          style:
+                                                                              TextStyle(
+                                                                            color:
+                                                                                FlutterFlowTheme.of(context).primaryText,
+                                                                          ),
+                                                                        ),
+                                                                        duration:
+                                                                            Duration(milliseconds: 4000),
+                                                                        backgroundColor:
+                                                                            FlutterFlowTheme.of(context).secondary,
+                                                                      ),
+                                                                    );
+                                                                  }
+                                                                }
+                                                              },
+                                                              side: (FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .success !=
+                                                                      null)
+                                                                  ? BorderSide(
+                                                                      width: 2,
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .success!,
+                                                                    )
+                                                                  : null,
+                                                              activeColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .success,
+                                                              checkColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryBackground,
+                                                            ),
                                                           ),
                                                         ),
-                                                      SizedBox(
-                                                        width: 300.0,
-                                                        child: Divider(
-                                                          thickness: 1.0,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryText,
+                                                        Align(
+                                                          alignment:
+                                                              AlignmentDirectional(
+                                                                  0.0, 0.0),
+                                                          child: Container(
+                                                            width: 180.0,
+                                                            height: 50.0,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          12.0),
+                                                              border:
+                                                                  Border.all(
+                                                                color: () {
+                                                                  if (listViewCorrectionItemRecord
+                                                                          .noteType ==
+                                                                      'drill') {
+                                                                    return FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .drill;
+                                                                  } else if (listViewCorrectionItemRecord
+                                                                          .noteType ==
+                                                                      'mindset') {
+                                                                    return FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .mindset;
+                                                                  } else if (listViewCorrectionItemRecord
+                                                                          .noteType ==
+                                                                      'idea') {
+                                                                    return FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .idea;
+                                                                  } else {
+                                                                    return FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .secondaryBackground;
+                                                                  }
+                                                                }(),
+                                                              ),
+                                                            ),
+                                                            child: Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              children: [
+                                                                if (listViewCorrectionItemRecord
+                                                                        .noteType ==
+                                                                    'drill')
+                                                                  Icon(
+                                                                    Icons
+                                                                        .fitness_center_rounded,
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .drill,
+                                                                    size: 24.0,
+                                                                  ),
+                                                                if (listViewCorrectionItemRecord
+                                                                        .noteType ==
+                                                                    'mindset')
+                                                                  Icon(
+                                                                    Icons
+                                                                        .note_add_rounded,
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .mindset,
+                                                                    size: 24.0,
+                                                                  ),
+                                                                if (listViewCorrectionItemRecord
+                                                                        .noteType ==
+                                                                    'idea')
+                                                                  Icon(
+                                                                    Icons
+                                                                        .lightbulb_rounded,
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .idea,
+                                                                    size: 24.0,
+                                                                  ),
+                                                                Builder(
+                                                                  builder:
+                                                                      (context) =>
+                                                                          InkWell(
+                                                                    splashColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    focusColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    hoverColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    highlightColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    onLongPress:
+                                                                        () async {
+                                                                      await showDialog(
+                                                                        context:
+                                                                            context,
+                                                                        builder:
+                                                                            (dialogContext) {
+                                                                          return Dialog(
+                                                                            elevation:
+                                                                                0,
+                                                                            insetPadding:
+                                                                                EdgeInsets.zero,
+                                                                            backgroundColor:
+                                                                                Colors.transparent,
+                                                                            alignment:
+                                                                                AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
+                                                                            child:
+                                                                                GestureDetector(
+                                                                              onTap: () {
+                                                                                FocusScope.of(dialogContext).unfocus();
+                                                                                FocusManager.instance.primaryFocus?.unfocus();
+                                                                              },
+                                                                              child: EditCorrectionItemWidget(
+                                                                                correctionText: listViewCorrectionItemRecord.correctionText,
+                                                                                sessionRef: viewCorrectionItemsPageFeedbackSessionRecord.reference,
+                                                                                correctionItems: listViewCorrectionItemRecord.reference,
+                                                                                noteType: listViewCorrectionItemRecord.noteType,
+                                                                              ),
+                                                                            ),
+                                                                          );
+                                                                        },
+                                                                      );
+                                                                    },
+                                                                    child:
+                                                                        Container(
+                                                                      width:
+                                                                          180.0,
+                                                                      height:
+                                                                          50.0,
+                                                                      child: custom_widgets
+                                                                          .WrappingCorrectionText(
+                                                                        width:
+                                                                            180.0,
+                                                                        height:
+                                                                            50.0,
+                                                                        text: listViewCorrectionItemRecord
+                                                                            .correctionText,
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
                                                         ),
+                                                        if (valueOrDefault(
+                                                                currentUserDocument
+                                                                    ?.userRole,
+                                                                '') !=
+                                                            'parent')
+                                                          Align(
+                                                            alignment:
+                                                                AlignmentDirectional(
+                                                                    1.0, 1.0),
+                                                            child:
+                                                                AuthUserStreamWidget(
+                                                              builder: (context) =>
+                                                                  FlutterFlowIconButton(
+                                                                borderColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .error,
+                                                                borderRadius:
+                                                                    8.0,
+                                                                buttonSize:
+                                                                    30.0,
+                                                                fillColor: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryBackground,
+                                                                icon: Icon(
+                                                                  Icons
+                                                                      .delete_forever,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .error,
+                                                                  size: 15.0,
+                                                                ),
+                                                                onPressed:
+                                                                    () async {
+                                                                  if (valueOrDefault(
+                                                                          currentUserDocument
+                                                                              ?.userRole,
+                                                                          '') !=
+                                                                      'parent') {
+                                                                    var confirmDialogResponse =
+                                                                        await showDialog<bool>(
+                                                                              context: context,
+                                                                              builder: (alertDialogContext) {
+                                                                                return AlertDialog(
+                                                                                  content: Text('Are you sure you want to delete this correction?'),
+                                                                                  actions: [
+                                                                                    TextButton(
+                                                                                      onPressed: () => Navigator.pop(alertDialogContext, false),
+                                                                                      child: Text('No'),
+                                                                                    ),
+                                                                                    TextButton(
+                                                                                      onPressed: () => Navigator.pop(alertDialogContext, true),
+                                                                                      child: Text('Yes'),
+                                                                                    ),
+                                                                                  ],
+                                                                                );
+                                                                              },
+                                                                            ) ??
+                                                                            false;
+                                                                    if (confirmDialogResponse) {
+                                                                      await listViewCorrectionItemRecord
+                                                                          .reference
+                                                                          .delete();
+                                                                      if (viewCorrectionItemsPageFeedbackSessionRecord
+                                                                              .correctionCount ==
+                                                                          1.0) {
+                                                                        await listViewCorrectionItemRecord
+                                                                            .sessionRef!
+                                                                            .delete();
+
+                                                                        context
+                                                                            .pushNamed(
+                                                                          RoutineDetailsPageWidget
+                                                                              .routeName,
+                                                                          queryParameters:
+                                                                              {
+                                                                            'routineRef':
+                                                                                serializeParam(
+                                                                              widget!.routineRef,
+                                                                              ParamType.DocumentReference,
+                                                                            ),
+                                                                          }.withoutNulls,
+                                                                        );
+                                                                      }
+
+                                                                      await widget!
+                                                                          .sessionRef!
+                                                                          .update({
+                                                                        ...mapToFirestore(
+                                                                          {
+                                                                            'correctionCount':
+                                                                                FieldValue.increment(-(1.0)),
+                                                                          },
+                                                                        ),
+                                                                      });
+                                                                    }
+                                                                    if (viewCorrectionItemsPageFeedbackSessionRecord
+                                                                            .correctionCount ==
+                                                                        1.0) {
+                                                                      await listViewCorrectionItemRecord
+                                                                          .sessionRef!
+                                                                          .delete();
+
+                                                                      context
+                                                                          .pushNamed(
+                                                                        RoutineDetailsPageWidget
+                                                                            .routeName,
+                                                                        queryParameters:
+                                                                            {
+                                                                          'routineRef':
+                                                                              serializeParam(
+                                                                            widget!.routineRef,
+                                                                            ParamType.DocumentReference,
+                                                                          ),
+                                                                        }.withoutNulls,
+                                                                      );
+                                                                    }
+                                                                  }
+                                                                },
+                                                              ),
+                                                            ),
+                                                          ),
+                                                      ].addToEnd(
+                                                          SizedBox(width: 5.0)),
+                                                    ),
+                                                    Padding(
+                                                      padding:
+                                                          EdgeInsetsDirectional
+                                                              .fromSTEB(
+                                                                  0.0,
+                                                                  0.0,
+                                                                  10.0,
+                                                                  0.0),
+                                                      child: Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .end,
+                                                        children: [
+                                                          if (listViewCorrectionItemRecord
+                                                              .taggedNames
+                                                              .isNotEmpty)
+                                                            Align(
+                                                              alignment:
+                                                                  AlignmentDirectional(
+                                                                      1.0, 0.0),
+                                                              child:
+                                                                  DancerNamesWidget(
+                                                                key: Key(
+                                                                    'Key9ym_${listViewIndex}_of_${listViewCorrectionItemRecordList.length}'),
+                                                                dancerNames:
+                                                                    listViewCorrectionItemRecord
+                                                                        .taggedNames,
+                                                              ),
+                                                            ),
+                                                          SizedBox(
+                                                            width: 300.0,
+                                                            child: Divider(
+                                                              thickness: 1.0,
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryText,
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            );
-                                          },
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                            ),
+                                          ],
                                         );
                                       },
                                     ),

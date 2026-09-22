@@ -52,7 +52,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       _model.userDetails2 =
           await UsersRecord.getDocumentOnce(currentUserReference!);
-      _model.logoUrl = _model.userDetails2!.photoUrl;
+      _model.profilePhotoUrl = _model.userDetails2!.photoUrl;
       _model.bugOpen = false;
       _model.featureOpen = false;
       _model.profileOpen = false;
@@ -1750,7 +1750,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                               displayName: _model
                                                   .displayNameTextController
                                                   .text,
-                                              photoUrl: _model.logoUrl,
+                                              photoUrl: _model.profilePhotoUrl,
                                             ));
                                             ScaffoldMessenger.of(context)
                                                 .showSnackBar(
@@ -1880,7 +1880,8 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                 displayName: _model
                                                     .displayNameTextController
                                                     .text,
-                                                photoUrl: _model.logoUrl,
+                                                photoUrl:
+                                                    _model.profilePhotoUrl,
                                               ));
                                               ScaffoldMessenger.of(context)
                                                   .showSnackBar(
@@ -2089,7 +2090,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                   }
                                                 }
 
-                                                _model.logoUrl = _model
+                                                _model.profilePhotoUrl = _model
                                                     .uploadedFileUrl_uploadData1ai66;
                                                 safeSetState(() {});
 
@@ -2124,7 +2125,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                     BorderRadius.circular(12.0),
                                                 child: Image.network(
                                                   valueOrDefault<String>(
-                                                    currentUserPhoto,
+                                                    _model.profilePhotoUrl,
                                                     'https://images.unsplash.com/photo-1547153760-18fc86324498?ixid=M3w4MjcwNjd8MHwxfHNlYXJjaHwxfHxkYW5jZXJ8ZW58MHx8fHwxNzcyNDE2NTIyfDA&ixlib=rb-4.1.0&fit=max&q=80',
                                                   ),
                                                   width: 60.0,

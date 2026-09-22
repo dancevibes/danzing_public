@@ -1,6 +1,7 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/loading_overlay/loading_overlay_widget.dart';
+import '/components/global_list_controls/global_list_controls.dart';
 import '/components/routines_empty_state/routines_empty_state_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -38,6 +39,8 @@ class ArchiveHomeWidget extends StatefulWidget {
 class _ArchiveHomeWidgetState extends State<ArchiveHomeWidget>
     with TickerProviderStateMixin {
   late ArchiveHomeModel _model;
+  final _listSearchController = TextEditingController();
+  GlobalListSort _listSort = GlobalListSort.latest;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -68,6 +71,7 @@ class _ArchiveHomeWidgetState extends State<ArchiveHomeWidget>
 
   @override
   void dispose() {
+    _listSearchController.dispose();
     _model.dispose();
 
     super.dispose();
@@ -186,154 +190,184 @@ class _ArchiveHomeWidgetState extends State<ArchiveHomeWidget>
                                   );
                                 }
                                 List<RoutinesRecord>
-                                    listViewRoutinesRecordList = snapshot.data!;
+                                    listViewRoutinesRecordList =
+                                    filterAndSortList(
+                                  items: snapshot.data!,
+                                  query: _listSearchController.text,
+                                  searchableText: (routine) =>
+                                      routine.routineName,
+                                  date: (routine) => routine.createdTime,
+                                  sort: _listSort,
+                                );
                                 if (listViewRoutinesRecordList.isEmpty) {
                                   return Center(
                                     child: RoutinesEmptyStateWidget(),
                                   );
                                 }
 
-                                return ReorderableListView.builder(
-                                  padding: EdgeInsets.zero,
-                                  primary: false,
-                                  proxyDecorator: (Widget child, int index,
-                                          Animation<double> animation) =>
-                                      Material(
-                                          color: Colors.transparent,
-                                          child: child),
-                                  buildDefaultDragHandles: false,
-                                  shrinkWrap: true,
-                                  scrollDirection: Axis.vertical,
-                                  itemCount: listViewRoutinesRecordList.length,
-                                  itemBuilder: (context, listViewIndex) {
-                                    final listViewRoutinesRecord =
-                                        listViewRoutinesRecordList[
-                                            listViewIndex];
-                                    return MouseRegion(
-                                      key: ValueKey("ListView_54oz0gnt" +
-                                          '_' +
-                                          listViewIndex.toString()),
-                                      cursor: SystemMouseCursors.grab,
-                                      child: ReorderableDragStartListener(
-                                        index: listViewIndex,
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.max,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                context.goNamed(
-                                                  ArchiveRoutineWidget
-                                                      .routeName,
-                                                  queryParameters: {
-                                                    'routineRef':
-                                                        serializeParam(
-                                                      listViewRoutinesRecord
-                                                          .reference,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'filesRef': serializeParam(
-                                                      widget!.filesRef,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'routineName':
-                                                        serializeParam(
-                                                      listViewRoutinesRecord
-                                                          .routineName,
-                                                      ParamType.String,
-                                                    ),
-                                                  }.withoutNulls,
-                                                );
-                                              },
-                                              child: Container(
-                                                width:
-                                                    MediaQuery.sizeOf(context)
+                                return Column(
+                                  children: [
+                                    GlobalListControls(
+                                      controller: _listSearchController,
+                                      sort: _listSort,
+                                      hintText: 'Search archived routines...',
+                                      onQueryChanged: (_) =>
+                                          safeSetState(() {}),
+                                      onSortChanged: (value) =>
+                                          safeSetState(() => _listSort = value),
+                                    ),
+                                    ReorderableListView.builder(
+                                      padding: EdgeInsets.zero,
+                                      primary: false,
+                                      proxyDecorator: (Widget child, int index,
+                                              Animation<double> animation) =>
+                                          Material(
+                                              color: Colors.transparent,
+                                              child: child),
+                                      buildDefaultDragHandles: false,
+                                      shrinkWrap: true,
+                                      scrollDirection: Axis.vertical,
+                                      itemCount:
+                                          listViewRoutinesRecordList.length,
+                                      itemBuilder: (context, listViewIndex) {
+                                        final listViewRoutinesRecord =
+                                            listViewRoutinesRecordList[
+                                                listViewIndex];
+                                        return MouseRegion(
+                                          key: ValueKey("ListView_54oz0gnt" +
+                                              '_' +
+                                              listViewIndex.toString()),
+                                          cursor: SystemMouseCursors.grab,
+                                          child: ReorderableDragStartListener(
+                                            index: listViewIndex,
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.max,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                InkWell(
+                                                  splashColor:
+                                                      Colors.transparent,
+                                                  focusColor:
+                                                      Colors.transparent,
+                                                  hoverColor:
+                                                      Colors.transparent,
+                                                  highlightColor:
+                                                      Colors.transparent,
+                                                  onTap: () async {
+                                                    context.goNamed(
+                                                      ArchiveRoutineWidget
+                                                          .routeName,
+                                                      queryParameters: {
+                                                        'routineRef':
+                                                            serializeParam(
+                                                          listViewRoutinesRecord
+                                                              .reference,
+                                                          ParamType
+                                                              .DocumentReference,
+                                                        ),
+                                                        'filesRef':
+                                                            serializeParam(
+                                                          widget!.filesRef,
+                                                          ParamType
+                                                              .DocumentReference,
+                                                        ),
+                                                        'routineName':
+                                                            serializeParam(
+                                                          listViewRoutinesRecord
+                                                              .routineName,
+                                                          ParamType.String,
+                                                        ),
+                                                      }.withoutNulls,
+                                                    );
+                                                  },
+                                                  child: Container(
+                                                    width: MediaQuery.sizeOf(
+                                                                context)
                                                             .width *
                                                         0.6,
-                                                height: 50.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          12.0),
-                                                  shape: BoxShape.rectangle,
-                                                  border: Border.all(
-                                                    color:
-                                                        valueOrDefault<Color>(
-                                                      listViewRoutinesRecord
-                                                          .color,
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .primary,
-                                                    ),
-                                                    width: 4.0,
-                                                  ),
-                                                ),
-                                                child: Align(
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                          0.0, 0.0),
-                                                  child: Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(16.0, 0.0,
-                                                                16.0, 0.0),
-                                                    child: Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          valueOrDefault<
-                                                              String>(
-                                                            listViewRoutinesRecord
-                                                                .routineName,
-                                                            'solo',
-                                                          ),
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                fontFamily:
-                                                                    'Garet',
-                                                                color: Color(
-                                                                    0xFF888780),
-                                                                fontSize: 16.0,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                              ),
+                                                    height: 50.0,
+                                                    decoration: BoxDecoration(
+                                                      color: FlutterFlowTheme
+                                                              .of(context)
+                                                          .secondaryBackground,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12.0),
+                                                      shape: BoxShape.rectangle,
+                                                      border: Border.all(
+                                                        color: valueOrDefault<
+                                                            Color>(
+                                                          listViewRoutinesRecord
+                                                              .color,
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primary,
                                                         ),
-                                                      ],
+                                                        width: 4.0,
+                                                      ),
+                                                    ),
+                                                    child: Align(
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                              0.0, 0.0),
+                                                      child: Padding(
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    16.0,
+                                                                    0.0,
+                                                                    16.0,
+                                                                    0.0),
+                                                        child: Column(
+                                                          mainAxisSize:
+                                                              MainAxisSize.max,
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              valueOrDefault<
+                                                                  String>(
+                                                                listViewRoutinesRecord
+                                                                    .routineName,
+                                                                'solo',
+                                                              ),
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    fontFamily:
+                                                                        'Garet',
+                                                                    color: Color(
+                                                                        0xFF888780),
+                                                                    fontSize:
+                                                                        16.0,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                  ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
                                                     ),
                                                   ),
                                                 ),
-                                              ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                  onReorder: (int reorderableOldIndex,
-                                      int reorderableNewIndex) async {},
+                                          ),
+                                        );
+                                      },
+                                      onReorder: (int reorderableOldIndex,
+                                          int reorderableNewIndex) async {},
+                                    ),
+                                  ],
                                 );
                               },
                             ),
@@ -374,154 +408,184 @@ class _ArchiveHomeWidgetState extends State<ArchiveHomeWidget>
                                   );
                                 }
                                 List<RoutinesRecord>
-                                    listViewRoutinesRecordList = snapshot.data!;
+                                    listViewRoutinesRecordList =
+                                    filterAndSortList(
+                                  items: snapshot.data!,
+                                  query: _listSearchController.text,
+                                  searchableText: (routine) =>
+                                      routine.routineName,
+                                  date: (routine) => routine.createdTime,
+                                  sort: _listSort,
+                                );
                                 if (listViewRoutinesRecordList.isEmpty) {
                                   return Center(
                                     child: RoutinesEmptyStateWidget(),
                                   );
                                 }
 
-                                return ReorderableListView.builder(
-                                  padding: EdgeInsets.zero,
-                                  primary: false,
-                                  proxyDecorator: (Widget child, int index,
-                                          Animation<double> animation) =>
-                                      Material(
-                                          color: Colors.transparent,
-                                          child: child),
-                                  buildDefaultDragHandles: false,
-                                  shrinkWrap: true,
-                                  scrollDirection: Axis.vertical,
-                                  itemCount: listViewRoutinesRecordList.length,
-                                  itemBuilder: (context, listViewIndex) {
-                                    final listViewRoutinesRecord =
-                                        listViewRoutinesRecordList[
-                                            listViewIndex];
-                                    return MouseRegion(
-                                      key: ValueKey("ListView_cdvd6pss" +
-                                          '_' +
-                                          listViewIndex.toString()),
-                                      cursor: SystemMouseCursors.grab,
-                                      child: ReorderableDragStartListener(
-                                        index: listViewIndex,
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.max,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                context.goNamed(
-                                                  ArchiveRoutineWidget
-                                                      .routeName,
-                                                  queryParameters: {
-                                                    'routineRef':
-                                                        serializeParam(
-                                                      listViewRoutinesRecord
-                                                          .reference,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'filesRef': serializeParam(
-                                                      widget!.filesRef,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'routineName':
-                                                        serializeParam(
-                                                      listViewRoutinesRecord
-                                                          .routineName,
-                                                      ParamType.String,
-                                                    ),
-                                                  }.withoutNulls,
-                                                );
-                                              },
-                                              child: Container(
-                                                width:
-                                                    MediaQuery.sizeOf(context)
+                                return Column(
+                                  children: [
+                                    GlobalListControls(
+                                      controller: _listSearchController,
+                                      sort: _listSort,
+                                      hintText: 'Search archived routines...',
+                                      onQueryChanged: (_) =>
+                                          safeSetState(() {}),
+                                      onSortChanged: (value) =>
+                                          safeSetState(() => _listSort = value),
+                                    ),
+                                    ReorderableListView.builder(
+                                      padding: EdgeInsets.zero,
+                                      primary: false,
+                                      proxyDecorator: (Widget child, int index,
+                                              Animation<double> animation) =>
+                                          Material(
+                                              color: Colors.transparent,
+                                              child: child),
+                                      buildDefaultDragHandles: false,
+                                      shrinkWrap: true,
+                                      scrollDirection: Axis.vertical,
+                                      itemCount:
+                                          listViewRoutinesRecordList.length,
+                                      itemBuilder: (context, listViewIndex) {
+                                        final listViewRoutinesRecord =
+                                            listViewRoutinesRecordList[
+                                                listViewIndex];
+                                        return MouseRegion(
+                                          key: ValueKey("ListView_cdvd6pss" +
+                                              '_' +
+                                              listViewIndex.toString()),
+                                          cursor: SystemMouseCursors.grab,
+                                          child: ReorderableDragStartListener(
+                                            index: listViewIndex,
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.max,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                InkWell(
+                                                  splashColor:
+                                                      Colors.transparent,
+                                                  focusColor:
+                                                      Colors.transparent,
+                                                  hoverColor:
+                                                      Colors.transparent,
+                                                  highlightColor:
+                                                      Colors.transparent,
+                                                  onTap: () async {
+                                                    context.goNamed(
+                                                      ArchiveRoutineWidget
+                                                          .routeName,
+                                                      queryParameters: {
+                                                        'routineRef':
+                                                            serializeParam(
+                                                          listViewRoutinesRecord
+                                                              .reference,
+                                                          ParamType
+                                                              .DocumentReference,
+                                                        ),
+                                                        'filesRef':
+                                                            serializeParam(
+                                                          widget!.filesRef,
+                                                          ParamType
+                                                              .DocumentReference,
+                                                        ),
+                                                        'routineName':
+                                                            serializeParam(
+                                                          listViewRoutinesRecord
+                                                              .routineName,
+                                                          ParamType.String,
+                                                        ),
+                                                      }.withoutNulls,
+                                                    );
+                                                  },
+                                                  child: Container(
+                                                    width: MediaQuery.sizeOf(
+                                                                context)
                                                             .width *
                                                         0.6,
-                                                height: 50.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          12.0),
-                                                  shape: BoxShape.rectangle,
-                                                  border: Border.all(
-                                                    color:
-                                                        valueOrDefault<Color>(
-                                                      listViewRoutinesRecord
-                                                          .color,
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .primary,
-                                                    ),
-                                                    width: 4.0,
-                                                  ),
-                                                ),
-                                                child: Align(
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                          0.0, 0.0),
-                                                  child: Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(16.0, 0.0,
-                                                                16.0, 0.0),
-                                                    child: Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          valueOrDefault<
-                                                              String>(
-                                                            listViewRoutinesRecord
-                                                                .routineName,
-                                                            'solo',
-                                                          ),
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                fontFamily:
-                                                                    'Garet',
-                                                                color: Color(
-                                                                    0xFF888780),
-                                                                fontSize: 16.0,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                              ),
+                                                    height: 50.0,
+                                                    decoration: BoxDecoration(
+                                                      color: FlutterFlowTheme
+                                                              .of(context)
+                                                          .secondaryBackground,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12.0),
+                                                      shape: BoxShape.rectangle,
+                                                      border: Border.all(
+                                                        color: valueOrDefault<
+                                                            Color>(
+                                                          listViewRoutinesRecord
+                                                              .color,
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primary,
                                                         ),
-                                                      ],
+                                                        width: 4.0,
+                                                      ),
+                                                    ),
+                                                    child: Align(
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                              0.0, 0.0),
+                                                      child: Padding(
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    16.0,
+                                                                    0.0,
+                                                                    16.0,
+                                                                    0.0),
+                                                        child: Column(
+                                                          mainAxisSize:
+                                                              MainAxisSize.max,
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              valueOrDefault<
+                                                                  String>(
+                                                                listViewRoutinesRecord
+                                                                    .routineName,
+                                                                'solo',
+                                                              ),
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    fontFamily:
+                                                                        'Garet',
+                                                                    color: Color(
+                                                                        0xFF888780),
+                                                                    fontSize:
+                                                                        16.0,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                  ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
                                                     ),
                                                   ),
                                                 ),
-                                              ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                  onReorder: (int reorderableOldIndex,
-                                      int reorderableNewIndex) async {},
+                                          ),
+                                        );
+                                      },
+                                      onReorder: (int reorderableOldIndex,
+                                          int reorderableNewIndex) async {},
+                                    ),
+                                  ],
                                 );
                               },
                             ),

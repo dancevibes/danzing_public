@@ -79,6 +79,8 @@ export '/routines/routine_brief/routine_brief_widget.dart'
     show RoutineBriefWidget;
 export '/calendar/calendar/calendar_widget.dart' show CalendarWidget;
 export '/calendar/add_event/add_event_widget.dart' show AddEventWidget;
+export '/calendar/pdf_schedule/pdf_schedule_import_widget.dart'
+    show PdfScheduleImportWidget;
 export '/calendar/event_details/event_details_widget.dart'
     show EventDetailsWidget;
 export '/costumes/create_costume/create_costume_widget.dart'

@@ -289,6 +289,17 @@ class _AddTeamMembersPageWidgetState extends State<AddTeamMembersPageWidget>
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onDoubleTap: () async {
+                                  if (_model.code == null ||
+                                      _model.code!.isEmpty) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          'Generate an invitation code first.',
+                                        ),
+                                      ),
+                                    );
+                                    return;
+                                  }
                                   await Clipboard.setData(
                                       ClipboardData(text: _model.code!));
                                   ScaffoldMessenger.of(context).showSnackBar(

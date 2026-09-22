@@ -1,6 +1,7 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/corrections_empty_state/corrections_empty_state_widget.dart';
+import '/components/global_list_controls/global_list_controls.dart';
 import '/components/loading_overlay/loading_overlay_widget.dart';
 import '/components/routines_empty_state/routines_empty_state_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -42,6 +43,8 @@ class RoutineDetailsPageWidget extends StatefulWidget {
 class _RoutineDetailsPageWidgetState extends State<RoutineDetailsPageWidget>
     with TickerProviderStateMixin {
   late RoutineDetailsPageModel _model;
+  final _listSearchController = TextEditingController();
+  GlobalListSort _listSort = GlobalListSort.latest;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -84,6 +87,7 @@ class _RoutineDetailsPageWidgetState extends State<RoutineDetailsPageWidget>
 
   @override
   void dispose() {
+    _listSearchController.dispose();
     _model.dispose();
 
     super.dispose();
@@ -313,7 +317,14 @@ class _RoutineDetailsPageWidgetState extends State<RoutineDetailsPageWidget>
                                   }
                                   List<FeedbackSessionRecord>
                                       listViewFeedbackSessionRecordList =
-                                      snapshot.data!;
+                                      filterAndSortList(
+                                    items: snapshot.data!,
+                                    query: _listSearchController.text,
+                                    searchableText: (session) =>
+                                        session.displayName,
+                                    date: (session) => session.sessionDate,
+                                    sort: _listSort,
+                                  );
                                   if (listViewFeedbackSessionRecordList
                                       .isEmpty) {
                                     return Center(
@@ -321,203 +332,227 @@ class _RoutineDetailsPageWidgetState extends State<RoutineDetailsPageWidget>
                                     );
                                   }
 
-                                  return ListView.separated(
-                                    padding: EdgeInsets.zero,
-                                    shrinkWrap: true,
-                                    scrollDirection: Axis.vertical,
-                                    itemCount: listViewFeedbackSessionRecordList
-                                        .length,
-                                    separatorBuilder: (_, __) =>
-                                        SizedBox(height: 10.0),
-                                    itemBuilder: (context, listViewIndex) {
-                                      final listViewFeedbackSessionRecord =
-                                          listViewFeedbackSessionRecordList[
-                                              listViewIndex];
-                                      return InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onTap: () async {
-                                          context.pushNamed(
-                                            ViewCorrectionItemsPageWidget
-                                                .routeName,
-                                            queryParameters: {
-                                              'sessionRef': serializeParam(
-                                                listViewFeedbackSessionRecord
-                                                    .reference,
-                                                ParamType.DocumentReference,
-                                              ),
-                                              'routineRef': serializeParam(
-                                                widget!.routineRef,
-                                                ParamType.DocumentReference,
-                                              ),
-                                              'audioUrl': serializeParam(
-                                                widget!.audioUrl,
-                                                ParamType.String,
-                                              ),
-                                            }.withoutNulls,
-                                          );
-                                        },
-                                        onLongPress: () async {
-                                          if (valueOrDefault(
-                                                  currentUserDocument?.userRole,
-                                                  '') !=
-                                              'parent') {
-                                            var confirmDialogResponse =
-                                                await showDialog<bool>(
-                                                      context: context,
-                                                      builder:
-                                                          (alertDialogContext) {
-                                                        return AlertDialog(
-                                                          title: Text(
-                                                              'Delete Correction'),
-                                                          content: Text(
-                                                              'Are you sure you want to delete this correction?'),
-                                                          actions: [
-                                                            TextButton(
-                                                              onPressed: () =>
-                                                                  Navigator.pop(
-                                                                      alertDialogContext,
-                                                                      false),
-                                                              child: Text(
-                                                                  'Cancel'),
-                                                            ),
-                                                            TextButton(
-                                                              onPressed: () =>
-                                                                  Navigator.pop(
-                                                                      alertDialogContext,
-                                                                      true),
-                                                              child: Text(
-                                                                  'Confirm'),
-                                                            ),
-                                                          ],
-                                                        );
-                                                      },
-                                                    ) ??
-                                                    false;
-                                            if (confirmDialogResponse) {
-                                              await listViewFeedbackSessionRecord
-                                                  .reference
-                                                  .delete();
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    'Correction Deleted Succesfully',
-                                                    style: TextStyle(
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .primaryText,
-                                                    ),
-                                                  ),
-                                                  duration: Duration(
-                                                      milliseconds: 4000),
-                                                  backgroundColor:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .error,
-                                                ),
-                                              );
-
+                                  return Column(
+                                    children: [
+                                      GlobalListControls(
+                                        controller: _listSearchController,
+                                        sort: _listSort,
+                                        hintText:
+                                            'Search correction sessions...',
+                                        onQueryChanged: (_) =>
+                                            safeSetState(() {}),
+                                        onSortChanged: (value) => safeSetState(
+                                            () => _listSort = value),
+                                      ),
+                                      ListView.separated(
+                                        padding: EdgeInsets.zero,
+                                        shrinkWrap: true,
+                                        scrollDirection: Axis.vertical,
+                                        itemCount:
+                                            listViewFeedbackSessionRecordList
+                                                .length,
+                                        separatorBuilder: (_, __) =>
+                                            SizedBox(height: 10.0),
+                                        itemBuilder: (context, listViewIndex) {
+                                          final listViewFeedbackSessionRecord =
+                                              listViewFeedbackSessionRecordList[
+                                                  listViewIndex];
+                                          return InkWell(
+                                            splashColor: Colors.transparent,
+                                            focusColor: Colors.transparent,
+                                            hoverColor: Colors.transparent,
+                                            highlightColor: Colors.transparent,
+                                            onTap: () async {
                                               context.pushNamed(
-                                                RoutineDetailsPageWidget
+                                                ViewCorrectionItemsPageWidget
                                                     .routeName,
                                                 queryParameters: {
-                                                  'routineRef': serializeParam(
+                                                  'sessionRef': serializeParam(
                                                     listViewFeedbackSessionRecord
-                                                        .routineRef,
+                                                        .reference,
                                                     ParamType.DocumentReference,
+                                                  ),
+                                                  'routineRef': serializeParam(
+                                                    widget!.routineRef,
+                                                    ParamType.DocumentReference,
+                                                  ),
+                                                  'audioUrl': serializeParam(
+                                                    widget!.audioUrl,
+                                                    ParamType.String,
                                                   ),
                                                 }.withoutNulls,
                                               );
-                                            }
-                                          }
-                                        },
-                                        child: Container(
-                                          width: 70.0,
-                                          height: 50.0,
-                                          decoration: BoxDecoration(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                            borderRadius:
-                                                BorderRadius.circular(12.0),
-                                            shape: BoxShape.rectangle,
-                                            border: Border.all(
-                                              color: valueOrDefault<Color>(
-                                                () {
-                                                  if (listViewFeedbackSessionRecord
-                                                          .doneCount >=
-                                                      listViewFeedbackSessionRecord
-                                                          .correctionCount) {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .completedCorrections;
-                                                  } else if ((listViewFeedbackSessionRecord
-                                                              .doneCount <
-                                                          listViewFeedbackSessionRecord
-                                                              .correctionCount) &&
-                                                      (listViewFeedbackSessionRecord
-                                                              .doneCount !=
-                                                          0.0)) {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .partialCorrections;
-                                                  } else if (listViewFeedbackSessionRecord
-                                                          .doneCount ==
-                                                      0.0) {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .notStartedCorrections;
-                                                  } else {
-                                                    return columnRoutinesRecord
-                                                        .color;
-                                                  }
-                                                }(),
-                                                FlutterFlowTheme.of(context)
-                                                    .primary,
-                                              ),
-                                              width: 2.0,
-                                            ),
-                                          ),
-                                          child: Align(
-                                            alignment:
-                                                AlignmentDirectional(0.0, 0.0),
-                                            child: Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(
-                                                      16.0, 0.0, 16.0, 0.0),
-                                              child: Column(
-                                                mainAxisSize: MainAxisSize.max,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    dateTimeFormat(
-                                                        "yMd",
-                                                        listViewFeedbackSessionRecord
-                                                            .sessionDate!),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          fontFamily: 'Garet',
-                                                          fontSize: 16.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
+                                            },
+                                            onLongPress: () async {
+                                              if (valueOrDefault(
+                                                      currentUserDocument
+                                                          ?.userRole,
+                                                      '') !=
+                                                  'parent') {
+                                                var confirmDialogResponse =
+                                                    await showDialog<bool>(
+                                                          context: context,
+                                                          builder:
+                                                              (alertDialogContext) {
+                                                            return AlertDialog(
+                                                              title: Text(
+                                                                  'Delete Correction'),
+                                                              content: Text(
+                                                                  'Are you sure you want to delete this correction?'),
+                                                              actions: [
+                                                                TextButton(
+                                                                  onPressed: () =>
+                                                                      Navigator.pop(
+                                                                          alertDialogContext,
+                                                                          false),
+                                                                  child: Text(
+                                                                      'Cancel'),
+                                                                ),
+                                                                TextButton(
+                                                                  onPressed: () =>
+                                                                      Navigator.pop(
+                                                                          alertDialogContext,
+                                                                          true),
+                                                                  child: Text(
+                                                                      'Confirm'),
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
+                                                        ) ??
+                                                        false;
+                                                if (confirmDialogResponse) {
+                                                  await listViewFeedbackSessionRecord
+                                                      .reference
+                                                      .delete();
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'Correction Deleted Succesfully',
+                                                        style: TextStyle(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .primaryText,
                                                         ),
+                                                      ),
+                                                      duration: Duration(
+                                                          milliseconds: 4000),
+                                                      backgroundColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .error,
+                                                    ),
+                                                  );
+
+                                                  context.pushNamed(
+                                                    RoutineDetailsPageWidget
+                                                        .routeName,
+                                                    queryParameters: {
+                                                      'routineRef':
+                                                          serializeParam(
+                                                        listViewFeedbackSessionRecord
+                                                            .routineRef,
+                                                        ParamType
+                                                            .DocumentReference,
+                                                      ),
+                                                    }.withoutNulls,
+                                                  );
+                                                }
+                                              }
+                                            },
+                                            child: Container(
+                                              width: 70.0,
+                                              height: 50.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(12.0),
+                                                shape: BoxShape.rectangle,
+                                                border: Border.all(
+                                                  color: valueOrDefault<Color>(
+                                                    () {
+                                                      if (listViewFeedbackSessionRecord
+                                                              .doneCount >=
+                                                          listViewFeedbackSessionRecord
+                                                              .correctionCount) {
+                                                        return FlutterFlowTheme
+                                                                .of(context)
+                                                            .completedCorrections;
+                                                      } else if ((listViewFeedbackSessionRecord
+                                                                  .doneCount <
+                                                              listViewFeedbackSessionRecord
+                                                                  .correctionCount) &&
+                                                          (listViewFeedbackSessionRecord
+                                                                  .doneCount !=
+                                                              0.0)) {
+                                                        return FlutterFlowTheme
+                                                                .of(context)
+                                                            .partialCorrections;
+                                                      } else if (listViewFeedbackSessionRecord
+                                                              .doneCount ==
+                                                          0.0) {
+                                                        return FlutterFlowTheme
+                                                                .of(context)
+                                                            .notStartedCorrections;
+                                                      } else {
+                                                        return columnRoutinesRecord
+                                                            .color;
+                                                      }
+                                                    }(),
+                                                    FlutterFlowTheme.of(context)
+                                                        .primary,
                                                   ),
-                                                ],
+                                                  width: 2.0,
+                                                ),
+                                              ),
+                                              child: Align(
+                                                alignment: AlignmentDirectional(
+                                                    0.0, 0.0),
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          16.0, 0.0, 16.0, 0.0),
+                                                  child: Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Text(
+                                                        dateTimeFormat(
+                                                            "yMd",
+                                                            listViewFeedbackSessionRecord
+                                                                .sessionDate!),
+                                                        style: FlutterFlowTheme
+                                                                .of(context)
+                                                            .bodyMedium
+                                                            .override(
+                                                              fontFamily:
+                                                                  'Garet',
+                                                              fontSize: 16.0,
+                                                              letterSpacing:
+                                                                  0.0,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                            ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                        ),
-                                      );
-                                    },
+                                          );
+                                        },
+                                      ),
+                                    ],
                                   );
                                 },
                               ),

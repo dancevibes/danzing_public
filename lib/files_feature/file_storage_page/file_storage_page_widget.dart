@@ -286,7 +286,13 @@ class _FileStoragePageWidgetState extends State<FileStoragePageWidget>
                               return FilesEmptyStateWidget();
                             }
                             List<RoutinesRecord> listViewRoutinesRecordList =
-                                snapshot.data!;
+                                filterAndSortList(
+                              items: snapshot.data!,
+                              query: '',
+                              searchableText: (routine) =>
+                                  routine.routineName,
+                              date: (routine) => routine.createdTime,
+                            );
                             if (listViewRoutinesRecordList.isEmpty) {
                               return RoutinesEmptyStateWidget();
                             }
@@ -567,7 +573,12 @@ class _FileStoragePageWidgetState extends State<FileStoragePageWidget>
                               );
                             }
                             List<RoutinesRecord> listViewRoutinesRecordList =
-                                snapshot.data!;
+                                filterAndSortList(
+                              items: snapshot.data!,
+                              query: '',
+                              searchableText: (routine) => routine.routineName,
+                              date: (routine) => routine.createdTime,
+                            );
                             if (listViewRoutinesRecordList.isEmpty) {
                               return RoutinesEmptyStateWidget();
                             }

@@ -35,7 +35,7 @@ class AdminSettingsModel extends FlutterFlowModel<AdminSettingsWidget> {
 
   bool passwordOpen = true;
 
-  String logoUrl =
+  String profilePhotoUrl =
       'https://firebasestorage.googleapis.com/v0/b/danzing-4ee46.firebasestorage.app/o/users%2FDEy94huLSpfM0Ee3TedCuQT1Fqf2%2Fuploads%2F558-600x600.jpg?alt=media&token=6a557810-4a97-4be9-89ac-ec182f883eeb';
 
   String logoUrl2 =

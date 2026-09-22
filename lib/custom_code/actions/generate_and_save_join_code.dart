@@ -19,14 +19,8 @@ Future<String> generateAndSaveJoinCode(DocumentReference teamRef) async {
     newCode += random.nextInt(10).toString();
   }
 
-  try {
-    // 2. Update the team document with the new code
-    await teamRef.update({
-      'joinCode': newCode,
-    });
-    return newCode;
-  } catch (e) {
-    print('Error updating join code: $e');
-    return 'Error';
-  }
+  await teamRef.update({
+    'joinCode': newCode,
+  });
+  return newCode;
 }

@@ -1210,6 +1210,27 @@ class _AddEventWidgetState extends State<AddEventWidget> {
                                         (_model.endTime == null))
                                     ? null
                                     : () async {
+                                        final attendeeRefs =
+                                            <DocumentReference>[
+                                          currentUserReference!
+                                        ];
+                                        final teamRef =
+                                            currentUserDocument?.teamRef;
+                                        if (teamRef != null) {
+                                          final teamMembers =
+                                              await queryUsersRecordOnce(
+                                            queryBuilder: (usersRecord) =>
+                                                usersRecord.where(
+                                              'teamRef',
+                                              isEqualTo: teamRef,
+                                            ),
+                                          );
+                                          attendeeRefs
+                                            ..clear()
+                                            ..addAll(teamMembers.map(
+                                              (member) => member.reference,
+                                            ));
+                                        }
                                         if (_model.radioButtonValue != null &&
                                             _model.radioButtonValue != '') {
                                           _model.datess = await actions
@@ -1244,6 +1265,7 @@ class _AddEventWidgetState extends State<AddEventWidget> {
                                               notes:
                                                   _model.textController2.text,
                                               ownerRef: currentUserReference,
+                                              attendeeRefs: attendeeRefs,
                                               priority: _model.selectPriority,
                                               recurrence:
                                                   _model.radioButtonValue,
@@ -1268,6 +1290,8 @@ class _AddEventWidgetState extends State<AddEventWidget> {
                                                           .textController2.text,
                                                       ownerRef:
                                                           currentUserReference,
+                                                      attendeeRefs:
+                                                          attendeeRefs,
                                                       priority:
                                                           _model.selectPriority,
                                                       recurrence: _model
@@ -1344,6 +1368,7 @@ class _AddEventWidgetState extends State<AddEventWidget> {
                                             end: _model.datePicked2,
                                             priority: _model.selectPriority,
                                             ownerRef: currentUserReference,
+                                            attendeeRefs: attendeeRefs,
                                             recurrence: _model.recur,
                                           ));
                                           _model.newEvent2 = TimelineEventsRecord
@@ -1362,6 +1387,7 @@ class _AddEventWidgetState extends State<AddEventWidget> {
                                                         _model.selectPriority,
                                                     ownerRef:
                                                         currentUserReference,
+                                                    attendeeRefs: attendeeRefs,
                                                     recurrence: _model.recur,
                                                   ),
                                                   timelineEventsRecordReference2);

@@ -8,5 +8,14 @@ service firebase.storage {
       allow read: if request.auth.uid == userId;
       allow write: if request.auth.uid == userId;
     }
+    match /users/{userId}/pdfs/{fileId}.pdf {
+      allow read: if request.auth.uid == userId ||
+        firestore.get(
+          /databases/(default)/documents/files/$(fileId)
+        ).data.sharedWith.hasAny([
+          /databases/(default)/documents/users/$(request.auth.uid)
+        ]);
+      allow write: if request.auth.uid == userId;
+    }
   }
 }

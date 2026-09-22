@@ -1,6 +1,7 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/corrections_empty_state/corrections_empty_state_widget.dart';
+import '/components/global_list_controls/global_list_controls.dart';
 import '/diaries/edit_notes/edit_notes_widget.dart';
 import '/diaries/edit_recording_name/edit_recording_name_widget.dart';
 import '/diaries/note_picker/note_picker_widget.dart';
@@ -39,6 +40,8 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
   late DiariesHomeModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
+  final _listSearchController = TextEditingController();
+  GlobalListSort _listSort = GlobalListSort.latest;
 
   @override
   void initState() {
@@ -50,6 +53,7 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
 
   @override
   void dispose() {
+    _listSearchController.dispose();
     _model.dispose();
 
     super.dispose();
@@ -328,19 +332,234 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                 return CorrectionsEmptyStateWidget();
                               }
                               List<NotesRecord> columnNotesRecordList =
-                                  snapshot.data!;
+                                  filterAndSortList(
+                                items: snapshot.data!.where((note) =>
+                                    note.audioTitle == null ||
+                                    note.audioTitle == ''),
+                                query: _listSearchController.text,
+                                searchableText: (note) => note.title,
+                                date: (note) => note.updatedAt ?? note.createdAt,
+                                sort: _listSort,
+                              );
 
                               return Column(
                                 mainAxisSize: MainAxisSize.max,
-                                children:
-                                    List.generate(columnNotesRecordList.length,
-                                        (columnIndex) {
+                                children: [
+                                  GlobalListControls(
+                                    controller: _listSearchController,
+                                    sort: _listSort,
+                                    hintText: 'Search notes...',
+                                    onQueryChanged: (_) => safeSetState(() {}),
+                                    onSortChanged: (value) =>
+                                        safeSetState(() => _listSort = value),
+                                  ),
+                                  ...List.generate(columnNotesRecordList.length,
+                                      (columnIndex) {
+                                    final columnNotesRecord =
+                                        columnNotesRecordList[columnIndex];
+                                    return Visibility(
+                                      visible: columnNotesRecord.audioTitle ==
+                                              null ||
+                                          columnNotesRecord.audioTitle == '',
+                                      child: Builder(
+                                        builder: (context) => InkWell(
+                                          splashColor: Colors.transparent,
+                                          focusColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          onTap: () async {
+                                            context.pushNamed(
+                                              ViewNotesWidget.routeName,
+                                              queryParameters: {
+                                                'noteRef': serializeParam(
+                                                  columnNotesRecord,
+                                                  ParamType.Document,
+                                                ),
+                                              }.withoutNulls,
+                                              extra: <String, dynamic>{
+                                                'noteRef': columnNotesRecord,
+                                              },
+                                            );
+                                          },
+                                          onLongPress: () async {
+                                            await showDialog(
+                                              context: context,
+                                              builder: (dialogContext) {
+                                                return Dialog(
+                                                  elevation: 0,
+                                                  insetPadding: EdgeInsets.zero,
+                                                  backgroundColor:
+                                                      Colors.transparent,
+                                                  alignment:
+                                                      AlignmentDirectional(
+                                                              0.0, 0.0)
+                                                          .resolve(
+                                                              Directionality.of(
+                                                                  context)),
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      FocusScope.of(
+                                                              dialogContext)
+                                                          .unfocus();
+                                                      FocusManager
+                                                          .instance.primaryFocus
+                                                          ?.unfocus();
+                                                    },
+                                                    child: EditNotesWidget(
+                                                      noteRef:
+                                                          columnNotesRecord,
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            );
+                                          },
+                                          child: Container(
+                                            width: 500.0,
+                                            height: 100.0,
+                                            decoration: BoxDecoration(
+                                              color: columnNotesRecord.tone,
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                            ),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.max,
+                                              children: [
+                                                Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(10.0, 10.0,
+                                                          10.0, 0.0),
+                                                  child: SingleChildScrollView(
+                                                    scrollDirection:
+                                                        Axis.horizontal,
+                                                    child: Row(
+                                                      mainAxisSize:
+                                                          MainAxisSize.max,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Text(
+                                                          columnNotesRecord
+                                                              .title,
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                fontFamily:
+                                                                    'Garet',
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .secondaryBackground,
+                                                                fontSize: 18.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                              ),
+                                                        ),
+                                                        Icon(
+                                                          Icons
+                                                              .content_paste_rounded,
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .secondaryBackground,
+                                                          size: 30.0,
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                                Text(
+                                                  dateTimeFormat(
+                                                      "yMd",
+                                                      columnNotesRecord
+                                                          .createdAt!),
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .bodyMedium
+                                                      .override(
+                                                        fontFamily: 'Garet',
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .secondaryBackground,
+                                                        fontSize: 14.0,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }).divide(
+                                    SizedBox(height: 5.0),
+                                    filterFn: (columnIndex) {
+                                      final columnNotesRecord =
+                                          columnNotesRecordList[columnIndex];
+                                      return columnNotesRecord.audioTitle ==
+                                              null ||
+                                          columnNotesRecord.audioTitle == '';
+                                    },
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+                        ),
+                      if (_model.dropDownValue == 'recordings')
+                        StreamBuilder<List<NotesRecord>>(
+                          stream: queryNotesRecord(
+                            queryBuilder: (notesRecord) => notesRecord
+                                .where(
+                                  'userRef',
+                                  isEqualTo: currentUserReference,
+                                )
+                                .orderBy('createdAt', descending: true),
+                          ),
+                          builder: (context, snapshot) {
+                            // Customize what your widget looks like when it's loading.
+                            if (!snapshot.hasData) {
+                              return Center(
+                                child: LinearProgressIndicator(
+                                  color: FlutterFlowTheme.of(context).primary,
+                                ),
+                              );
+                            }
+                            List<NotesRecord> columnNotesRecordList =
+                                filterAndSortList(
+                              items: snapshot.data!.where((note) =>
+                                  note.audioTitle != null &&
+                                  note.audioTitle != ''),
+                              query: _listSearchController.text,
+                              searchableText: (note) => note.audioTitle,
+                              date: (note) => note.updatedAt ?? note.createdAt,
+                              sort: _listSort,
+                            );
+
+                            return Column(
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                GlobalListControls(
+                                  controller: _listSearchController,
+                                  sort: _listSort,
+                                  hintText: 'Search recordings...',
+                                  onQueryChanged: (_) => safeSetState(() {}),
+                                  onSortChanged: (value) =>
+                                      safeSetState(() => _listSort = value),
+                                ),
+                                ...List.generate(columnNotesRecordList.length,
+                                    (columnIndex) {
                                   final columnNotesRecord =
                                       columnNotesRecordList[columnIndex];
                                   return Visibility(
                                     visible:
-                                        columnNotesRecord.audioTitle == null ||
-                                            columnNotesRecord.audioTitle == '',
+                                        columnNotesRecord.audioTitle != null &&
+                                            columnNotesRecord.audioTitle != '',
                                     child: Builder(
                                       builder: (context) => InkWell(
                                         splashColor: Colors.transparent,
@@ -349,11 +568,15 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
                                           context.pushNamed(
-                                            ViewNotesWidget.routeName,
+                                            RecordingPlayerWidget.routeName,
                                             queryParameters: {
                                               'noteRef': serializeParam(
                                                 columnNotesRecord,
                                                 ParamType.Document,
+                                              ),
+                                              'notesRef': serializeParam(
+                                                columnNotesRecord.reference,
+                                                ParamType.DocumentReference,
                                               ),
                                             }.withoutNulls,
                                             extra: <String, dynamic>{
@@ -382,7 +605,8 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                                         .instance.primaryFocus
                                                         ?.unfocus();
                                                   },
-                                                  child: EditNotesWidget(
+                                                  child:
+                                                      EditRecordingNameWidget(
                                                     noteRef: columnNotesRecord,
                                                   ),
                                                 ),
@@ -416,7 +640,8 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                                             .spaceBetween,
                                                     children: [
                                                       Text(
-                                                        columnNotesRecord.title,
+                                                        columnNotesRecord
+                                                            .audioTitle,
                                                         style:
                                                             FlutterFlowTheme.of(
                                                                     context)
@@ -437,8 +662,7 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                                                 ),
                                                       ),
                                                       Icon(
-                                                        Icons
-                                                            .content_paste_rounded,
+                                                        Icons.mic_rounded,
                                                         color: FlutterFlowTheme
                                                                 .of(context)
                                                             .secondaryBackground,
@@ -478,185 +702,12 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                   filterFn: (columnIndex) {
                                     final columnNotesRecord =
                                         columnNotesRecordList[columnIndex];
-                                    return columnNotesRecord.audioTitle ==
-                                            null ||
-                                        columnNotesRecord.audioTitle == '';
+                                    return columnNotesRecord.audioTitle !=
+                                            null &&
+                                        columnNotesRecord.audioTitle != '';
                                   },
                                 ),
-                              );
-                            },
-                          ),
-                        ),
-                      if (_model.dropDownValue == 'recordings')
-                        StreamBuilder<List<NotesRecord>>(
-                          stream: queryNotesRecord(
-                            queryBuilder: (notesRecord) => notesRecord
-                                .where(
-                                  'userRef',
-                                  isEqualTo: currentUserReference,
-                                )
-                                .orderBy('createdAt', descending: true),
-                          ),
-                          builder: (context, snapshot) {
-                            // Customize what your widget looks like when it's loading.
-                            if (!snapshot.hasData) {
-                              return Center(
-                                child: LinearProgressIndicator(
-                                  color: FlutterFlowTheme.of(context).primary,
-                                ),
-                              );
-                            }
-                            List<NotesRecord> columnNotesRecordList =
-                                snapshot.data!;
-
-                            return Column(
-                              mainAxisSize: MainAxisSize.max,
-                              children: List.generate(
-                                  columnNotesRecordList.length, (columnIndex) {
-                                final columnNotesRecord =
-                                    columnNotesRecordList[columnIndex];
-                                return Visibility(
-                                  visible:
-                                      columnNotesRecord.audioTitle != null &&
-                                          columnNotesRecord.audioTitle != '',
-                                  child: Builder(
-                                    builder: (context) => InkWell(
-                                      splashColor: Colors.transparent,
-                                      focusColor: Colors.transparent,
-                                      hoverColor: Colors.transparent,
-                                      highlightColor: Colors.transparent,
-                                      onTap: () async {
-                                        context.pushNamed(
-                                          RecordingPlayerWidget.routeName,
-                                          queryParameters: {
-                                            'noteRef': serializeParam(
-                                              columnNotesRecord,
-                                              ParamType.Document,
-                                            ),
-                                            'notesRef': serializeParam(
-                                              columnNotesRecord.reference,
-                                              ParamType.DocumentReference,
-                                            ),
-                                          }.withoutNulls,
-                                          extra: <String, dynamic>{
-                                            'noteRef': columnNotesRecord,
-                                          },
-                                        );
-                                      },
-                                      onLongPress: () async {
-                                        await showDialog(
-                                          context: context,
-                                          builder: (dialogContext) {
-                                            return Dialog(
-                                              elevation: 0,
-                                              insetPadding: EdgeInsets.zero,
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              alignment:
-                                                  AlignmentDirectional(0.0, 0.0)
-                                                      .resolve(
-                                                          Directionality.of(
-                                                              context)),
-                                              child: GestureDetector(
-                                                onTap: () {
-                                                  FocusScope.of(dialogContext)
-                                                      .unfocus();
-                                                  FocusManager
-                                                      .instance.primaryFocus
-                                                      ?.unfocus();
-                                                },
-                                                child: EditRecordingNameWidget(
-                                                  noteRef: columnNotesRecord,
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                        );
-                                      },
-                                      child: Container(
-                                        width: 500.0,
-                                        height: 100.0,
-                                        decoration: BoxDecoration(
-                                          color: columnNotesRecord.tone,
-                                          borderRadius:
-                                              BorderRadius.circular(12.0),
-                                        ),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          children: [
-                                            Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(
-                                                      10.0, 10.0, 10.0, 0.0),
-                                              child: SingleChildScrollView(
-                                                scrollDirection:
-                                                    Axis.horizontal,
-                                                child: Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                      columnNotesRecord
-                                                          .audioTitle,
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily: 'Garet',
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
-                                                            fontSize: 18.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
-                                                    ),
-                                                    Icon(
-                                                      Icons.mic_rounded,
-                                                      color: FlutterFlowTheme
-                                                              .of(context)
-                                                          .secondaryBackground,
-                                                      size: 30.0,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            Text(
-                                              dateTimeFormat("yMd",
-                                                  columnNotesRecord.createdAt!),
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .bodyMedium
-                                                  .override(
-                                                    fontFamily: 'Garet',
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryBackground,
-                                                    fontSize: 14.0,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              }).divide(
-                                SizedBox(height: 5.0),
-                                filterFn: (columnIndex) {
-                                  final columnNotesRecord =
-                                      columnNotesRecordList[columnIndex];
-                                  return columnNotesRecord.audioTitle != null &&
-                                      columnNotesRecord.audioTitle != '';
-                                },
-                              ),
+                              ],
                             );
                           },
                         ),

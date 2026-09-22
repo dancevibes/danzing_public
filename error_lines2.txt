@@ -1,0 +1,69 @@
+  error - Expected to find ']' - lib\diaries\diaries_home\diaries_home_widget.dart:506:31 - expected_token
+  error - Expected to find ']' - lib\diaries\diaries_home\diaries_home_widget.dart:697:29 - expected_token
+  error - Expected to find ')' - lib\files_feature\class_files_page\class_files_page_widget.dart:68:9 - expected_token
+  error - Expected to find ')' - lib\files_feature\class_files_page\class_files_page_widget.dart:116:13 - expected_token
+  error - Expected to find ')' - lib\files_feature\class_files_page\class_files_page_widget.dart:483:32 - expected_token
+  error - Expected to find ']' - lib\files_feature\class_files_page\class_files_page_widget.dart:483:32 - expected_token
+  error - Expected to find ']' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:79:12 - expected_token
+  error - Expected to find ';' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:693:49 - expected_token
+  error - Expected an identifier - lib\files_feature\routine_files_page\routine_files_page_widget.dart:693:50 - missing_identifier
+  error - Unexpected text ','. Try removing the text - lib\files_feature\routine_files_page\routine_files_page_widget.dart:693:50 - unexpected_token
+  error - Expected to find ')' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:694:47 - expected_token
+  error - Expected to find '}' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:694:47 - expected_token
+  error - Expected to find ';' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:696:43 - expected_token
+  error - Expected an identifier - lib\files_feature\routine_files_page\routine_files_page_widget.dart:696:45 - missing_identifier
+  error - Expected to find ')' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:696:45 - expected_token
+  error - Expected to find ']' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:696:45 - expected_token
+  error - Unexpected text ';'. Try removing the text - lib\files_feature\routine_files_page\routine_files_page_widget.dart:696:45 - unexpected_token
+  error - The await expression can only be used in an async function. Try marking the function body with either 'async' or 'async*' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:697:45 - await_in_wrong_context
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:722:59 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:725:59 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:728:59 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:731:59 - undefined_identifier
+  error - Expected to find ';' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:739:41 - expected_token
+  error - Expected to find ')' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:740:39 - expected_token
+  error - Expected to find ']' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:740:39 - expected_token
+  error - The named parameter 'child' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'child' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:741:39 - undefined_named_parameter
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:755:55 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:761:62 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:767:62 - undefined_identifier
+  error - Undefined name 'containerRoutinesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:806:63 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:838:69 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:847:70 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:850:70 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:852:73 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:861:69 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:864:69 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:874:69 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:885:69 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:896:69 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:914:55 - undefined_identifier
+  error - Undefined name 'listViewFilesRecord'. Try correcting the name to one that is defined, or defining the name - lib\files_feature\routine_files_page\routine_files_page_widget.dart:945:57 - undefined_identifier
+  error - Expected an identifier - lib\files_feature\routine_files_page\routine_files_page_widget.dart:966:33 - missing_identifier
+  error - Expected to find ')' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:966:33 - expected_token
+  error - Expected to find ')' - lib\files_feature\routine_files_page\routine_files_page_widget.dart:967:32 - expected_token
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:970:26 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:971:23 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:971:24 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:972:21 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:972:22 - expected_class_member
+  error - Named parameters must be enclosed in curly braces ('{' and '}'). Try surrounding the named parameters in curly braces - lib\files_feature\routine_files_page\routine_files_page_widget.dart:972:45 - named_parameter_outside_group
+  error - A function body must be provided. Try adding a function body - lib\files_feature\routine_files_page\routine_files_page_widget.dart:972:52 - missing_function_body
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:972:52 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:973:19 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:973:20 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:974:17 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:974:18 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:975:15 - expected_class_member
+  error - Expected a class member. Try placing this code inside a class member - lib\files_feature\routine_files_page\routine_files_page_widget.dart:975:16 - expected_class_member
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:976:14 - expected_executable
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:977:11 - expected_executable
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:977:12 - expected_executable
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:978:9 - expected_executable
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:978:10 - expected_executable
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:979:7 - expected_executable
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:979:8 - expected_executable
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:980:5 - expected_executable
+  error - Unexpected text ';'. Try removing the text - lib\files_feature\routine_files_page\routine_files_page_widget.dart:980:6 - unexpected_token
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:981:3 - expected_executable
+  error - Expected a method, getter, setter or operator declaration. This appears to be incomplete code. Try removing it or completing it - lib\files_feature\routine_files_page\routine_files_page_widget.dart:982:1 - expected_executable

@@ -244,6 +244,18 @@ class _AddTeamMembersPage2WidgetState extends State<AddTeamMembersPage2Widget> {
                                     hoverColor: Colors.transparent,
                                     highlightColor: Colors.transparent,
                                     onDoubleTap: () async {
+                                      if (_model.code == null ||
+                                          _model.code!.isEmpty) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'The studio has not generated an invitation code yet.',
+                                            ),
+                                          ),
+                                        );
+                                        return;
+                                      }
                                       await Clipboard.setData(
                                           ClipboardData(text: _model.code!));
                                       ScaffoldMessenger.of(context)

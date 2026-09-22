@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/backend/firebase_storage/storage.dart';
 import 'dart:math';
 import 'dart:ui';
 import '/flutter_flow/custom_functions.dart' as functions;
@@ -303,6 +304,39 @@ class _RecordNotesWidgetState extends State<RecordNotesWidget>
                                             _model.isRecording = false;
                                             safeSetState(() {});
 
+                                            final recordingBytes =
+                                                _model.recordedFileBytes.bytes;
+                                            if (recordingBytes == null ||
+                                                recordingBytes.isEmpty) {
+                                              _model.audio1 = null;
+                                              _model.isUploadingRecording =
+                                                  false;
+                                              safeSetState(() {});
+                                              showSnackbar(
+                                                context,
+                                                'Recording could not be read.',
+                                              );
+                                              return;
+                                            }
+
+                                            final uploadedRecordingUrl =
+                                                await uploadData(
+                                              'users/$currentUserUid/recordings/${DateTime.now().millisecondsSinceEpoch}.m4a',
+                                              recordingBytes,
+                                            );
+                                            if (uploadedRecordingUrl == null) {
+                                              _model.audio1 = null;
+                                              _model.isUploadingRecording =
+                                                  false;
+                                              safeSetState(() {});
+                                              showSnackbar(
+                                                context,
+                                                'Recording upload failed.',
+                                              );
+                                              return;
+                                            }
+                                            _model.audio1 =
+                                                uploadedRecordingUrl;
                                             safeSetState(() {});
                                           },
                                         ),

@@ -127,6 +127,7 @@ Map<String, dynamic> createTimelineEventsRecordData({
   String? location,
   String? notes,
   DocumentReference? ownerRef,
+  List<DocumentReference>? attendeeRefs,
   String? priority,
   String? recurrence,
 }) {
@@ -138,6 +139,7 @@ Map<String, dynamic> createTimelineEventsRecordData({
       'location': location,
       'notes': notes,
       'ownerRef': ownerRef,
+      'attendeeRefs': attendeeRefs,
       'priority': priority,
       'recurrence': recurrence,
     }.withoutNulls,

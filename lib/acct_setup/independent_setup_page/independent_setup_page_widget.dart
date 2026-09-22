@@ -389,8 +389,7 @@ class _IndependentSetupPageWidgetState extends State<IndependentSetupPageWidget>
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
                               ),
-                              if ((_model.logoUrl == null ||
-                                      _model.logoUrl == '') ||
+                              if ((_model.logoUrl == '') ||
                                   (_model.logoUrl ==
                                       'https://images.unsplash.com/photo-1547153760-18fc86324498?ixid=M3w4MjcwNjd8MHwxfHNlYXJjaHwxfHxkYW5jZXJ8ZW58MHx8fHwxNzcyNDE2NTIyfDA&ixlib=rb-4.1.0&fit=max&q=80'))
                                 Container(
@@ -405,8 +404,7 @@ class _IndependentSetupPageWidgetState extends State<IndependentSetupPageWidget>
                                     fit: BoxFit.cover,
                                   ),
                                 ),
-                              if ((_model.logoUrl != null &&
-                                      _model.logoUrl != '') &&
+                              if ((_model.logoUrl != '') &&
                                   (_model.logoUrl !=
                                       'https://images.unsplash.com/photo-1547153760-18fc86324498?ixid=M3w4MjcwNjd8MHwxfHNlYXJjaHwxfHxkYW5jZXJ8ZW58MHx8fHwxNzcyNDE2NTIyfDA&ixlib=rb-4.1.0&fit=max&q=80'))
                                 Container(

@@ -623,6 +623,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => AddEventWidget(),
         ),
         FFRoute(
+          name: PdfScheduleImportWidget.routeName,
+          path: PdfScheduleImportWidget.routePath,
+          builder: (context, params) => PdfScheduleImportWidget(),
+        ),
+        FFRoute(
           name: EventDetailsWidget.routeName,
           path: EventDetailsWidget.routePath,
           asyncParams: {

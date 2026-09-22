@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/components/global_list_controls/global_list_controls.dart';
 import '/files_feature/edit_vid_name/edit_vid_name_widget.dart';
 import '/files_feature/upload_picker/upload_picker_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -42,6 +43,8 @@ class ClassFilesPageWidget extends StatefulWidget {
 class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
     with TickerProviderStateMixin {
   late ClassFilesPageModel _model;
+  final _listSearchController = TextEditingController();
+  GlobalListSort _listSort = GlobalListSort.latest;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -72,6 +75,7 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
 
   @override
   void dispose() {
+    _listSearchController.dispose();
     _model.dispose();
 
     super.dispose();
@@ -248,9 +252,7 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                                 routineRef:
                                                     containerRoutinesRecord
                                                         .reference,
-                                              ),
-                                            ),
-                                          );
+                                              );
                                         },
                                       );
                                     },
@@ -277,13 +279,29 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                 return Center(
                                   child: LinearProgressIndicator(
                                     color: FlutterFlowTheme.of(context).primary,
-                                  ),
-                                );
+                                  );
                               }
                               List<FilesRecord> listViewFilesRecordList =
-                                  snapshot.data!;
+                                  filterAndSortList(
+                                    items: snapshot.data!,
+                                    query: _listSearchController.text,
+                                    searchableText: (file) =>
+                                        '${file.fileName} ${file.musicName}',
+                                    date: (file) => file.createdAt,
+                                    sort: _listSort,
+                                  );
 
-                              return ListView.separated(
+                              return Column(
+                                children: [
+                                  GlobalListControls(
+                                    controller: _listSearchController,
+                                    sort: _listSort,
+                                    hintText: 'Search files...',
+                                    onQueryChanged: (_) => safeSetState(() {}),
+                                    onSortChanged: (value) =>
+                                        safeSetState(() => _listSort = value),
+                                  ),
+                                  ListView.separated(
                                 padding: EdgeInsets.fromLTRB(
                                   0,
                                   5.0,

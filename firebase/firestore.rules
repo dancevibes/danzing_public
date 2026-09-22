@@ -87,9 +87,19 @@ service cloud.firestore {
     }
 
     match /files/{document} {
-      allow create: if request.auth != null;
-      allow read: if request.auth != null;
-      allow write: if request.auth != null;
+      allow create: if signedIn() &&
+        request.resource.data.uploadedBy == userRef() &&
+        (!('sharedWith' in request.resource.data) ||
+         userRef() in request.resource.data.sharedWith);
+      allow read: if signedIn() &&
+        (resource.data.uploadedBy == userRef() ||
+         userRef() in resource.data.sharedWith ||
+         (resource.data.teamRef != null &&
+          resource.data.teamRef == get(userRef()).data.teamRef &&
+          get(userRef()).data.isAdmin == true));
+      allow update: if signedIn() &&
+        (resource.data.uploadedBy == userRef() ||
+         get(userRef()).data.isAdmin == true);
       allow delete: if false;
     }
 
@@ -116,9 +126,12 @@ service cloud.firestore {
 
     match /users/{parent}/timelineEvents/{document} {
       allow create: if request.auth.uid == parent;
-      allow read: if request.auth.uid == parent;
-      allow write: if request.auth.uid == parent;
-      allow delete: if request.auth.uid == parent;
+      allow read: if request.auth.uid == parent ||
+        userRef() in resource.data.attendeeRefs;
+      allow write: if request.auth.uid == parent ||
+        get(userRef()).data.isAdmin == true;
+      allow delete: if request.auth.uid == parent ||
+        get(userRef()).data.isAdmin == true;
     }
 
     match /users/{parent}/checklists/{document} {

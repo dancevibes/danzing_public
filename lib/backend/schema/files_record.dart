@@ -86,6 +86,11 @@ class FilesRecord extends FirestoreRecord {
   bool get isRecording => _isRecording ?? false;
   bool hasIsRecording() => _isRecording != null;
 
+  // "sharedWith" field.
+  List<DocumentReference>? _sharedWith;
+  List<DocumentReference> get sharedWith => _sharedWith ?? const [];
+  bool hasSharedWith() => _sharedWith != null;
+
   // "vidClassify" field.
   String? _vidClassify;
   String get vidClassify => _vidClassify ?? '';
@@ -106,6 +111,7 @@ class FilesRecord extends FirestoreRecord {
     _musicPath = snapshotData['musicPath'] as String?;
     _displayName = snapshotData['display_name'] as String?;
     _isRecording = snapshotData['isRecording'] as bool?;
+    _sharedWith = getDataList(snapshotData['sharedWith']);
     _vidClassify = snapshotData['vidClassify'] as String?;
   }
 
@@ -157,6 +163,7 @@ Map<String, dynamic> createFilesRecordData({
   String? musicPath,
   String? displayName,
   bool? isRecording,
+  List<DocumentReference>? sharedWith,
   String? vidClassify,
 }) {
   final firestoreData = mapToFirestore(
@@ -175,6 +182,7 @@ Map<String, dynamic> createFilesRecordData({
       'musicPath': musicPath,
       'display_name': displayName,
       'isRecording': isRecording,
+      'sharedWith': sharedWith,
       'vidClassify': vidClassify,
     }.withoutNulls,
   );
@@ -187,6 +195,7 @@ class FilesRecordDocumentEquality implements Equality<FilesRecord> {
 
   @override
   bool equals(FilesRecord? e1, FilesRecord? e2) {
+    const listEquality = ListEquality();
     return e1?.fileName == e2?.fileName &&
         e1?.filePath == e2?.filePath &&
         e1?.fileType == e2?.fileType &&
@@ -201,6 +210,7 @@ class FilesRecordDocumentEquality implements Equality<FilesRecord> {
         e1?.musicPath == e2?.musicPath &&
         e1?.displayName == e2?.displayName &&
         e1?.isRecording == e2?.isRecording &&
+        listEquality.equals(e1?.sharedWith, e2?.sharedWith) &&
         e1?.vidClassify == e2?.vidClassify;
   }
 
@@ -220,6 +230,7 @@ class FilesRecordDocumentEquality implements Equality<FilesRecord> {
         e?.musicPath,
         e?.displayName,
         e?.isRecording,
+        e?.sharedWith,
         e?.vidClassify
       ]);
 
