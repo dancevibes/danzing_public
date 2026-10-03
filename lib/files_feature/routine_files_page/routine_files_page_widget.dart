@@ -326,7 +326,8 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                               true),
                                                       child: Text('Yes'),
                                                     ),
-                                                  );
+                                                  ],
+                                                );
                                               },
                                             ) ??
                                             false;
@@ -429,6 +430,7 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                     elevation: 0.0,
                                     pauseOnNavigate: false,
                                     playInBackground: PlayInBackground.enabled,
+                                    enablePlaybackEnhancements: true,
                                   ),
                                 ),
                               ),
@@ -554,13 +556,13 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                           }
                           List<FilesRecord> listViewFilesRecordList =
                               filterAndSortList(
-                                items: snapshot.data!,
-                                query: _listSearchController.text,
-                                searchableText: (file) =>
-                                    '${file.fileName} ${file.musicName}',
-                                date: (file) => file.createdAt,
-                                sort: _listSort,
-                              );
+                            items: snapshot.data!,
+                            query: _listSearchController.text,
+                            searchableText: (file) =>
+                                '${file.fileName} ${file.musicName}',
+                            date: (file) => file.createdAt,
+                            sort: _listSort,
+                          );
 
                           return Column(
                             children: [
@@ -580,392 +582,422 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                 separatorBuilder: (_, __) =>
                                     SizedBox(height: 5.0),
                                 itemBuilder: (context, listViewIndex) {
-                              final listViewFilesRecord =
-                                  listViewFilesRecordList[listViewIndex];
-                              return Column(
-                                mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Builder(
-                                    builder: (context) => InkWell(
-                                      splashColor: Colors.transparent,
-                                      focusColor: Colors.transparent,
-                                      hoverColor: Colors.transparent,
-                                      highlightColor: Colors.transparent,
-                                      onTap: () async {
-                                        if (listViewFilesRecord.hasVideoUrl()) {
-                                          context.pushNamed(
-                                            VideoPlayerPageWidget.routeName,
-                                            queryParameters: {
-                                              'routineRef': serializeParam(
-                                                listViewFilesRecord.routineRef,
-                                                ParamType.DocumentReference,
-                                              ),
-                                              'videoURL': serializeParam(
-                                                listViewFilesRecord.videoUrl,
-                                                ParamType.String,
-                                              ),
-                                              'videoName': serializeParam(
-                                                listViewFilesRecord.fileName,
-                                                ParamType.String,
-                                              ),
-                                              'fileRef': serializeParam(
-                                                listViewFilesRecord.reference,
-                                                ParamType.DocumentReference,
-                                              ),
-                                            }.withoutNulls,
-                                          );
-                                        } else {
-                                          context.pushNamed(
-                                            AudioPlayerPageWidget.routeName,
-                                            queryParameters: {
-                                              'routineRef': serializeParam(
-                                                listViewFilesRecord.routineRef,
-                                                ParamType.DocumentReference,
-                                              ),
-                                              'audioURL': serializeParam(
-                                                listViewFilesRecord.audioUrl,
-                                                ParamType.String,
-                                              ),
-                                              'audioName': serializeParam(
-                                                listViewFilesRecord.fileName,
-                                                ParamType.String,
-                                              ),
-                                              'fileRef': serializeParam(
-                                                listViewFilesRecord.reference,
-                                                ParamType.DocumentReference,
-                                              ),
-                                            }.withoutNulls,
-                                          );
-                                        }
-                                      },
-                                      onLongPress: () async {
-                                        if (valueOrDefault(
-                                                currentUserDocument?.userRole,
-                                                '') !=
-                                            'parent') {
-                                          if (listViewFilesRecord
-                                              .hasVideoUrl()) {
-                                            await showDialog(
-                                              context: context,
-                                              builder: (dialogContext) {
-                                                return Dialog(
-                                                  elevation: 0,
-                                                  insetPadding: EdgeInsets.zero,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                              0.0, 0.0)
-                                                          .resolve(
-                                                              Directionality.of(
-                                                                  context)),
-                                                  child: GestureDetector(
-                                                    onTap: () {
-                                                      FocusScope.of(
-                                                              dialogContext)
-                                                          .unfocus();
-                                                      FocusManager
-                                                          .instance.primaryFocus
-                                                          ?.unfocus();
-                                                    },
-                                                    child: EditVidNameWidget(
-                                                      fileName:
-                                                          listViewFilesRecord
-                                                              .fileName,
-                                                      filePath:
-                                                          listViewFilesRecord
-                                                              .filePath,
-                                                      videoUrl:
-                                                          listViewFilesRecord
-                                                              .videoUrl,
-                                                      filesRef:
-                                                          listViewFilesRecord
-                                                              .reference,
-                                                      isClass:
-                                                          containerRoutinesRecord
-                                                                  .isClass,
-                                                    ),
+                                  final listViewFilesRecord =
+                                      listViewFilesRecordList[listViewIndex];
+                                  return Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Builder(
+                                        builder: (context) => InkWell(
+                                          splashColor: Colors.transparent,
+                                          focusColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          onTap: () async {
+                                            if (listViewFilesRecord
+                                                .hasVideoUrl()) {
+                                              context.pushNamed(
+                                                VideoPlayerPageWidget.routeName,
+                                                queryParameters: {
+                                                  'routineRef': serializeParam(
+                                                    listViewFilesRecord
+                                                        .routineRef,
+                                                    ParamType.DocumentReference,
                                                   ),
+                                                  'videoURL': serializeParam(
+                                                    listViewFilesRecord
+                                                        .videoUrl,
+                                                    ParamType.String,
+                                                  ),
+                                                  'videoName': serializeParam(
+                                                    listViewFilesRecord
+                                                        .fileName,
+                                                    ParamType.String,
+                                                  ),
+                                                  'fileRef': serializeParam(
+                                                    listViewFilesRecord
+                                                        .reference,
+                                                    ParamType.DocumentReference,
+                                                  ),
+                                                }.withoutNulls,
                                               );
-                                              },
-                                            );
-                                          } else {
-                                            await showDialog(
-                                              context: context,
-                                              builder: (dialogContext) {
-                                                return Dialog(
-                                                  elevation: 0,
-                                                  insetPadding: EdgeInsets.zero,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                              0.0, 0.0)
-                                                          .resolve(
-                                                              Directionality.of(
-                                                                  context)),
-                                                  child: GestureDetector(
-                                                    onTap: () {
-                                                      FocusScope.of(
-                                                              dialogContext)
-                                                          .unfocus();
-                                                      FocusManager
-                                                          .instance.primaryFocus
-                                                          ?.unfocus();
-                                                    },
-                                                    child: EditAudioNameWidget(
-                                                      fileName:
-                                                          listViewFilesRecord
-                                                              .fileName,
-                                                      filePath:
-                                                          listViewFilesRecord
-                                                              .filePath,
-                                                      audioUrl:
-                                                          listViewFilesRecord
-                                                              .audioUrl,
-                                                      filesRef:
-                                                          listViewFilesRecord
-                                                              .reference,
-                                                    ),
+                                            } else {
+                                              context.pushNamed(
+                                                AudioPlayerPageWidget.routeName,
+                                                queryParameters: {
+                                                  'routineRef': serializeParam(
+                                                    listViewFilesRecord
+                                                        .routineRef,
+                                                    ParamType.DocumentReference,
                                                   ),
-                                                );
-                                              },
-                                            );
-                                          }
-                                        }
-                                      },
-                                      child: ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(12.0),
-                                        child: Container(
-                                          height: 90.0,
-                                          decoration: BoxDecoration(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                            borderRadius:
-                                                BorderRadius.circular(12.0),
-                                            shape: BoxShape.rectangle,
-                                            border: Border.all(
-                                              color: valueOrDefault<Color>(
-                                                () {
-                                                  if (listViewFilesRecord
-                                                          .fileType ==
-                                                      'mark') {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .mark;
-                                                  } else if (listViewFilesRecord
-                                                          .fileType ==
-                                                      'walkthrough') {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .walkthrough;
-                                                  } else if (listViewFilesRecord
-                                                          .fileType ==
-                                                      'full out') {
-                                                    return Color(0x00000000);
-                                                  } else {
-                                                    return FlutterFlowTheme.of(
-                                                            context)
-                                                        .tertiary;
-                                                  }
-                                                }(),
-                                                FlutterFlowTheme.of(context)
-                                                    .tertiary,
-                                              ),
-                                              width: 4.0,
-                                            ),
-                                          ),
-                                          child: Column(
-                                            mainAxisSize: MainAxisSize.max,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              SingleChildScrollView(
-                                                scrollDirection:
-                                                    Axis.horizontal,
-                                                child: Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    FutureBuilder<int>(
-                                                      future:
-                                                          queryFilesRecordCount(
-                                                        queryBuilder:
-                                                            (filesRecord) =>
-                                                                filesRecord
-                                                                    .where(
-                                                          'routineRef',
-                                                          isEqualTo:
+                                                  'audioURL': serializeParam(
+                                                    listViewFilesRecord
+                                                        .audioUrl,
+                                                    ParamType.String,
+                                                  ),
+                                                  'audioName': serializeParam(
+                                                    listViewFilesRecord
+                                                        .fileName,
+                                                    ParamType.String,
+                                                  ),
+                                                  'fileRef': serializeParam(
+                                                    listViewFilesRecord
+                                                        .reference,
+                                                    ParamType.DocumentReference,
+                                                  ),
+                                                }.withoutNulls,
+                                              );
+                                            }
+                                          },
+                                          onLongPress: () async {
+                                            if (valueOrDefault(
+                                                    currentUserDocument
+                                                        ?.userRole,
+                                                    '') !=
+                                                'parent') {
+                                              if (listViewFilesRecord
+                                                  .hasVideoUrl()) {
+                                                await showDialog(
+                                                  context: context,
+                                                  builder: (dialogContext) {
+                                                    return Dialog(
+                                                      elevation: 0,
+                                                      insetPadding:
+                                                          EdgeInsets.zero,
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                                  0.0, 0.0)
+                                                              .resolve(
+                                                                  Directionality.of(
+                                                                      context)),
+                                                      child: GestureDetector(
+                                                        onTap: () {
+                                                          FocusScope.of(
+                                                                  dialogContext)
+                                                              .unfocus();
+                                                          FocusManager.instance
+                                                              .primaryFocus
+                                                              ?.unfocus();
+                                                        },
+                                                        child:
+                                                            EditVidNameWidget(
+                                                          fileName:
+                                                              listViewFilesRecord
+                                                                  .fileName,
+                                                          filePath:
+                                                              listViewFilesRecord
+                                                                  .filePath,
+                                                          videoUrl:
+                                                              listViewFilesRecord
+                                                                  .videoUrl,
+                                                          filesRef:
+                                                              listViewFilesRecord
+                                                                  .reference,
+                                                          isClass:
                                                               containerRoutinesRecord
+                                                                  .isClass,
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                );
+                                              } else {
+                                                await showDialog(
+                                                  context: context,
+                                                  builder: (dialogContext) {
+                                                    return Dialog(
+                                                      elevation: 0,
+                                                      insetPadding:
+                                                          EdgeInsets.zero,
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                                  0.0, 0.0)
+                                                              .resolve(
+                                                                  Directionality.of(
+                                                                      context)),
+                                                      child: GestureDetector(
+                                                        onTap: () {
+                                                          FocusScope.of(
+                                                                  dialogContext)
+                                                              .unfocus();
+                                                          FocusManager.instance
+                                                              .primaryFocus
+                                                              ?.unfocus();
+                                                        },
+                                                        child:
+                                                            EditAudioNameWidget(
+                                                          fileName:
+                                                              listViewFilesRecord
+                                                                  .fileName,
+                                                          filePath:
+                                                              listViewFilesRecord
+                                                                  .filePath,
+                                                          audioUrl:
+                                                              listViewFilesRecord
+                                                                  .audioUrl,
+                                                          filesRef:
+                                                              listViewFilesRecord
                                                                   .reference,
                                                         ),
                                                       ),
-                                                      builder:
-                                                          (context, snapshot) {
-                                                        // Customize what your widget looks like when it's loading.
-                                                        if (!snapshot.hasData) {
-                                                          return Center(
-                                                            child:
-                                                                LinearProgressIndicator(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .primary,
-                                                            ),
-                                                          );
-                                                        }
-                                                        int rowCount =
-                                                            snapshot.data!;
-
-                                                        return Row(
-                                                          mainAxisSize:
-                                                              MainAxisSize.max,
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Row(
-                                                              mainAxisSize:
-                                                                  MainAxisSize
-                                                                      .min,
-                                                              children: [
-                                                                if (listViewFilesRecord
-                                                                    .isRecording)
-                                                                  Icon(
-                                                                    Icons
-                                                                        .mic_rounded,
-                                                                    color: Color(
-                                                                        0xFFB84CD2),
-                                                                    size: 50.0,
-                                                                  ),
-                                                                if ((listViewFilesRecord
-                                                                            .isRecording !=
-                                                                        true) &&
-                                                                    (listViewFilesRecord.audioUrl !=
-                                                                            null &&
-                                                                        listViewFilesRecord.audioUrl !=
-                                                                            ''))
-                                                                  Icon(
-                                                                    Icons
-                                                                        .graphic_eq_rounded,
-                                                                    color: Color(
-                                                                        0xFF693476),
-                                                                    size: 50.0,
-                                                                  ),
-                                                                if (listViewFilesRecord
-                                                                            .videoUrl !=
-                                                                        null &&
-                                                                    listViewFilesRecord
-                                                                            .videoUrl !=
-                                                                        '')
-                                                                  Icon(
-                                                                    Icons
-                                                                        .videocam,
-                                                                    color: Color(
-                                                                        0xFF650B7E),
-                                                                    size: 50.0,
-                                                                  ),
-                                                                if (listViewFilesRecord
-                                                                        .vidClassify ==
-                                                                    'full out')
-                                                                  Icon(
-                                                                    Icons
-                                                                        .bolt_rounded,
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .fullOut,
-                                                                    size: 40.0,
-                                                                  ),
-                                                                if (listViewFilesRecord
-                                                                        .vidClassify ==
-                                                                    'walkthrough')
-                                                                  Icon(
-                                                                    Icons
-                                                                        .spoke_outlined,
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .walkthrough,
-                                                                    size: 40.0,
-                                                                  ),
-                                                                if (listViewFilesRecord
-                                                                        .vidClassify ==
-                                                                    'mark')
-                                                                  Icon(
-                                                                    Icons
-                                                                        .draw_rounded,
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .mark,
-                                                                    size: 40.0,
-                                                                  ),
-                                                              ],
-                                                            ),
-                                                          );
-                                                      },
-                                                    ),
-                                                    AutoSizeText(
-                                                      listViewFilesRecord
-                                                          .fileName,
-                                                      maxLines: 1,
-                                                      minFontSize: 12.0,
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily: 'Garet',
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .primaryText,
-                                                            fontSize: 18.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                    ),
-                                                  ],
+                                                    );
+                                                  },
+                                                );
+                                              }
+                                            }
+                                          },
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(12.0),
+                                            child: Container(
+                                              height: 90.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(12.0),
+                                                shape: BoxShape.rectangle,
+                                                border: Border.all(
+                                                  color: valueOrDefault<Color>(
+                                                    () {
+                                                      if (listViewFilesRecord
+                                                              .fileType ==
+                                                          'mark') {
+                                                        return FlutterFlowTheme
+                                                                .of(context)
+                                                            .mark;
+                                                      } else if (listViewFilesRecord
+                                                              .fileType ==
+                                                          'walkthrough') {
+                                                        return FlutterFlowTheme
+                                                                .of(context)
+                                                            .walkthrough;
+                                                      } else if (listViewFilesRecord
+                                                              .fileType ==
+                                                          'full out') {
+                                                        return Color(
+                                                            0x00000000);
+                                                      } else {
+                                                        return FlutterFlowTheme
+                                                                .of(context)
+                                                            .tertiary;
+                                                      }
+                                                    }(),
+                                                    FlutterFlowTheme.of(context)
+                                                        .tertiary,
+                                                  ),
+                                                  width: 4.0,
                                                 ),
                                               ),
-                                              Row(
+                                              child: Column(
                                                 mainAxisSize: MainAxisSize.max,
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.center,
                                                 children: [
-                                                  Text(
-                                                    dateTimeFormat(
-                                                        "yMd",
-                                                        listViewFilesRecord
-                                                            .createdAt!),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          fontFamily: 'Garet',
-                                                          fontSize: 12.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.normal,
+                                                  SingleChildScrollView(
+                                                    scrollDirection:
+                                                        Axis.horizontal,
+                                                    child: Row(
+                                                      mainAxisSize:
+                                                          MainAxisSize.max,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      children: [
+                                                        FutureBuilder<int>(
+                                                          future:
+                                                              queryFilesRecordCount(
+                                                            queryBuilder:
+                                                                (filesRecord) =>
+                                                                    filesRecord
+                                                                        .where(
+                                                              'routineRef',
+                                                              isEqualTo:
+                                                                  containerRoutinesRecord
+                                                                      .reference,
+                                                            ),
+                                                          ),
+                                                          builder: (context,
+                                                              snapshot) {
+                                                            // Customize what your widget looks like when it's loading.
+                                                            if (!snapshot
+                                                                .hasData) {
+                                                              return Center(
+                                                                child:
+                                                                    LinearProgressIndicator(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primary,
+                                                                ),
+                                                              );
+                                                            }
+                                                            int rowCount =
+                                                                snapshot.data!;
+
+                                                            return Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Row(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .min,
+                                                                  children: [
+                                                                    if (listViewFilesRecord
+                                                                        .isRecording)
+                                                                      Icon(
+                                                                        Icons
+                                                                            .mic_rounded,
+                                                                        color: Color(
+                                                                            0xFFB84CD2),
+                                                                        size:
+                                                                            50.0,
+                                                                      ),
+                                                                    if ((listViewFilesRecord.isRecording !=
+                                                                            true) &&
+                                                                        (listViewFilesRecord.audioUrl !=
+                                                                                null &&
+                                                                            listViewFilesRecord.audioUrl !=
+                                                                                ''))
+                                                                      Icon(
+                                                                        Icons
+                                                                            .graphic_eq_rounded,
+                                                                        color: Color(
+                                                                            0xFF693476),
+                                                                        size:
+                                                                            50.0,
+                                                                      ),
+                                                                    if (listViewFilesRecord.videoUrl !=
+                                                                            null &&
+                                                                        listViewFilesRecord.videoUrl !=
+                                                                            '')
+                                                                      Icon(
+                                                                        Icons
+                                                                            .videocam,
+                                                                        color: Color(
+                                                                            0xFF650B7E),
+                                                                        size:
+                                                                            50.0,
+                                                                      ),
+                                                                    if (listViewFilesRecord
+                                                                            .vidClassify ==
+                                                                        'full out')
+                                                                      Icon(
+                                                                        Icons
+                                                                            .bolt_rounded,
+                                                                        color: FlutterFlowTheme.of(context)
+                                                                            .fullOut,
+                                                                        size:
+                                                                            40.0,
+                                                                      ),
+                                                                    if (listViewFilesRecord
+                                                                            .vidClassify ==
+                                                                        'walkthrough')
+                                                                      Icon(
+                                                                        Icons
+                                                                            .spoke_outlined,
+                                                                        color: FlutterFlowTheme.of(context)
+                                                                            .walkthrough,
+                                                                        size:
+                                                                            40.0,
+                                                                      ),
+                                                                    if (listViewFilesRecord
+                                                                            .vidClassify ==
+                                                                        'mark')
+                                                                      Icon(
+                                                                        Icons
+                                                                            .draw_rounded,
+                                                                        color: FlutterFlowTheme.of(context)
+                                                                            .mark,
+                                                                        size:
+                                                                            40.0,
+                                                                      ),
+                                                                  ],
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
                                                         ),
+                                                        AutoSizeText(
+                                                          listViewFilesRecord
+                                                              .fileName,
+                                                          maxLines: 1,
+                                                          minFontSize: 12.0,
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                fontFamily:
+                                                                    'Garet',
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryText,
+                                                                fontSize: 18.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                              ),
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Text(
+                                                        dateTimeFormat(
+                                                            "yMd",
+                                                            listViewFilesRecord
+                                                                .createdAt!),
+                                                        style: FlutterFlowTheme
+                                                                .of(context)
+                                                            .bodyMedium
+                                                            .override(
+                                                              fontFamily:
+                                                                  'Garet',
+                                                              fontSize: 12.0,
+                                                              letterSpacing:
+                                                                  0.0,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .normal,
+                                                            ),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ],
                                               ),
-                                            ],
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ),
-                                ],
-                              );
-                            },
+                                    ],
+                                  );
+                                },
+                              ),
+                            ].divide(SizedBox(height: 3.0)),
                           );
                         },
                       ),
-                    ].divide(SizedBox(height: 3.0)),
+                    ],
                   ),
                 ),
               );

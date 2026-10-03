@@ -102,9 +102,11 @@ dependencies:
   intl: ^0.20.3
   json_path: 0.7.2
   just_audio: ^0.9.36
+  just_waveform: ^0.0.7
   lottie: 3.1.2
   mime_type: 1.0.0
   page_transition: ^2.2.2
+  path: ^1.9.0
   path_provider: 2.1.4
   path_provider_android: 2.2.10
   path_provider_foundation: 2.4.0

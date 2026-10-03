@@ -245,6 +245,7 @@ class _AudioPlayerPageWidgetState extends State<AudioPlayerPageWidget>
                         elevation: 0.0,
                         pauseOnNavigate: false,
                         playInBackground: PlayInBackground.enabled,
+                        enablePlaybackEnhancements: true,
                       ),
                     ),
                   ),
