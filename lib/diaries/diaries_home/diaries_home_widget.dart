@@ -68,7 +68,7 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -389,7 +389,6 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
-                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -592,7 +591,6 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                                 elevation: 0,
                                                 insetPadding: EdgeInsets.zero,
                                                 backgroundColor:
-                                                    Colors.transparent,
                                                 alignment: AlignmentDirectional(
                                                         0.0, 0.0)
                                                     .resolve(Directionality.of(

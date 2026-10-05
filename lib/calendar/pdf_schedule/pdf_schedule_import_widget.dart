@@ -8,14 +8,17 @@ import 'package:url_launcher/url_launcher.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
+import '/calendar/event_type_style.dart';
 import 'pdf_schedule_permissions.dart';
 import 'pdf_schedule_service.dart';
 
 class PdfScheduleImportWidget extends StatefulWidget {
-  const PdfScheduleImportWidget({super.key});
+  const PdfScheduleImportWidget({super.key, this.eventType});
 
   static const routeName = 'PdfScheduleImport';
   static const routePath = '/pdfScheduleImport';
+
+  final String? eventType;
 
   @override
   State<PdfScheduleImportWidget> createState() =>
@@ -126,6 +129,8 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
         notes: 'Imported from ${_fileName ?? 'PDF schedule'}',
         ownerRef: parent,
         attendeeRefs: [parent],
+        priority: eventPriorityForType(widget.eventType ?? 'Competition'),
+        eventType: widget.eventType ?? 'Competition',
       ));
       existingKeys.add(key);
     }

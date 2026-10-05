@@ -90,7 +90,7 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -361,7 +361,6 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
-                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)

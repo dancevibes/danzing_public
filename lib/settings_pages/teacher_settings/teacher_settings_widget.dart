@@ -102,7 +102,7 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
   Widget build(BuildContext context) {
     return Scaffold(
       key: scaffoldKey,
-      backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
         automaticallyImplyLeading: false,
@@ -267,7 +267,6 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                           duration:
                                               Duration(milliseconds: 4000),
                                           backgroundColor:
-                                              FlutterFlowTheme.of(context)
                                                   .success,
                                         ),
                                       );
@@ -827,7 +826,6 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                                         insetPadding:
                                                             EdgeInsets.zero,
                                                         backgroundColor:
-                                                            Colors.transparent,
                                                         alignment:
                                                             AlignmentDirectional(
                                                                     0.0, 0.0)
@@ -860,7 +858,6 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                                       duration: Duration(
                                                           milliseconds: 4000),
                                                       backgroundColor:
-                                                          FlutterFlowTheme.of(
                                                                   context)
                                                               .success,
                                                     ),
@@ -1165,7 +1162,7 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                                 BorderRadius.circular(12.0),
                                           ),
                                           filled: true,
-                                          fillColor: Color(0xFFF1F4F8),
+                                          fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                           suffixIcon: InkWell(
                                             onTap: () async {
                                               safeSetState(() => _model
@@ -1269,7 +1266,7 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                                 BorderRadius.circular(12.0),
                                           ),
                                           filled: true,
-                                          fillColor: Color(0xFFF1F4F8),
+                                          fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                           suffixIcon: InkWell(
                                             onTap: () async {
                                               safeSetState(() => _model
@@ -1695,7 +1692,7 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                                 BorderRadius.circular(12.0),
                                           ),
                                           filled: true,
-                                          fillColor: Color(0xFFF1F4F8),
+                                          fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                         ),
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
@@ -1820,7 +1817,7 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                                   BorderRadius.circular(12.0),
                                             ),
                                             filled: true,
-                                            fillColor: Color(0xFFF1F4F8),
+                                            fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                           ),
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium

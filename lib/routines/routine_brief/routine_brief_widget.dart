@@ -116,7 +116,7 @@ class _RoutineBriefWidgetState extends State<RoutineBriefWidget>
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
-            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             body: Center(
               child: LinearProgressIndicator(
                 color: FlutterFlowTheme.of(context).primary,
@@ -134,7 +134,7 @@ class _RoutineBriefWidgetState extends State<RoutineBriefWidget>
           },
           child: Scaffold(
             key: scaffoldKey,
-            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
               automaticallyImplyLeading: false,

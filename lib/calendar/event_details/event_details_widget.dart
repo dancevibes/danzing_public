@@ -1,5 +1,6 @@
 import '/backend/backend.dart';
 import '/calendar/event_countdown/event_countdown_widget.dart';
+import '/calendar/event_type_style.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -61,7 +62,7 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.start,
@@ -191,6 +192,43 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
                               .asValidator(context),
                         ),
                       ),
+                      if (widget!.eventR?.eventType.isNotEmpty == true)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8.0),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: eventTypeColor(
+                                  widget!.eventR?.eventType,
+                                  legacyPriority: widget!.eventR?.priority,
+                                ).withValues(alpha: .12),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                  color: eventTypeColor(
+                                    widget!.eventR?.eventType,
+                                    legacyPriority: widget!.eventR?.priority,
+                                  ).withValues(alpha: .35),
+                                ),
+                              ),
+                              child: Text(
+                                widget!.eventR!.eventType,
+                                style: TextStyle(
+                                  color: eventTypeColor(
+                                    widget!.eventR?.eventType,
+                                    legacyPriority: widget!.eventR?.priority,
+                                  ),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       wrapWithModel(
                         model: _model.eventCountdownModel,
                         updateCallback: () => safeSetState(() {}),

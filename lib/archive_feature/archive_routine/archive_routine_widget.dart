@@ -81,11 +81,11 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(70.0),
           child: AppBar(
-            backgroundColor: Color(0xFF26215C),
+            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
             automaticallyImplyLeading: false,
             leading: Row(
               mainAxisSize: MainAxisSize.max,
@@ -137,7 +137,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                   width: MediaQuery.sizeOf(context).width,
                   height: MediaQuery.sizeOf(context).height,
                   decoration: BoxDecoration(
-                    color: Color(0xFFF1EFE8),
+                    color: FlutterFlowTheme.of(context).secondaryBackground,
                     borderRadius: BorderRadius.circular(12.0),
                   ),
                   child: Column(
@@ -589,7 +589,6 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                                   EdgeInsets
                                                                       .zero,
                                                               backgroundColor:
-                                                                  Colors
                                                                       .transparent,
                                                               alignment: AlignmentDirectional(
                                                                       0.0, 0.0)
@@ -637,7 +636,6 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                                   EdgeInsets
                                                                       .zero,
                                                               backgroundColor:
-                                                                  Colors
                                                                       .transparent,
                                                               alignment: AlignmentDirectional(
                                                                       0.0, 0.0)

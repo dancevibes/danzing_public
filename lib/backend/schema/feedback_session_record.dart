@@ -56,6 +56,11 @@ class FeedbackSessionRecord extends FirestoreRecord {
   int get totalCount => _totalCount ?? 0;
   bool hasTotalCount() => _totalCount != null;
 
+  // "videoRef" field.
+  DocumentReference? _videoRef;
+  DocumentReference? get videoRef => _videoRef;
+  bool hasVideoRef() => _videoRef != null;
+
   void _initializeFields() {
     _routineRef = snapshotData['routineRef'] as DocumentReference?;
     _sessionDate = snapshotData['sessionDate'] as DateTime?;
@@ -65,6 +70,7 @@ class FeedbackSessionRecord extends FirestoreRecord {
     _updatedBy = snapshotData['updatedBy'] as DocumentReference?;
     _displayName = snapshotData['display_name'] as String?;
     _totalCount = castToType<int>(snapshotData['totalCount']);
+    _videoRef = snapshotData['videoRef'] as DocumentReference?;
   }
 
   static CollectionReference get collection =>
@@ -110,6 +116,7 @@ Map<String, dynamic> createFeedbackSessionRecordData({
   DocumentReference? updatedBy,
   String? displayName,
   int? totalCount,
+  DocumentReference? videoRef,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -121,6 +128,7 @@ Map<String, dynamic> createFeedbackSessionRecordData({
       'updatedBy': updatedBy,
       'display_name': displayName,
       'totalCount': totalCount,
+      'videoRef': videoRef,
     }.withoutNulls,
   );
 
@@ -140,7 +148,8 @@ class FeedbackSessionRecordDocumentEquality
         e1?.correctionCount == e2?.correctionCount &&
         e1?.updatedBy == e2?.updatedBy &&
         e1?.displayName == e2?.displayName &&
-        e1?.totalCount == e2?.totalCount;
+        e1?.totalCount == e2?.totalCount &&
+        e1?.videoRef == e2?.videoRef;
   }
 
   @override
@@ -152,7 +161,8 @@ class FeedbackSessionRecordDocumentEquality
         e?.correctionCount,
         e?.updatedBy,
         e?.displayName,
-        e?.totalCount
+        e?.totalCount,
+        e?.videoRef
       ]);
 
   @override

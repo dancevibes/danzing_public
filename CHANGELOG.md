@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-10-04
+
+- Video review and correction sessions are now more connected: uploaded videos can be linked to a routine’s existing correction sessions or selected when creating a new session, and the linked video is saved with the session.
+- Video playback now has a cleaner dedicated player and page flow so routine videos are easier to watch, review, and manage.
+- Deleting a video now also clears its linked correction-session references so the app stays consistent.
+
+## 2026-10-02
+
+- Improved the audio and video review experience with dedicated player and waveform support, making it easier to watch and review routine footage.
+- Routine media is easier to navigate and use inside the app with smoother playback controls and better video handling.
+
 ## 2026-09-13 — Calendar + PDF Schedule Update
 
 - Admin and independent users can upload a competition PDF, review the dates, times, and routine names that were found, and add only the selected items to the calendar.

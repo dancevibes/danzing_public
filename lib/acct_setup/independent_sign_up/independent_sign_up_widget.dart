@@ -105,7 +105,7 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryText,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -288,7 +288,6 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                   FlutterFlowTheme.of(context)
                                                       .primary,
                                               backgroundColor:
-                                                  Color(0x4D1800AD),
                                               barRadius: Radius.circular(12.0),
                                               padding: EdgeInsets.zero,
                                             ).animateOnPageLoad(animationsMap[
@@ -391,7 +390,7 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -508,7 +507,7 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -642,7 +641,7 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -780,7 +779,7 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -900,7 +899,7 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -1032,7 +1031,6 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                                   milliseconds:
                                                                       4000),
                                                               backgroundColor:
-                                                                  FlutterFlowTheme.of(
                                                                           context)
                                                                       .error,
                                                             ),

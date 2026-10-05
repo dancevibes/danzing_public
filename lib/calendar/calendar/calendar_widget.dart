@@ -66,7 +66,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -484,7 +484,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                       priority:
                                           listViewTimelineEventsRecord.priority,
                                       eventR: listViewTimelineEventsRecord,
-                                      end: listViewTimelineEventsRecord.end!,
+                                      end: listViewTimelineEventsRecord.end,
                                     ),
                                   );
                                 },
@@ -562,7 +562,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                       priority:
                                           listViewTimelineEventsRecord.priority,
                                       eventR: listViewTimelineEventsRecord,
-                                      end: listViewTimelineEventsRecord.end!,
+                                      end: listViewTimelineEventsRecord.end,
                                     ),
                                   );
                                 },
@@ -643,7 +643,6 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                             duration:
                                                 Duration(milliseconds: 4000),
                                             backgroundColor:
-                                                FlutterFlowTheme.of(context)
                                                     .success,
                                           ),
                                         );

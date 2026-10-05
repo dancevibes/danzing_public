@@ -56,7 +56,7 @@ Future<List<SelectedFile>?> selectMediaWithSourceBottomSheet({
   bool allowVideo = false,
   String pickerFontFamily = 'Roboto',
   Color textColor = const Color(0xFF111417),
-  Color backgroundColor = const Color(0xFFF5F5F5),
+  Color backgroundColor = kComponentBackgroundColor,
   bool includeDimensions = false,
   bool includeBlurHash = false,
 }) async {

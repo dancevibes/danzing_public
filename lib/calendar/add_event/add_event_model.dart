@@ -23,8 +23,6 @@ import 'package:provider/provider.dart';
 class AddEventModel extends FlutterFlowModel<AddEventWidget> {
   ///  Local state fields for this page.
 
-  String selectPriority = 'Casual';
-
   DateTime? startTime;
 
   DateTime? endTime;

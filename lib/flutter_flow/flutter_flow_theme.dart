@@ -6,6 +6,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const kThemeModeKey = '__theme_mode__';
+const kPageBackgroundColor = Color(0xFFF1F4F8);
+const kComponentBackgroundColor = Color(0xFFFFFFFF);
+const kPrimaryTextColor = Color(0xFF000000);
 
 SharedPreferences? _prefs;
 
@@ -199,10 +202,10 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color secondary = const Color(0xFF8002B4);
   late Color tertiary = const Color(0xFF682179);
   late Color alternate = const Color(0xFFE0E3E7);
-  late Color primaryText = const Color(0xFF000000);
+  late Color primaryText = kPrimaryTextColor;
   late Color secondaryText = const Color(0xFF57636C);
-  late Color primaryBackground = const Color(0xFFFFFFFF);
-  late Color secondaryBackground = const Color(0xFFFFFFFF);
+  late Color primaryBackground = kComponentBackgroundColor;
+  late Color secondaryBackground = kComponentBackgroundColor;
   late Color accent1 = const Color(0xFF3B82F6);
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);
@@ -451,10 +454,10 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color secondary = const Color(0xFFA78BFA);
   late Color tertiary = const Color(0xFFBA8CBE);
   late Color alternate = const Color(0xFF262D34);
-  late Color primaryText = const Color(0xFFFFFFFF);
-  late Color secondaryText = const Color(0xFF95A1AC);
-  late Color primaryBackground = const Color(0xFF1D2428);
-  late Color secondaryBackground = const Color(0xFF000000);
+  late Color primaryText = kPrimaryTextColor;
+  late Color secondaryText = const Color(0xFF57636C);
+  late Color primaryBackground = kComponentBackgroundColor;
+  late Color secondaryBackground = kComponentBackgroundColor;
   late Color accent1 = const Color(0xFF60A5FA);
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);

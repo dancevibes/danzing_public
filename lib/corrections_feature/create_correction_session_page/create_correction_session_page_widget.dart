@@ -29,10 +29,14 @@ class CreateCorrectionSessionPageWidget extends StatefulWidget {
     super.key,
     required this.routineRef,
     required this.audioUrl,
+    this.fileRef,
+    this.videoStartMs,
   });
 
   final DocumentReference? routineRef;
   final String? audioUrl;
+  final DocumentReference? fileRef;
+  final int? videoStartMs;
 
   static String routeName = 'CreateCorrectionSessionPage';
   static String routePath = '/createCorrectionSessionPage';
@@ -52,6 +56,7 @@ class _CreateCorrectionSessionPageWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => CreateCorrectionSessionPageModel());
+    _model.localStartMs = widget.videoStartMs ?? _model.localStartMs;
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
@@ -88,6 +93,62 @@ class _CreateCorrectionSessionPageWidgetState
     super.dispose();
   }
 
+  Future<DocumentReference?> _chooseVideoForSession() async {
+    if (widget.fileRef != null || widget.routineRef == null) {
+      return widget.fileRef;
+    }
+    final snapshot = await FilesRecord.collection
+        .where('routineRef', isEqualTo: widget.routineRef)
+        .where('fileType', isEqualTo: 'video')
+        .get();
+    final videos = snapshot.docs.map(FilesRecord.fromSnapshot).toList();
+    if (!mounted || videos.isEmpty) return null;
+
+    DocumentReference? selected;
+    return showDialog<DocumentReference?>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Link this correction to a video?'),
+          content: SizedBox(
+            width: 420,
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                RadioListTile<DocumentReference?>(
+                  value: null,
+                  groupValue: selected,
+                  title: const Text('Save without linking'),
+                  onChanged: (_) => setDialogState(() => selected = null),
+                ),
+                ...videos.map(
+                  (video) => RadioListTile<DocumentReference?>(
+                    value: video.reference,
+                    groupValue: selected,
+                    title: Text(video.fileName),
+                    subtitle: Text(video.vidClassify),
+                    onChanged: (value) =>
+                        setDialogState(() => selected = value),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Continue'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, selected),
+              child: const Text('Link and save'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
@@ -98,7 +159,7 @@ class _CreateCorrectionSessionPageWidgetState
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
-            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             body: Center(
               child: LinearProgressIndicator(
                 color: FlutterFlowTheme.of(context).primary,
@@ -116,7 +177,7 @@ class _CreateCorrectionSessionPageWidgetState
           },
           child: Scaffold(
             key: scaffoldKey,
-            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
               automaticallyImplyLeading: false,
@@ -277,7 +338,6 @@ class _CreateCorrectionSessionPageWidgetState
                                                                           EdgeInsets
                                                                               .zero,
                                                                       backgroundColor:
-                                                                          Colors
                                                                               .transparent,
                                                                       alignment: AlignmentDirectional(
                                                                               0.0,
@@ -329,7 +389,6 @@ class _CreateCorrectionSessionPageWidgetState
                                                                         insetPadding:
                                                                             EdgeInsets.zero,
                                                                         backgroundColor:
-                                                                            Colors.transparent,
                                                                         alignment:
                                                                             AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                         child:
@@ -395,7 +454,6 @@ class _CreateCorrectionSessionPageWidgetState
                                                                         insetPadding:
                                                                             EdgeInsets.zero,
                                                                         backgroundColor:
-                                                                            Colors.transparent,
                                                                         alignment:
                                                                             AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                         child:
@@ -438,7 +496,6 @@ class _CreateCorrectionSessionPageWidgetState
                                                                         insetPadding:
                                                                             EdgeInsets.zero,
                                                                         backgroundColor:
-                                                                            Colors.transparent,
                                                                         alignment:
                                                                             AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                         child:
@@ -496,7 +553,6 @@ class _CreateCorrectionSessionPageWidgetState
                                                                         insetPadding:
                                                                             EdgeInsets.zero,
                                                                         backgroundColor:
-                                                                            Colors.transparent,
                                                                         alignment:
                                                                             AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                         child:
@@ -774,7 +830,6 @@ class _CreateCorrectionSessionPageWidgetState
                                                                             insetPadding:
                                                                                 EdgeInsets.zero,
                                                                             backgroundColor:
-                                                                                Colors.transparent,
                                                                             alignment:
                                                                                 AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                             child:
@@ -1004,6 +1059,8 @@ class _CreateCorrectionSessionPageWidgetState
                                                   0)
                                               ? null
                                               : () async {
+                                                  final selectedVideoRef =
+                                                      await _chooseVideoForSession();
                                                   var feedbackSessionRecordReference =
                                                       FeedbackSessionRecord
                                                           .collection
@@ -1013,6 +1070,7 @@ class _CreateCorrectionSessionPageWidgetState
                                                           createFeedbackSessionRecordData(
                                                     routineRef:
                                                         widget!.routineRef,
+                                                    videoRef: selectedVideoRef,
                                                     sessionDate:
                                                         getCurrentTimestamp,
                                                     createdBy:
@@ -1031,6 +1089,8 @@ class _CreateCorrectionSessionPageWidgetState
                                                               createFeedbackSessionRecordData(
                                                                 routineRef: widget!
                                                                     .routineRef,
+                                                                videoRef:
+                                                                    selectedVideoRef,
                                                                 sessionDate:
                                                                     getCurrentTimestamp,
                                                                 createdBy:
@@ -1149,7 +1209,6 @@ class _CreateCorrectionSessionPageWidgetState
                                                               milliseconds:
                                                                   4000),
                                                           backgroundColor:
-                                                              FlutterFlowTheme.of(
                                                                       context)
                                                                   .success,
                                                         ),

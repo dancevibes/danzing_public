@@ -58,7 +58,7 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.start,
@@ -304,7 +304,6 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
-                                            FlutterFlowTheme.of(context).error,
                                       ),
                                     );
                                     context.safePop();
@@ -320,7 +319,6 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
-                                            FlutterFlowTheme.of(context)
                                                 .secondary,
                                       ),
                                     );

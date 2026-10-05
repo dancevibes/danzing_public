@@ -99,7 +99,7 @@ class _DancerCorrectionsWidgetState extends State<DancerCorrectionsWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -502,7 +502,6 @@ class _DancerCorrectionsWidgetState extends State<DancerCorrectionsWidget>
                                                   duration: Duration(
                                                       milliseconds: 4000),
                                                   backgroundColor:
-                                                      FlutterFlowTheme.of(
                                                               context)
                                                           .error,
                                                 ),

@@ -147,6 +147,72 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
     super.dispose();
   }
 
+  Future<List<DocumentReference>> _chooseCorrectionSessions(
+    DocumentReference routineRef,
+  ) async {
+    final snapshots = await FeedbackSessionRecord.collection
+        .where('routineRef', isEqualTo: routineRef)
+        .get();
+    final available = snapshots.docs
+        .map(FeedbackSessionRecord.fromSnapshot)
+        .where((session) => session.videoRef == null)
+        .toList();
+    if (!mounted || available.isEmpty) return [];
+
+    final selected = <DocumentReference>{};
+    return await showDialog<List<DocumentReference>>(
+          context: context,
+          builder: (dialogContext) => StatefulBuilder(
+            builder: (context, setDialogState) => AlertDialog(
+              title: const Text('Link existing corrections?'),
+              content: SizedBox(
+                width: 420,
+                child: ListView(
+                  shrinkWrap: true,
+                  children: available
+                      .map(
+                        (session) => CheckboxListTile(
+                          value: selected.contains(session.reference),
+                          title: Text(
+                            session.displayName.isEmpty
+                                ? 'Correction session'
+                                : session.displayName,
+                          ),
+                          subtitle: Text(
+                            session.sessionDate == null
+                                ? 'No date'
+                                : dateTimeFormat('yMMMd', session.sessionDate!),
+                          ),
+                          onChanged: (checked) => setDialogState(() {
+                            if (checked == true) {
+                              selected.add(session.reference);
+                            } else {
+                              selected.remove(session.reference);
+                            }
+                          }),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () =>
+                      Navigator.pop(dialogContext, <DocumentReference>[]),
+                  child: const Text('Skip'),
+                ),
+                FilledButton(
+                  onPressed: () =>
+                      Navigator.pop(dialogContext, selected.toList()),
+                  child: const Text('Link selected'),
+                ),
+              ],
+            ),
+          ),
+        ) ??
+        [];
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -156,7 +222,7 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -369,7 +435,6 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                         },
                                         selectedChipStyle: ChipStyle(
                                           backgroundColor:
-                                              FlutterFlowTheme.of(context).cTAs,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)
                                               .bodyMedium
@@ -396,7 +461,6 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                         ),
                                         unselectedChipStyle: ChipStyle(
                                           backgroundColor:
-                                              FlutterFlowTheme.of(context)
                                                   .secondaryBackground,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)
@@ -488,7 +552,6 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                         },
                                         selectedChipStyle: ChipStyle(
                                           backgroundColor:
-                                              FlutterFlowTheme.of(context)
                                                   .tertiary,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)
@@ -516,7 +579,6 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                         ),
                                         unselectedChipStyle: ChipStyle(
                                           backgroundColor:
-                                              FlutterFlowTheme.of(context)
                                                   .secondaryBackground,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)
@@ -629,6 +691,11 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                                         '')))
                                             ? null
                                             : () async {
+                                                final correctionSessionRefs =
+                                                    await _chooseCorrectionSessions(
+                                                  buttonRoutinesRecord
+                                                      .reference,
+                                                );
                                                 var filesRecordReference =
                                                     FilesRecord.collection
                                                         .doc();
@@ -682,6 +749,23 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                                               .choiceChipsValue2,
                                                         ),
                                                         filesRecordReference);
+                                                if (correctionSessionRefs
+                                                    .isNotEmpty) {
+                                                  final batch =
+                                                      FirebaseFirestore.instance
+                                                          .batch();
+                                                  for (final sessionRef
+                                                      in correctionSessionRefs) {
+                                                    batch.update(
+                                                      sessionRef,
+                                                      {
+                                                        'videoRef':
+                                                            filesRecordReference
+                                                      },
+                                                    );
+                                                  }
+                                                  await batch.commit();
+                                                }
                                                 if (valueOrDefault<bool>(
                                                     currentUserDocument
                                                         ?.isIndependent,

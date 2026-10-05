@@ -64,7 +64,7 @@ class _AddTeamMembersPage2WidgetState extends State<AddTeamMembersPage2Widget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryText,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -272,7 +272,6 @@ class _AddTeamMembersPage2WidgetState extends State<AddTeamMembersPage2Widget> {
                                           duration:
                                               Duration(milliseconds: 4000),
                                           backgroundColor:
-                                              FlutterFlowTheme.of(context)
                                                   .success,
                                         ),
                                       );

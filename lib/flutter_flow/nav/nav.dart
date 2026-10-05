@@ -189,6 +189,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               'audioUrl',
               ParamType.String,
             ),
+            fileRef: params.getParam(
+              'fileRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['files'],
+            ),
+            videoStartMs: params.getParam(
+              'videoStartMs',
+              ParamType.int,
+            ),
           ),
         ),
         FFRoute(

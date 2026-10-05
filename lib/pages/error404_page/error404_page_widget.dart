@@ -83,7 +83,7 @@ class _Error404PageWidgetState extends State<Error404PageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: Colors.black,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
           top: true,
           child: Column(

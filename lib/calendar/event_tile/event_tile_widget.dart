@@ -1,5 +1,6 @@
 import '/backend/backend.dart';
 import '/calendar/event_action_sheet/event_action_sheet_widget.dart';
+import '/calendar/event_type_style.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -13,7 +14,7 @@ import 'package:provider/provider.dart';
 import 'event_tile_model.dart';
 export 'event_tile_model.dart';
 
-/// Card row: category icon, title, time range, priority badge
+/// Card row: event type, title, and time range
 class EventTileWidget extends StatefulWidget {
   const EventTileWidget({
     super.key,
@@ -62,6 +63,17 @@ class _EventTileWidgetState extends State<EventTileWidget> {
     super.dispose();
   }
 
+  Color get _eventColor {
+    final eventEnd = widget.eventR?.end ?? widget.eventR?.start;
+    if (eventEnd != null && eventEnd.isBefore(getCurrentTimestamp)) {
+      return const Color(0xFF85828B);
+    }
+    return eventTypeColor(
+      widget.eventR?.eventType,
+      legacyPriority: widget.priority,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Builder(
@@ -102,26 +114,12 @@ class _EventTileWidgetState extends State<EventTileWidget> {
           );
         },
         child: Container(
-          height: 95.0,
+          height: 116.0,
           decoration: BoxDecoration(
-            color: valueOrDefault<Color>(
-              () {
-                if (widget!.eventR!.end! < getCurrentTimestamp) {
-                  return Color(0xFFA0A3A6);
-                } else if (widget!.priority == 'Casual') {
-                  return FlutterFlowTheme.of(context).casual;
-                } else if (widget!.priority == 'Planned') {
-                  return FlutterFlowTheme.of(context).planned;
-                } else if (widget!.priority == 'Important') {
-                  return FlutterFlowTheme.of(context).important;
-                } else {
-                  return FlutterFlowTheme.of(context).essential;
-                }
-              }(),
-              FlutterFlowTheme.of(context).tertiary,
-            ),
+            color: Colors.white,
             borderRadius: BorderRadius.circular(12.0),
             shape: BoxShape.rectangle,
+            border: Border.all(color: const Color(0xFFE6E4EA)),
           ),
           child: Padding(
             padding: EdgeInsets.all(16.0),
@@ -131,6 +129,14 @@ class _EventTileWidgetState extends State<EventTileWidget> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  Container(
+                    width: 4,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      color: _eventColor,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
                   Expanded(
                     flex: 1,
                     child: Column(
@@ -145,8 +151,7 @@ class _EventTileWidgetState extends State<EventTileWidget> {
                           children: [
                             Icon(
                               Icons.schedule_rounded,
-                              color: FlutterFlowTheme.of(context)
-                                  .secondaryBackground,
+                              color: _eventColor,
                               size: 20.0,
                             ),
                             Text(
@@ -157,7 +162,7 @@ class _EventTileWidgetState extends State<EventTileWidget> {
                                   .override(
                                     fontFamily: 'Garet',
                                     color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                        .primaryText,
                                     fontSize: 12.0,
                                     letterSpacing: 0.0,
                                     lineHeight: 1.4,
@@ -175,30 +180,32 @@ class _EventTileWidgetState extends State<EventTileWidget> {
                                         .override(
                                           fontFamily: 'Garet',
                                           color: FlutterFlowTheme.of(context)
-                                              .secondaryBackground,
+                                              .primaryText,
                                           fontSize: 16.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w600,
                                           lineHeight: 1.4,
                                         ),
                                   ),
-                                  TextSpan(
-                                    text: '-',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
+                                  if (widget!.end != null) ...[
+                                    TextSpan(
+                                      text: '-',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
-                                  ),
-                                  TextSpan(
-                                    text: dateTimeFormat("jm", widget!.end),
-                                    style: TextStyle(),
-                                  )
+                                    TextSpan(
+                                      text: dateTimeFormat("jm", widget!.end),
+                                      style: TextStyle(),
+                                    ),
+                                  ],
                                 ],
                                 style: FlutterFlowTheme.of(context)
                                     .labelSmall
                                     .override(
                                       fontFamily: 'Garet',
                                       color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
+                                          .primaryText,
                                       fontSize: 16.0,
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.w600,
@@ -215,9 +222,8 @@ class _EventTileWidgetState extends State<EventTileWidget> {
                             children: [
                               Icon(
                                 Icons.calendar_today_rounded,
-                                color: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
-                                size: 35.0,
+                                color: _eventColor,
+                                size: 25.0,
                               ),
                               AutoSizeText(
                                 widget!.title,
@@ -228,7 +234,7 @@ class _EventTileWidgetState extends State<EventTileWidget> {
                                     .override(
                                       fontFamily: 'Garet',
                                       color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
+                                          .primaryText,
                                       letterSpacing: 0.0,
                                       lineHeight: 1.4,
                                     ),
@@ -237,6 +243,24 @@ class _EventTileWidgetState extends State<EventTileWidget> {
                             ].divide(SizedBox(width: 5.0)),
                           ),
                         ),
+                        if (widget!.eventR?.eventType.isNotEmpty == true)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 40.0),
+                            child: Text(
+                              widget!.eventR!.eventType,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: FlutterFlowTheme.of(context)
+                                  .labelSmall
+                                  .override(
+                                    fontFamily: 'Garet',
+                                    color: _eventColor,
+                                    fontSize: 10.0,
+                                    letterSpacing: 0.2,
+                                    lineHeight: 1.2,
+                                  ),
+                            ),
+                          ),
                       ].divide(SizedBox(height: 4.0)),
                     ),
                   ),

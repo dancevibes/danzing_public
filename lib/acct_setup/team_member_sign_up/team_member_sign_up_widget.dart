@@ -122,7 +122,7 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryText,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -407,7 +407,7 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -520,7 +520,7 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -650,7 +650,7 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -725,7 +725,7 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                 .secondaryText,
                                             size: 24.0,
                                           ),
-                                          fillColor: Color(0xFFF1F4F8),
+                                          fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                           elevation: 2.0,
                                           borderColor:
                                               FlutterFlowTheme.of(context)
@@ -826,7 +826,7 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                           12.0),
                                                 ),
                                                 filled: true,
-                                                fillColor: Color(0xFFF1F4F8),
+                                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                                 contentPadding:
                                                     EdgeInsetsDirectional
                                                         .fromSTEB(24.0, 2.0,
@@ -987,7 +987,6 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                   duration: Duration(
                                                       milliseconds: 4000),
                                                   backgroundColor:
-                                                      FlutterFlowTheme.of(
                                                               context)
                                                           .error,
                                                 ),
@@ -1008,7 +1007,6 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                 duration: Duration(
                                                     milliseconds: 4000),
                                                 backgroundColor:
-                                                    FlutterFlowTheme.of(context)
                                                         .error,
                                               ),
                                             );

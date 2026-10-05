@@ -93,7 +93,7 @@ class _AudioPlayerPageWidgetState extends State<AudioPlayerPageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -320,7 +320,6 @@ class _AudioPlayerPageWidgetState extends State<AudioPlayerPageWidget>
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
-                                            FlutterFlowTheme.of(context).error,
                                       ),
                                     );
                                     context.safePop();
@@ -336,7 +335,6 @@ class _AudioPlayerPageWidgetState extends State<AudioPlayerPageWidget>
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
-                                            FlutterFlowTheme.of(context)
                                                 .secondary,
                                       ),
                                     );

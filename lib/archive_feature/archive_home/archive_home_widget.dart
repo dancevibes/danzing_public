@@ -86,9 +86,9 @@ class _ArchiveHomeWidgetState extends State<ArchiveHomeWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: Color(0xFF26215C),
+          backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
           leading: Row(
             mainAxisSize: MainAxisSize.max,
@@ -122,7 +122,7 @@ class _ArchiveHomeWidgetState extends State<ArchiveHomeWidget>
             width: MediaQuery.sizeOf(context).width,
             height: MediaQuery.sizeOf(context).height,
             decoration: BoxDecoration(
-              color: Color(0xFFF1EFE8),
+              color: FlutterFlowTheme.of(context).secondaryBackground,
               borderRadius: BorderRadius.circular(12.0),
             ),
             child: Padding(

@@ -103,7 +103,7 @@ class _StudioSetupPageWidgetState extends State<StudioSetupPageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryText,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -317,7 +317,7 @@ class _StudioSetupPageWidgetState extends State<StudioSetupPageWidget>
                                 borderRadius: BorderRadius.circular(12.0),
                               ),
                               filled: true,
-                              fillColor: Color(0xFFF1F4F8),
+                              fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                             ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium

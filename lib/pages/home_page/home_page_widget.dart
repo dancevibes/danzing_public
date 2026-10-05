@@ -168,7 +168,7 @@ class _HomePageWidgetState extends State<HomePageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
           top: true,
           child: Stack(
@@ -246,7 +246,6 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                     insetPadding:
                                                         EdgeInsets.zero,
                                                     backgroundColor:
-                                                        Colors.transparent,
                                                     alignment:
                                                         AlignmentDirectional(
                                                                 0.0, 0.0)
@@ -683,7 +682,7 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                         priority: listViewTimelineEventsRecord
                                             .priority,
                                         eventR: listViewTimelineEventsRecord,
-                                        end: listViewTimelineEventsRecord.end!,
+                                        end: listViewTimelineEventsRecord.end,
                                       ),
                                     );
                                   },

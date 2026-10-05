@@ -18,8 +18,6 @@ import 'package:provider/provider.dart';
 class EditEventModel extends FlutterFlowModel<EditEventWidget> {
   ///  Local state fields for this page.
 
-  String selectPriority = 'Casual';
-
   DateTime? startTime;
 
   DateTime? endTime;

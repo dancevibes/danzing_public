@@ -4,8 +4,8 @@ import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_video_player.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/components/danzing_video_player.dart';
 import 'dart:math';
 import 'dart:ui';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -56,8 +56,10 @@ class _VideoPlayerPageWidgetState extends State<VideoPlayerPageWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      _model.file = await FilesRecord.getDocumentOnce(widget!.fileRef!);
-      _model.selectedSubFolder = _model.file!.subFolder;
+      if (widget.fileRef != null) {
+        _model.file = await FilesRecord.getDocumentOnce(widget.fileRef!);
+        _model.selectedSubFolder = _model.file?.subFolder ?? '';
+      }
       safeSetState(() {});
     });
 
@@ -95,7 +97,7 @@ class _VideoPlayerPageWidgetState extends State<VideoPlayerPageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
@@ -214,22 +216,20 @@ class _VideoPlayerPageWidgetState extends State<VideoPlayerPageWidget>
                       ],
                     ),
                   ),
-                  Align(
-                    alignment: AlignmentDirectional(0.0, 0.0),
-                    child: Container(
-                      decoration: BoxDecoration(),
-                      child: Align(
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: FlutterFlowVideoPlayer(
-                          path: widget!.videoURL!,
-                          videoType: VideoType.network,
-                          autoPlay: false,
-                          looping: true,
-                          showControls: true,
-                          allowFullScreen: true,
-                          allowPlaybackSpeedMenu: true,
-                        ),
-                      ),
+                  Expanded(
+                    child: DanzingVideoPlayer(
+                      videoUrl: widget.videoURL ?? _model.file?.videoUrl ?? '',
+                      fileRef: widget.fileRef,
+                      routineRef: widget.routineRef,
+                      title: widget.videoName ?? 'Video',
+                      audioUrl: _model.file?.audioUrl,
+                      tags: [
+                        if ((_model.file?.vidClassify ?? '').isNotEmpty)
+                          _model.file!.vidClassify,
+                        if ((_model.file?.subFolder ?? '').isNotEmpty)
+                          _model.file!.subFolder,
+                        if (widget.isClass == true) 'Class',
+                      ],
                     ),
                   ),
                   if ((valueOrDefault<bool>(
@@ -294,7 +294,32 @@ class _VideoPlayerPageWidgetState extends State<VideoPlayerPageWidget>
                                           ) ??
                                           false;
                                   if (confirmDialogResponse) {
-                                    await widget!.fileRef!.delete();
+                                    if (widget.fileRef == null) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'This video cannot be deleted because its file record is missing.',
+                                          ),
+                                        ),
+                                      );
+                                      return;
+                                    }
+                                    final linkedSessions =
+                                        await FeedbackSessionRecord.collection
+                                            .where('videoRef',
+                                                isEqualTo: widget.fileRef)
+                                            .get();
+                                    final deletionBatch =
+                                        FirebaseFirestore.instance.batch();
+                                    for (final session in linkedSessions.docs) {
+                                      deletionBatch.update(
+                                        session.reference,
+                                        {'videoRef': FieldValue.delete()},
+                                      );
+                                    }
+                                    deletionBatch.delete(widget.fileRef!);
+                                    await deletionBatch.commit();
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
                                         content: Text(
@@ -306,7 +331,6 @@ class _VideoPlayerPageWidgetState extends State<VideoPlayerPageWidget>
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
-                                            FlutterFlowTheme.of(context).error,
                                       ),
                                     );
                                     context.safePop();
@@ -322,7 +346,6 @@ class _VideoPlayerPageWidgetState extends State<VideoPlayerPageWidget>
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
-                                            FlutterFlowTheme.of(context)
                                                 .secondary,
                                       ),
                                     );

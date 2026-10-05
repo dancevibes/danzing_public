@@ -197,7 +197,6 @@ class _ParentSelectionWidgetState extends State<ParentSelectionWidget>
                               ),
                               duration: Duration(milliseconds: 4000),
                               backgroundColor:
-                                  FlutterFlowTheme.of(context).success,
                             ),
                           );
                         }
@@ -393,8 +392,10 @@ class _ParentSelectionWidgetState extends State<ParentSelectionWidget>
                                                             height: 250.0,
                                                             decoration:
                                                                 BoxDecoration(
-                                                              color: Color(
-                                                                  0xFFF1F4F8),
+                                                              color:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryBackground,
                                                               borderRadius:
                                                                   BorderRadius
                                                                       .circular(
@@ -583,7 +584,6 @@ class _ParentSelectionWidgetState extends State<ParentSelectionWidget>
                                                     duration: Duration(
                                                         milliseconds: 4000),
                                                     backgroundColor:
-                                                        FlutterFlowTheme.of(
                                                                 context)
                                                             .error,
                                                   ),

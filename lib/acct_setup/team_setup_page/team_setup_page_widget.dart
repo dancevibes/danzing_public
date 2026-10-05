@@ -87,7 +87,7 @@ class _TeamSetupPageWidgetState extends State<TeamSetupPageWidget>
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).gradientBase,
           automaticallyImplyLeading: false,
@@ -263,7 +263,7 @@ class _TeamSetupPageWidgetState extends State<TeamSetupPageWidget>
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
                                 filled: true,
-                                fillColor: Color(0xFFF1F4F8),
+                                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                               ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium

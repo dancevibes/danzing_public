@@ -56,6 +56,11 @@ class TimelineEventsRecord extends FirestoreRecord {
   String get priority => _priority ?? '';
   bool hasPriority() => _priority != null;
 
+  // "eventType" field.
+  String? _eventType;
+  String get eventType => _eventType ?? '';
+  bool hasEventType() => _eventType != null;
+
   // "recurrence" field.
   String? _recurrence;
   String get recurrence => _recurrence ?? '';
@@ -77,6 +82,7 @@ class TimelineEventsRecord extends FirestoreRecord {
     _ownerRef = snapshotData['ownerRef'] as DocumentReference?;
     _attendeeRefs = getDataList(snapshotData['attendeeRefs']);
     _priority = snapshotData['priority'] as String?;
+    _eventType = snapshotData['eventType'] as String?;
     _recurrence = snapshotData['recurrence'] as String?;
     _eventList = getDataList(snapshotData['eventList']);
   }
@@ -129,6 +135,7 @@ Map<String, dynamic> createTimelineEventsRecordData({
   DocumentReference? ownerRef,
   List<DocumentReference>? attendeeRefs,
   String? priority,
+  String? eventType,
   String? recurrence,
 }) {
   final firestoreData = mapToFirestore(
@@ -141,6 +148,7 @@ Map<String, dynamic> createTimelineEventsRecordData({
       'ownerRef': ownerRef,
       'attendeeRefs': attendeeRefs,
       'priority': priority,
+      'eventType': eventType,
       'recurrence': recurrence,
     }.withoutNulls,
   );
@@ -163,6 +171,7 @@ class TimelineEventsRecordDocumentEquality
         e1?.ownerRef == e2?.ownerRef &&
         listEquality.equals(e1?.attendeeRefs, e2?.attendeeRefs) &&
         e1?.priority == e2?.priority &&
+        e1?.eventType == e2?.eventType &&
         e1?.recurrence == e2?.recurrence &&
         listEquality.equals(e1?.eventList, e2?.eventList);
   }
@@ -177,6 +186,7 @@ class TimelineEventsRecordDocumentEquality
         e?.ownerRef,
         e?.attendeeRefs,
         e?.priority,
+        e?.eventType,
         e?.recurrence,
         e?.eventList
       ]);

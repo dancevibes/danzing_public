@@ -98,7 +98,7 @@ class _ViewCorrectionItemsPageWidgetState
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
-            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             body: Center(
               child: LinearProgressIndicator(
                 color: FlutterFlowTheme.of(context).primary,
@@ -116,7 +116,7 @@ class _ViewCorrectionItemsPageWidgetState
           },
           child: Scaffold(
             key: scaffoldKey,
-            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
               automaticallyImplyLeading: false,
@@ -257,7 +257,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                 elevation: 0,
                                                 insetPadding: EdgeInsets.zero,
                                                 backgroundColor:
-                                                    Colors.transparent,
                                                 alignment: AlignmentDirectional(
                                                         0.0, 0.0)
                                                     .resolve(Directionality.of(
@@ -295,7 +294,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                     insetPadding:
                                                         EdgeInsets.zero,
                                                     backgroundColor:
-                                                        Colors.transparent,
                                                     alignment:
                                                         AlignmentDirectional(
                                                                 0.0, 0.0)
@@ -330,7 +328,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
-                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -384,7 +381,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
-                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -420,7 +416,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                     insetPadding:
                                                         EdgeInsets.zero,
                                                     backgroundColor:
-                                                        Colors.transparent,
                                                     alignment:
                                                         AlignmentDirectional(
                                                                 0.0, 0.0)
@@ -630,7 +625,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                                           EdgeInsets
                                                                               .zero,
                                                                       backgroundColor:
-                                                                          Colors
                                                                               .transparent,
                                                                       alignment: AlignmentDirectional(
                                                                               0.0,
@@ -765,7 +759,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                                         duration:
                                                                             Duration(milliseconds: 4000),
                                                                         backgroundColor:
-                                                                            FlutterFlowTheme.of(context).secondary,
                                                                       ),
                                                                     );
                                                                   }
@@ -831,7 +824,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                                         duration:
                                                                             Duration(milliseconds: 4000),
                                                                         backgroundColor:
-                                                                            FlutterFlowTheme.of(context).secondary,
                                                                       ),
                                                                     );
                                                                   }
@@ -968,7 +960,6 @@ class _ViewCorrectionItemsPageWidgetState
                                                                             insetPadding:
                                                                                 EdgeInsets.zero,
                                                                             backgroundColor:
-                                                                                Colors.transparent,
                                                                             alignment:
                                                                                 AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                             child:

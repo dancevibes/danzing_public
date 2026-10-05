@@ -181,6 +181,11 @@ class _MyAppState extends State<MyApp> {
       supportedLocales: const [Locale('en', '')],
       theme: ThemeData(
         brightness: Brightness.light,
+        scaffoldBackgroundColor: kPageBackgroundColor,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: kComponentBackgroundColor,
+          foregroundColor: kPrimaryTextColor,
+        ),
         scrollbarTheme: ScrollbarThemeData(
           thickness: MaterialStateProperty.all(10.0),
           radius: Radius.circular(5.0),
@@ -200,6 +205,11 @@ class _MyAppState extends State<MyApp> {
       ),
       darkTheme: ThemeData(
         brightness: Brightness.dark,
+        scaffoldBackgroundColor: kPageBackgroundColor,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: kComponentBackgroundColor,
+          foregroundColor: kPrimaryTextColor,
+        ),
         scrollbarTheme: ScrollbarThemeData(
           thickness: MaterialStateProperty.all(10.0),
           radius: Radius.circular(5.0),

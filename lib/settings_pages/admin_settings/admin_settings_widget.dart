@@ -105,7 +105,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
   Widget build(BuildContext context) {
     return Scaffold(
       key: scaffoldKey,
-      backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
         automaticallyImplyLeading: false,
@@ -445,7 +445,6 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                             duration:
                                                 Duration(milliseconds: 4000),
                                             backgroundColor:
-                                                FlutterFlowTheme.of(context)
                                                     .success,
                                           ),
                                         );
@@ -786,7 +785,6 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                                   EdgeInsets
                                                                       .zero,
                                                               backgroundColor:
-                                                                  Colors
                                                                       .transparent,
                                                               alignment: AlignmentDirectional(
                                                                       0.0, 0.0)
@@ -920,7 +918,6 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                                   EdgeInsets
                                                                       .zero,
                                                               backgroundColor:
-                                                                  Colors
                                                                       .transparent,
                                                               alignment: AlignmentDirectional(
                                                                       0.0, 0.0)
@@ -956,7 +953,6 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                                 milliseconds:
                                                                     4000),
                                                             backgroundColor:
-                                                                FlutterFlowTheme.of(
                                                                         context)
                                                                     .success,
                                                           ),
@@ -1281,7 +1277,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                   BorderRadius.circular(12.0),
                                             ),
                                             filled: true,
-                                            fillColor: Color(0xFFF1F4F8),
+                                            fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                             suffixIcon: InkWell(
                                               onTap: () async {
                                                 safeSetState(() => _model
@@ -1389,7 +1385,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                   BorderRadius.circular(12.0),
                                             ),
                                             filled: true,
-                                            fillColor: Color(0xFFF1F4F8),
+                                            fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                             suffixIcon: InkWell(
                                               onTap: () async {
                                                 safeSetState(() => _model
@@ -1834,7 +1830,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                   BorderRadius.circular(12.0),
                                             ),
                                             filled: true,
-                                            fillColor: Color(0xFFF1F4F8),
+                                            fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                           ),
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
@@ -1970,7 +1966,7 @@ class _AdminSettingsWidgetState extends State<AdminSettingsWidget>
                                                     BorderRadius.circular(12.0),
                                               ),
                                               filled: true,
-                                              fillColor: Color(0xFFF1F4F8),
+                                              fillColor: FlutterFlowTheme.of(context).secondaryBackground,
                                             ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium

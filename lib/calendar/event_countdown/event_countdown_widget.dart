@@ -1,4 +1,5 @@
 import '/backend/backend.dart';
+import '/calendar/event_type_style.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -64,25 +65,21 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
     super.dispose();
   }
 
+  Color get _eventColor => eventTypeColor(
+        widget.eventR?.eventType,
+        legacyPriority: widget.eventR?.priority,
+      );
+
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 310.0,
       height: 130.0,
       decoration: BoxDecoration(
-        color: () {
-          if (widget!.eventR?.priority == 'Casual') {
-            return FlutterFlowTheme.of(context).casual;
-          } else if (widget!.eventR?.priority == 'Planned') {
-            return FlutterFlowTheme.of(context).planned;
-          } else if (widget!.eventR?.priority == 'Important') {
-            return FlutterFlowTheme.of(context).important;
-          } else {
-            return FlutterFlowTheme.of(context).essential;
-          }
-        }(),
-        borderRadius: BorderRadius.circular(24.0),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12.0),
         shape: BoxShape.rectangle,
+        border: Border.all(color: _eventColor),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -96,13 +93,23 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
             ),
             style: FlutterFlowTheme.of(context).labelMedium.override(
                   fontFamily: 'Garet',
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: FlutterFlowTheme.of(context).primaryText,
                   fontSize: 18.0,
                   letterSpacing: 0.0,
                   fontWeight: FontWeight.w600,
                   lineHeight: 1.4,
                 ),
           ),
+          if (widget!.eventR?.eventType.isNotEmpty == true)
+            Text(
+              widget!.eventR!.eventType,
+              style: FlutterFlowTheme.of(context).labelSmall.override(
+                    fontFamily: 'Garet',
+                    color: _eventColor,
+                    fontSize: 10.0,
+                    letterSpacing: 0.3,
+                  ),
+            ),
           Row(
             mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -120,7 +127,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                     ),
                     style: FlutterFlowTheme.of(context).headlineLarge.override(
                           fontFamily: 'Garet',
-                          color: Colors.white,
+                          color: _eventColor,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.bold,
                           lineHeight: 1.4,
@@ -130,7 +137,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                     'days',
                     style: FlutterFlowTheme.of(context).labelSmall.override(
                           fontFamily: 'Garet',
-                          color: Color(0xB3FFFFFF),
+                          color: FlutterFlowTheme.of(context).secondaryText,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.w500,
                           lineHeight: 1.4,
@@ -142,7 +149,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                 ':',
                 style: FlutterFlowTheme.of(context).headlineLarge.override(
                       fontFamily: 'Garet',
-                      color: Colors.white,
+                      color: _eventColor,
                       letterSpacing: 0.0,
                       lineHeight: 1.4,
                     ),
@@ -159,7 +166,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                     ),
                     style: FlutterFlowTheme.of(context).headlineLarge.override(
                           fontFamily: 'Garet',
-                          color: Colors.white,
+                          color: _eventColor,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.bold,
                           lineHeight: 1.4,
@@ -169,7 +176,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                     'hours',
                     style: FlutterFlowTheme.of(context).labelSmall.override(
                           fontFamily: 'Garet',
-                          color: Color(0xB3FFFFFF),
+                          color: FlutterFlowTheme.of(context).secondaryText,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.w500,
                           lineHeight: 1.4,
@@ -181,7 +188,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                 ':',
                 style: FlutterFlowTheme.of(context).headlineLarge.override(
                       fontFamily: 'Garet',
-                      color: Colors.white,
+                      color: _eventColor,
                       letterSpacing: 0.0,
                       lineHeight: 1.4,
                     ),
@@ -198,7 +205,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                     ),
                     style: FlutterFlowTheme.of(context).headlineLarge.override(
                           fontFamily: 'Garet',
-                          color: Colors.white,
+                          color: _eventColor,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.bold,
                           lineHeight: 1.4,
@@ -208,7 +215,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                     'mins',
                     style: FlutterFlowTheme.of(context).labelSmall.override(
                           fontFamily: 'Garet',
-                          color: Color(0xB3FFFFFF),
+                          color: FlutterFlowTheme.of(context).secondaryText,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.w500,
                           lineHeight: 1.4,
@@ -220,7 +227,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                 ':',
                 style: FlutterFlowTheme.of(context).headlineLarge.override(
                       fontFamily: 'Garet',
-                      color: Colors.white,
+                      color: _eventColor,
                       letterSpacing: 0.0,
                       lineHeight: 1.4,
                     ),
@@ -237,7 +244,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                     ),
                     style: FlutterFlowTheme.of(context).headlineLarge.override(
                           fontFamily: 'Garet',
-                          color: Colors.white,
+                          color: _eventColor,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.bold,
                           lineHeight: 1.4,
@@ -247,7 +254,7 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
                     'secs',
                     style: FlutterFlowTheme.of(context).labelSmall.override(
                           fontFamily: 'Garet',
-                          color: Color(0xB3FFFFFF),
+                          color: FlutterFlowTheme.of(context).secondaryText,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.w500,
                           lineHeight: 1.4,
