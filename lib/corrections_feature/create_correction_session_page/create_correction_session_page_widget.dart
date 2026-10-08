@@ -1179,14 +1179,27 @@ class _CreateCorrectionSessionPageWidgetState
                                                   safeSetState(() {});
 
                                                   context.pushNamed(
-                                                    RoutineDetailsPageWidget
+                                                    ViewCorrectionItemsPageWidget
                                                         .routeName,
                                                     queryParameters: {
+                                                      'sessionRef':
+                                                          serializeParam(
+                                                        _model.newSessionRef
+                                                            ?.reference,
+                                                        ParamType
+                                                            .DocumentReference,
+                                                      ),
                                                       'routineRef':
                                                           serializeParam(
                                                         widget!.routineRef,
                                                         ParamType
                                                             .DocumentReference,
+                                                      ),
+                                                      'audioUrl':
+                                                          serializeParam(
+                                                        createCorrectionSessionPageRoutinesRecord
+                                                            .musicAudio,
+                                                        ParamType.String,
                                                       ),
                                                     }.withoutNulls,
                                                   );

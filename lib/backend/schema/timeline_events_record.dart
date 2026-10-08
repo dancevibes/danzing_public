@@ -71,6 +71,10 @@ class TimelineEventsRecord extends FirestoreRecord {
   List<DocumentReference> get eventList => _eventList ?? const [];
   bool hasEventList() => _eventList != null;
 
+  // "eventBoardEnabled" field.
+  bool? _eventBoardEnabled;
+  bool get eventBoardEnabled => _eventBoardEnabled ?? false;
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
@@ -85,6 +89,7 @@ class TimelineEventsRecord extends FirestoreRecord {
     _eventType = snapshotData['eventType'] as String?;
     _recurrence = snapshotData['recurrence'] as String?;
     _eventList = getDataList(snapshotData['eventList']);
+    _eventBoardEnabled = snapshotData['eventBoardEnabled'] as bool?;
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -137,6 +142,7 @@ Map<String, dynamic> createTimelineEventsRecordData({
   String? priority,
   String? eventType,
   String? recurrence,
+  bool? eventBoardEnabled,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -150,6 +156,7 @@ Map<String, dynamic> createTimelineEventsRecordData({
       'priority': priority,
       'eventType': eventType,
       'recurrence': recurrence,
+      'eventBoardEnabled': eventBoardEnabled,
     }.withoutNulls,
   );
 
@@ -173,6 +180,7 @@ class TimelineEventsRecordDocumentEquality
         e1?.priority == e2?.priority &&
         e1?.eventType == e2?.eventType &&
         e1?.recurrence == e2?.recurrence &&
+        e1?.eventBoardEnabled == e2?.eventBoardEnabled &&
         listEquality.equals(e1?.eventList, e2?.eventList);
   }
 
@@ -188,6 +196,7 @@ class TimelineEventsRecordDocumentEquality
         e?.priority,
         e?.eventType,
         e?.recurrence,
+        e?.eventBoardEnabled,
         e?.eventList
       ]);
 

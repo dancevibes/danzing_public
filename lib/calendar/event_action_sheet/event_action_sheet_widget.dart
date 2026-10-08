@@ -1,4 +1,5 @@
 import '/backend/backend.dart';
+import '/calendar/event_board/event_board_service.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -160,20 +161,37 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                           ) ??
                           false;
                       if (confirmDialogResponse) {
-                        await widget!.eventR!.reference.delete();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Event Deleted Succesfully',
-                              style: TextStyle(
-                                color: FlutterFlowTheme.of(context).primaryText,
+                        try {
+                          final event = widget!.eventR!;
+                          if (event.eventBoardEnabled) {
+                            await deleteEventBoardContents(event.reference);
+                          }
+                          await event.reference.delete();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Event Deleted Succesfully',
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                ),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor:
+                                  FlutterFlowTheme.of(context).error,
+                            ),
+                          );
+                          context.safePop();
+                        } on FirebaseException catch (error) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Could not delete this event: '
+                                '${error.message ?? error.code}',
                               ),
                             ),
-                            duration: Duration(milliseconds: 4000),
-                            backgroundColor: FlutterFlowTheme.of(context).error,
-                          ),
-                        );
-                        context.safePop();
+                          );
+                        }
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(

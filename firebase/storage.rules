@@ -1,12 +1,45 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    function eventDocument(ownerUid, eventId) {
+      return /databases/(default)/documents/users/$(ownerUid)/timelineEvents/$(eventId);
+    }
+
+    function isEventBoardParticipant(ownerUid, eventId) {
+      let eventPath = eventDocument(ownerUid, eventId);
+      let event = firestore.get(eventPath).data;
+      let currentUser = /databases/(default)/documents/users/$(request.auth.uid);
+      return request.auth != null &&
+        firestore.exists(eventPath) &&
+        event.get('eventBoardEnabled', false) == true &&
+        (request.auth.uid == ownerUid ||
+         event.get('attendeeRefs', []).hasAny([currentUser]));
+    }
+
+    function canManageEventBoard() {
+      let currentUser =
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+      return currentUser.get('isAdmin', false) == true ||
+        currentUser.get('userRole', '') == 'admin' ||
+        currentUser.get('isIndependent', false) == true ||
+        currentUser.get('userRole', '') == 'independent';
+    }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }
     match /users/{userId}/{allPaths=**} {
       allow read: if request.auth.uid == userId;
       allow write: if request.auth.uid == userId;
+    }
+    match /eventBoards/{ownerUid}/{eventId}/{uploaderUid}/{postId}/{fileName} {
+      allow read: if isEventBoardParticipant(ownerUid, eventId);
+      allow create: if isEventBoardParticipant(ownerUid, eventId) &&
+        request.auth.uid == uploaderUid &&
+        request.resource.size <= 20 * 1024 * 1024;
+      allow update: if false;
+      allow delete: if isEventBoardParticipant(ownerUid, eventId) &&
+        (request.auth.uid == uploaderUid || canManageEventBoard());
     }
     match /users/{userId}/pdfs/{fileId}.pdf {
       allow read: if request.auth.uid == userId ||

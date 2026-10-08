@@ -6,9 +6,9 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/components/danzing_video_player.dart';
+import '/backend/linked_video_deletion_service.dart';
 import 'dart:math';
 import 'dart:ui';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -17,6 +17,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'video_player_page_model.dart';
 export 'video_player_page_model.dart';
+
+enum _VideoDeleteAction { videoOnly, videoAndCorrection }
 
 class VideoPlayerPageWidget extends StatefulWidget {
   const VideoPlayerPageWidget({
@@ -265,88 +267,115 @@ class _VideoPlayerPageWidgetState extends State<VideoPlayerPageWidget>
                               ),
                               child: FFButtonWidget(
                                 onPressed: () async {
-                                  var confirmDialogResponse =
-                                      await showDialog<bool>(
-                                            context: context,
-                                            builder: (alertDialogContext) {
-                                              return AlertDialog(
-                                                title: Text('Delete Video'),
-                                                content: Text(
-                                                    'Are you sure you want to delete this video?'),
-                                                actions: [
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            false),
-                                                    child: Text('Cancel'),
-                                                  ),
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            true),
-                                                    child: Text('Confirm'),
-                                                  ),
-                                                ],
-                                              );
-                                            },
-                                          ) ??
-                                          false;
-                                  if (confirmDialogResponse) {
-                                    if (widget.fileRef == null) {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
-                                            'This video cannot be deleted because its file record is missing.',
-                                          ),
+                                  final fileRef = widget.fileRef;
+                                  if (fileRef == null) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                        content: Text(
+                                          'This video cannot be deleted because its file record is missing.',
                                         ),
-                                      );
-                                      return;
-                                    }
+                                      ),
+                                    );
+                                    return;
+                                  }
+
+                                  try {
                                     final linkedSessions =
                                         await FeedbackSessionRecord.collection
                                             .where('videoRef',
-                                                isEqualTo: widget.fileRef)
+                                                isEqualTo: fileRef)
                                             .get();
-                                    final deletionBatch =
-                                        FirebaseFirestore.instance.batch();
-                                    for (final session in linkedSessions.docs) {
-                                      deletionBatch.update(
-                                        session.reference,
-                                        {'videoRef': FieldValue.delete()},
+                                    if (!mounted) return;
+
+                                    final _VideoDeleteAction? action;
+                                    if (linkedSessions.docs.isEmpty) {
+                                      final confirmed = await showDialog<bool>(
+                                            context: context,
+                                            builder: (dialogContext) =>
+                                                AlertDialog(
+                                              title: const Text('Delete Video'),
+                                              content: const Text(
+                                                  'Are you sure you want to delete this video?'),
+                                              actions: [
+                                                TextButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(
+                                                          dialogContext, false),
+                                                  child: const Text('Cancel'),
+                                                ),
+                                                TextButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(
+                                                          dialogContext, true),
+                                                  child: const Text('Confirm'),
+                                                ),
+                                              ],
+                                            ),
+                                          ) ??
+                                          false;
+                                      action = confirmed
+                                          ? _VideoDeleteAction.videoOnly
+                                          : null;
+                                    } else {
+                                      action =
+                                          await showDialog<_VideoDeleteAction>(
+                                        context: context,
+                                        builder: (dialogContext) => AlertDialog(
+                                          title: const Text('Linked video'),
+                                          content: const Text(
+                                            'This video is linked to a correction session. Choose whether to keep or delete the correction session.',
+                                          ),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () => Navigator.pop(
+                                                dialogContext,
+                                                _VideoDeleteAction.videoOnly,
+                                              ),
+                                              child: const Text(
+                                                  'Delete Video Only'),
+                                            ),
+                                            TextButton(
+                                              onPressed: () => Navigator.pop(
+                                                dialogContext,
+                                                _VideoDeleteAction
+                                                    .videoAndCorrection,
+                                              ),
+                                              child: const Text(
+                                                  'Delete Video and Correction'),
+                                            ),
+                                            TextButton(
+                                              onPressed: () =>
+                                                  Navigator.pop(dialogContext),
+                                              child: const Text('Cancel'),
+                                            ),
+                                          ],
+                                        ),
                                       );
                                     }
-                                    deletionBatch.delete(widget.fileRef!);
-                                    await deletionBatch.commit();
+
+                                    if (action == null || !mounted) return;
+                                    if (action ==
+                                        _VideoDeleteAction.videoOnly) {
+                                      await LinkedVideoDeletionService
+                                          .deleteVideoOnly(fileRef);
+                                    } else {
+                                      await LinkedVideoDeletionService
+                                          .deleteVideoAndSessions(fileRef);
+                                    }
+                                    if (!mounted) return;
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          'Video deleted succesfully!',
-                                          style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryText,
-                                          ),
-                                        ),
-                                        duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
+                                      const SnackBar(
+                                        content:
+                                            Text('Video deleted successfully.'),
                                       ),
                                     );
                                     context.safePop();
-                                  } else {
+                                  } catch (error) {
+                                    if (!mounted) return;
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
                                         content: Text(
-                                          'This action has been canceled',
-                                          style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                          ),
-                                        ),
-                                        duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                                .secondary,
+                                            'Unable to delete video: $error'),
                                       ),
                                     );
                                   }

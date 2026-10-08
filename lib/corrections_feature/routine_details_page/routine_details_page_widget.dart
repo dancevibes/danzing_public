@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/linked_video_deletion_service.dart';
 import '/components/corrections_empty_state/corrections_empty_state_widget.dart';
 import '/components/global_list_controls/global_list_controls.dart';
 import '/components/loading_overlay/loading_overlay_widget.dart';
@@ -21,6 +22,8 @@ import 'package:provider/provider.dart';
 import 'package:simple_gradient_text/simple_gradient_text.dart';
 import 'routine_details_page_model.dart';
 export 'routine_details_page_model.dart';
+
+enum _CorrectionDeleteAction { correctionOnly, correctionAndVideo }
 
 class RoutineDetailsPageWidget extends StatefulWidget {
   const RoutineDetailsPageWidget({
@@ -389,73 +392,136 @@ class _RoutineDetailsPageWidgetState extends State<RoutineDetailsPageWidget>
                                                           ?.userRole,
                                                       '') !=
                                                   'parent') {
-                                                var confirmDialogResponse =
-                                                    await showDialog<bool>(
-                                                          context: context,
-                                                          builder:
-                                                              (alertDialogContext) {
-                                                            return AlertDialog(
-                                                              title: Text(
+                                                final session =
+                                                    listViewFeedbackSessionRecord;
+                                                final _CorrectionDeleteAction?
+                                                    action;
+                                                if (session.videoRef == null) {
+                                                  final confirmed =
+                                                      await showDialog<bool>(
+                                                            context: context,
+                                                            builder:
+                                                                (dialogContext) =>
+                                                                    AlertDialog(
+                                                              title: const Text(
                                                                   'Delete Correction'),
-                                                              content: Text(
+                                                              content: const Text(
                                                                   'Are you sure you want to delete this correction?'),
                                                               actions: [
                                                                 TextButton(
                                                                   onPressed: () =>
                                                                       Navigator.pop(
-                                                                          alertDialogContext,
+                                                                          dialogContext,
                                                                           false),
-                                                                  child: Text(
+                                                                  child: const Text(
                                                                       'Cancel'),
                                                                 ),
                                                                 TextButton(
                                                                   onPressed: () =>
                                                                       Navigator.pop(
-                                                                          alertDialogContext,
+                                                                          dialogContext,
                                                                           true),
-                                                                  child: Text(
+                                                                  child: const Text(
                                                                       'Confirm'),
                                                                 ),
                                                               ],
-                                                            );
-                                                          },
-                                                        ) ??
-                                                        false;
-                                                if (confirmDialogResponse) {
-                                                  await listViewFeedbackSessionRecord
-                                                      .reference
-                                                      .delete();
-                                                  ScaffoldMessenger.of(context)
-                                                      .showSnackBar(
-                                                    SnackBar(
-                                                      content: Text(
-                                                        'Correction Deleted Succesfully',
-                                                        style: TextStyle(
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryText,
-                                                        ),
+                                                            ),
+                                                          ) ??
+                                                          false;
+                                                  action = confirmed
+                                                      ? _CorrectionDeleteAction
+                                                          .correctionOnly
+                                                      : null;
+                                                } else {
+                                                  action = await showDialog<
+                                                      _CorrectionDeleteAction>(
+                                                    context: context,
+                                                    builder: (dialogContext) =>
+                                                        AlertDialog(
+                                                      title: const Text(
+                                                          'Linked correction'),
+                                                      content: const Text(
+                                                        'This correction session is linked to a video. Choose whether to keep or delete the video.',
                                                       ),
-                                                      duration: Duration(
-                                                          milliseconds: 4000),
-                                                      backgroundColor:
-                                                                  context)
-                                                              .error,
+                                                      actions: [
+                                                        TextButton(
+                                                          onPressed: () =>
+                                                              Navigator.pop(
+                                                            dialogContext,
+                                                            _CorrectionDeleteAction
+                                                                .correctionOnly,
+                                                          ),
+                                                          child: const Text(
+                                                              'Delete Correction Only'),
+                                                        ),
+                                                        TextButton(
+                                                          onPressed: () =>
+                                                              Navigator.pop(
+                                                            dialogContext,
+                                                            _CorrectionDeleteAction
+                                                                .correctionAndVideo,
+                                                          ),
+                                                          child: const Text(
+                                                              'Delete Video and Correction'),
+                                                        ),
+                                                        TextButton(
+                                                          onPressed: () =>
+                                                              Navigator.pop(
+                                                                  dialogContext),
+                                                          child: const Text(
+                                                              'Cancel'),
+                                                        ),
+                                                      ],
                                                     ),
                                                   );
+                                                }
 
+                                                if (action == null ||
+                                                    !context.mounted) {
+                                                  return;
+                                                }
+                                                try {
+                                                  if (action ==
+                                                      _CorrectionDeleteAction
+                                                          .correctionOnly) {
+                                                    await LinkedVideoDeletionService
+                                                        .deleteSessionOnly(
+                                                            session.reference);
+                                                  } else {
+                                                    await LinkedVideoDeletionService
+                                                        .deleteSessionAndVideo(
+                                                      session.reference,
+                                                      session.videoRef!,
+                                                    );
+                                                  }
+                                                  if (!context.mounted) return;
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    const SnackBar(
+                                                      content: Text(
+                                                          'Correction deleted successfully.'),
+                                                    ),
+                                                  );
                                                   context.pushNamed(
                                                     RoutineDetailsPageWidget
                                                         .routeName,
                                                     queryParameters: {
                                                       'routineRef':
                                                           serializeParam(
-                                                        listViewFeedbackSessionRecord
-                                                            .routineRef,
+                                                        session.routineRef,
                                                         ParamType
                                                             .DocumentReference,
                                                       ),
                                                     }.withoutNulls,
+                                                  );
+                                                } catch (error) {
+                                                  if (!context.mounted) return;
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                          'Unable to delete correction: $error'),
+                                                    ),
                                                   );
                                                 }
                                               }

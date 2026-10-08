@@ -591,34 +591,31 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                                                     filesRecordReference);
                                             await Future.wait([
                                               Future(() async {
-                                                if (columnRoutinesRecord
-                                                    .isClass) {
-                                                  context.pushNamed(
-                                                    ClassFilesPageWidget
-                                                        .routeName,
-                                                    queryParameters: {
-                                                      'routineRef':
-                                                          serializeParam(
-                                                        widget!.routineRef,
-                                                        ParamType
-                                                            .DocumentReference,
-                                                      ),
-                                                    }.withoutNulls,
-                                                  );
-                                                } else {
-                                                  context.pushNamed(
-                                                    RoutineFilesPageWidget
-                                                        .routeName,
-                                                    queryParameters: {
-                                                      'routineRef':
-                                                          serializeParam(
-                                                        widget!.routineRef,
-                                                        ParamType
-                                                            .DocumentReference,
-                                                      ),
-                                                    }.withoutNulls,
-                                                  );
-                                                }
+                                                context.pushNamed(
+                                                  AudioPlayerPageWidget
+                                                      .routeName,
+                                                  queryParameters: {
+                                                    'routineRef': serializeParam(
+                                                      columnRoutinesRecord
+                                                          .reference,
+                                                      ParamType
+                                                          .DocumentReference,
+                                                    ),
+                                                    'audioURL': serializeParam(
+                                                      _model.filesRef5?.audioUrl,
+                                                      ParamType.String,
+                                                    ),
+                                                    'audioName': serializeParam(
+                                                      _model.filesRef5?.fileName,
+                                                      ParamType.String,
+                                                    ),
+                                                    'fileRef': serializeParam(
+                                                      _model.filesRef5?.reference,
+                                                      ParamType
+                                                          .DocumentReference,
+                                                    ),
+                                                  }.withoutNulls,
+                                                );
                                               }),
                                               Future(() async {
                                                 ScaffoldMessenger.of(context)

@@ -810,34 +810,36 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                                   );
                                                 }
 
-                                                if (buttonRoutinesRecord
-                                                    .isClass) {
-                                                  context.pushNamed(
-                                                    ClassFilesPageWidget
-                                                        .routeName,
-                                                    queryParameters: {
-                                                      'routineRef':
-                                                          serializeParam(
-                                                        widget!.routineRef,
-                                                        ParamType
-                                                            .DocumentReference,
-                                                      ),
-                                                    }.withoutNulls,
-                                                  );
-                                                } else {
-                                                  context.pushNamed(
-                                                    RoutineFilesPageWidget
-                                                        .routeName,
-                                                    queryParameters: {
-                                                      'routineRef':
-                                                          serializeParam(
-                                                        widget!.routineRef,
-                                                        ParamType
-                                                            .DocumentReference,
-                                                      ),
-                                                    }.withoutNulls,
-                                                  );
-                                                }
+                                                context.pushNamed(
+                                                  VideoPlayerPageWidget
+                                                      .routeName,
+                                                  queryParameters: {
+                                                    'routineRef': serializeParam(
+                                                      buttonRoutinesRecord
+                                                          .reference,
+                                                      ParamType
+                                                          .DocumentReference,
+                                                    ),
+                                                    'videoURL': serializeParam(
+                                                      _model.filesRef1?.videoUrl,
+                                                      ParamType.String,
+                                                    ),
+                                                    'videoName': serializeParam(
+                                                      _model.filesRef1?.fileName,
+                                                      ParamType.String,
+                                                    ),
+                                                    'fileRef': serializeParam(
+                                                      _model.filesRef1?.reference,
+                                                      ParamType
+                                                          .DocumentReference,
+                                                    ),
+                                                    'isClass': serializeParam(
+                                                      buttonRoutinesRecord
+                                                          .isClass,
+                                                      ParamType.bool,
+                                                    ),
+                                                  }.withoutNulls,
+                                                );
 
                                                 safeSetState(() {});
                                               },

@@ -34,6 +34,7 @@ class _EventFormWidgetState extends State<EventFormWidget> {
   DateTime? _repeatUntil;
   int _durationMinutes = 60;
   bool _saving = false;
+  bool _enableEventBoard = false;
 
   bool get _isEditing => widget.event != null;
 
@@ -164,6 +165,7 @@ class _EventFormWidgetState extends State<EventFormWidget> {
         priority: eventPriorityForType(type),
         recurrence: _repeat,
         eventType: type,
+        eventBoardEnabled: _enableEventBoard ? true : null,
       ));
       eventReferences.add(reference);
     }
@@ -304,6 +306,30 @@ class _EventFormWidgetState extends State<EventFormWidget> {
                 });
               },
             ),
+            if (!_isEditing && canUsePdfSchedule(currentUserDocument)) ...[
+              const SizedBox(height: 12),
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFFE3E1E8)),
+                ),
+                child: SwitchListTile(
+                  value: _enableEventBoard,
+                  onChanged: (value) =>
+                      setState(() => _enableEventBoard = value),
+                  title: const Text(
+                    'Enable Event Board',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: const Text(
+                    'Give event attendees a place for announcements and questions.',
+                  ),
+                  secondary: const Icon(Icons.forum_outlined),
+                  activeThumbColor: selectedColor ?? const Color(0xFF51477D),
+                ),
+              ),
+            ],
             if (type != null) ...[
               const SizedBox(height: 24),
               _sectionLabel('Event Name'),

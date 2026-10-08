@@ -1,9 +1,18 @@
 # Changelog
 
+## 2026-10-07
+
+- Events can now have an attendee discussion board for questions, replies, announcements, and file or image attachments. Teachers can post announcements, while admins and independent users can manage and pin posts.
+- Event-board access is limited to event participants, and deleting an event also removes its board posts and attachments.
+- Video and correction-session deletion now offers a choice to keep or delete the linked item, and removes related correction details so deleted records do not leave broken links.
+- Uploaded audio and recordings now open directly in the audio player for playback.
+
 ## 2026-10-04
 
+- Refreshed the calendar with event types such as rehearsals, competitions, classes, and performances, matching colors, and event countdowns.
+- Updated event creation and editing with controls for dates, duration, location, repeat schedules, and reminders that vary to fit the selected event type.
 - Video review and correction sessions are now more connected: uploaded videos can be linked to a routine’s existing correction sessions or selected when creating a new session, and the linked video is saved with the session.
-- Video playback now has a cleaner dedicated player and page flow so routine videos are easier to watch, review, and manage.
+- Added a dedicated video player with full-screen and playback-speed controls, video sharing, and tools to create or review timestamped notes and corrections.
 - Deleting a video now also clears its linked correction-session references so the app stays consistent.
 
 ## 2026-10-02

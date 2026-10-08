@@ -162,10 +162,22 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                   ),
                   onPressed: () async {
                     context.pushNamed(
-                      RoutineFilesPageWidget.routeName,
+                      AudioPlayerPageWidget.routeName,
                       queryParameters: {
                         'routineRef': serializeParam(
                           widget!.routineRef,
+                          ParamType.DocumentReference,
+                        ),
+                        'audioURL': serializeParam(
+                          _model.filesRef5?.audioUrl,
+                          ParamType.String,
+                        ),
+                        'audioName': serializeParam(
+                          _model.filesRef5?.fileName,
+                          ParamType.String,
+                        ),
+                        'fileRef': serializeParam(
+                          _model.filesRef5?.reference,
                           ParamType.DocumentReference,
                         ),
                       }.withoutNulls,
@@ -538,10 +550,22 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                       await Future.wait([
                                         Future(() async {
                                           context.pushNamed(
-                                            RoutineFilesPageWidget.routeName,
+                                            AudioPlayerPageWidget.routeName,
                                             queryParameters: {
                                               'routineRef': serializeParam(
                                                 widget!.routineRef,
+                                                ParamType.DocumentReference,
+                                              ),
+                                              'audioURL': serializeParam(
+                                                _model.uploadedFileUrl_audioUpload,
+                                                ParamType.String,
+                                              ),
+                                              'audioName': serializeParam(
+                                                _model.filesRef5?.fileName,
+                                                ParamType.String,
+                                              ),
+                                              'fileRef': serializeParam(
+                                                _model.filesRef5?.reference,
                                                 ParamType.DocumentReference,
                                               ),
                                             }.withoutNulls,
