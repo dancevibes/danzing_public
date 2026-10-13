@@ -57,10 +57,8 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (widget!.uploadSource == 'gallery') {
-        final selectedMedia = await selectMediaWithSourceBottomSheet(
-          context: context,
-          allowPhoto: false,
-          allowVideo: true,
+        final selectedMedia = await selectFiles(
+          allowedExtensions: ['mp4'],
         );
         if (selectedMedia != null &&
             selectedMedia

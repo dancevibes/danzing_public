@@ -7,3 +7,5 @@ android/local.properties
 ios/Flutter/ephemeral/
 firebase/*/node_modules/
 firebase/*/npm-debug.log*
+# Widget Preview related
+.widget_preview/
