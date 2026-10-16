@@ -5,15 +5,13 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
 
+import '/components/media_download_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart' show routeObserver;
 
 const kDefaultAspectRatio = 16 / 9;
 
-enum VideoType {
-  asset,
-  network,
-}
+enum VideoType { asset, network }
 
 Set<VideoPlayerController> _videoPlayers = Set();
 
@@ -105,8 +103,8 @@ class _FlutterFlowVideoPlayerState extends State<FlutterFlowVideoPlayer>
 
   double get height =>
       widget.height == null || widget.height! >= double.infinity
-          ? width / aspectRatio
-          : widget.height!;
+      ? width / aspectRatio
+      : widget.height!;
 
   double get aspectRatio =>
       _chewieController?.videoPlayerController.value.aspectRatio ??
@@ -151,7 +149,8 @@ class _FlutterFlowVideoPlayerState extends State<FlutterFlowVideoPlayer>
     _videoPlayerController!.addListener(() {
       if (_videoPlayerController!.value.hasError && !_loggedError) {
         print(
-            'Error playing video: ${_videoPlayerController!.value.errorDescription}');
+          'Error playing video: ${_videoPlayerController!.value.errorDescription}',
+        );
         _loggedError = true;
       }
       // Stop all other players when one video is playing.
@@ -189,28 +188,54 @@ class _FlutterFlowVideoPlayerState extends State<FlutterFlowVideoPlayer>
 
   @override
   Widget build(BuildContext context) => FittedBox(
-        fit: BoxFit.cover,
-        child: Container(
-          height: height,
-          width: width,
-          child: _chewieController != null &&
-                  (widget.lazyLoad ||
-                      _chewieController!
-                          .videoPlayerController.value.isInitialized)
-              ? Chewie(controller: _chewieController!)
-              : (_chewieController != null &&
+    fit: BoxFit.cover,
+    child: Container(
+      height: height,
+      width: width,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child:
+                _chewieController != null &&
+                    (widget.lazyLoad ||
+                        _chewieController!
+                            .videoPlayerController
+                            .value
+                            .isInitialized)
+                ? Chewie(controller: _chewieController!)
+                : (_chewieController != null &&
                       _chewieController!.videoPlayerController.value.hasError)
-                  ? Text('Error playing video')
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        LinearProgressIndicator(
-                          color: FlutterFlowTheme.of(context).primary,
-                        ),
-                        const SizedBox(height: 20),
-                        const Text('Loading'),
-                      ],
-                    ),
-        ),
-      );
+                ? const Text('Error playing video')
+                : Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      LinearProgressIndicator(
+                        color: FlutterFlowTheme.of(context).primary,
+                      ),
+                      const SizedBox(height: 20),
+                      const Text('Loading'),
+                    ],
+                  ),
+          ),
+          if (widget.videoType == VideoType.network)
+            Positioned(
+              top: 4,
+              right: 4,
+              child: DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: Color(0x99080D20),
+                  shape: BoxShape.circle,
+                ),
+                child: MediaDownloadButton(
+                  sourceUrl: widget.path,
+                  fileName: 'Video',
+                  kind: MediaDownloadKind.video,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
 }

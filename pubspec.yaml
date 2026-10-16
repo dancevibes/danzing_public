@@ -18,7 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 4.7.3+225
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ">=3.12.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -73,6 +73,7 @@ dependencies:
   firebase_storage_platform_interface: 5.2.7
   firebase_storage_web: 3.10.14
   flutter_animate: 4.5.0
+  flutter_file_dialog: 3.2.0
   flutter_cache_manager: 3.4.1
   flutter_plugin_android_lifecycle: 2.0.28
   flutter_secure_storage: 10.0.0-beta.4
@@ -91,6 +92,7 @@ dependencies:
   google_sign_in_platform_interface: 2.5.0
   google_sign_in_web: 0.12.4+4
   html: 0.15.6
+  http: ^1.5.0
   image_picker: 1.1.2
   image_picker_android: 0.8.12+23
   image_picker_for_web: 3.0.6
@@ -168,6 +170,8 @@ dependency_overrides:
   uuid: ^4.0.0
 
 dev_dependencies:
+  preview_binding:
+    path: c:\Users\sasiv\.vscode\extensions\felipefontes.flutter-widget-preview-0.1.15\packages\preview_binding
   flutter_launcher_icons: 0.13.1
   flutter_lints: 4.0.0
   image: 4.2.0

@@ -25,6 +25,7 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/scheduler.dart'; // required for Ticker
 import 'package:just_audio/just_audio.dart';
+import '/components/media_download_button.dart';
 
 /// ---------------------------------------------------------------------
 /// Category palette — blue/purple family, each visually distinct.
@@ -46,9 +47,9 @@ const List<NoteCategory> kNoteCategories = [
 ];
 
 NoteCategory categoryFromKey(String key) => kNoteCategories.firstWhere(
-      (c) => c.key == key,
-      orElse: () => kNoteCategories.last,
-    );
+  (c) => c.key == key,
+  orElse: () => kNoteCategories.last,
+);
 
 /// ---------------------------------------------------------------------
 /// Simple, widget-local annotation model. Map this to/from your
@@ -109,7 +110,7 @@ class WaveformAnnotationPlayer extends StatefulWidget {
   /// Action parameter — wire to a FlutterFlow Backend Query action.
   /// Called with (timestampMs, categoryKey, noteText).
   final Future<dynamic> Function(int timestampMs, String category, String text)
-      onSaveAnnotation;
+  onSaveAnnotation;
 
   /// Optional — wire to a delete/backend action.
   final Future<dynamic> Function(String annotationId)? onDeleteAnnotation;
@@ -206,7 +207,9 @@ class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
   }
 
   Future<void> _onLongPressWaveform(
-      LongPressStartDetails details, double width) async {
+    LongPressStartDetails details,
+    double width,
+  ) async {
     final ms = _dxToMs(details.localPosition.dx, width);
     final wasPlaying = _isPlaying;
     if (widget.autoPauseOnNote && wasPlaying) {
@@ -258,26 +261,41 @@ class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (widget.trackTitle != null) ...[
-              Text(
-                widget.trackTitle!,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              if (widget.trackSubtitle != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Text(
-                    widget.trackSubtitle!,
-                    style: const TextStyle(
-                      color: Color(0xFF9B94B8),
-                      fontSize: 13,
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.trackTitle!,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        if (widget.trackSubtitle != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              widget.trackSubtitle!,
+                              style: const TextStyle(
+                                color: Color(0xFF9B94B8),
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                ),
+                  _downloadButton(),
+                ],
+              ),
               const SizedBox(height: 24),
+            ] else ...[
+              Align(alignment: Alignment.centerRight, child: _downloadButton()),
+              const SizedBox(height: 4),
             ],
             // Waveform + markers occupy the majority of the available space.
             Expanded(
@@ -307,19 +325,21 @@ class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
                                   setState(() {
                                     _expandedAnnotationId =
                                         _expandedAnnotationId == a.id
-                                            ? null
-                                            : a.id;
+                                        ? null
+                                        : a.id;
                                   });
                                 },
                                 onDismiss: () => setState(
-                                    () => _expandedAnnotationId = null),
+                                  () => _expandedAnnotationId = null,
+                                ),
                                 onDelete: widget.onDeleteAnnotation == null
                                     ? null
                                     : () async {
                                         await widget.onDeleteAnnotation!(a.id);
                                         if (mounted) {
-                                          setState(() =>
-                                              _expandedAnnotationId = null);
+                                          setState(
+                                            () => _expandedAnnotationId = null,
+                                          );
                                         }
                                       },
                                 timeLabel: _formatMs(a.timestampMs),
@@ -370,6 +390,13 @@ class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
       ),
     );
   }
+
+  Widget _downloadButton() => MediaDownloadButton(
+    sourceUrl: widget.audioUrl,
+    fileName: widget.trackTitle ?? 'Audio',
+    kind: MediaDownloadKind.audio,
+    color: const Color(0xFFD4AAFF),
+  );
 }
 
 /// ---------------------------------------------------------------------
@@ -546,8 +573,10 @@ class _AnnotationMarker extends StatelessWidget {
                         ),
                         child: const Text(
                           'Delete',
-                          style:
-                              TextStyle(color: Colors.redAccent, fontSize: 11),
+                          style: TextStyle(
+                            color: Colors.redAccent,
+                            fontSize: 11,
+                          ),
                         ),
                       ),
                     ),
@@ -637,8 +666,10 @@ class _AnnotationComposerSheetState extends State<_AnnotationComposerSheet> {
                 return GestureDetector(
                   onTap: () => setState(() => _category = c.key),
                   child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 7,
+                    ),
                     decoration: BoxDecoration(
                       color: selected ? c.color : c.color.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(20),
@@ -701,7 +732,9 @@ class _AnnotationComposerSheetState extends State<_AnnotationComposerSheet> {
                         : () async {
                             setState(() => _saving = true);
                             await widget.onSave(
-                                _category, widget.controller.text);
+                              _category,
+                              widget.controller.text,
+                            );
                             if (mounted) setState(() => _saving = false);
                           },
                     style: ElevatedButton.styleFrom(

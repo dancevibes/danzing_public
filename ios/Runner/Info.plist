@@ -48,15 +48,11 @@
     <key>LSRequiresIPhoneOS</key>
     <true/>
     <key>NSCameraUsageDescription</key>
-    <string>In order to upload dance files, danZING requires access to your camera</string>
+    <string>Use your camera to capture dance videos and photos that you choose to upload to danZING.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>danZING uses your microphone to record audio for corrections and music.</string>
+    <string>danZING uses your microphone to record voice notes and audio for dance corrections.</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>In order to upload dance files, danZING requires access to your photo library</string>
-    <key>PermissionGroupNotification</key>
-    <string>In order to send reminder notifications, danZING requires access to send notifications</string>
-    <key>NSPhotoLibraryUsageDescription</key>
-    <string>danZING needs access to your photo library to upload videos.</string>
+    <string>Choose photos and videos from your library to upload to danZING.</string>
     <key>UIBackgroundModes</key>
     <array>
       <string>fetch</string>

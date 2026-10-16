@@ -7,6 +7,7 @@ import '/custom_code/widgets/index.dart'; // Imports other custom widgets
 import '/custom_code/actions/index.dart'; // Imports custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
+import '/components/media_download_button.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -68,8 +69,10 @@ class _PlaySegmentState extends State<PlaySegment> {
         if (!mounted) return;
 
         final segmentDuration = widget.endMs - widget.startMs;
-        final elapsed = (position.inMilliseconds - widget.startMs)
-            .clamp(0, segmentDuration);
+        final elapsed = (position.inMilliseconds - widget.startMs).clamp(
+          0,
+          segmentDuration,
+        );
         final progress = segmentDuration > 0 ? elapsed / segmentDuration : 0.0;
 
         setState(() => _segmentProgress = progress.toDouble());
@@ -135,8 +138,11 @@ class _PlaySegmentState extends State<PlaySegment> {
       return SizedBox(
         width: widget.width,
         height: widget.height,
-        child: const Center(
-          child: CircularProgressIndicator(color: _lavender),
+        child: Stack(
+          children: [
+            const Center(child: CircularProgressIndicator(color: _lavender)),
+            Positioned(top: 4, right: 4, child: _downloadButton()),
+          ],
         ),
       );
     }
@@ -146,28 +152,36 @@ class _PlaySegmentState extends State<PlaySegment> {
       return SizedBox(
         width: widget.width,
         height: widget.height,
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.error_outline,
-                  color: Colors.redAccent, size: 28),
-              const SizedBox(height: 8),
-              const Text(
-                'Audio failed to load',
-                style: TextStyle(color: Colors.redAccent),
+        child: Stack(
+          children: [
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    color: Colors.redAccent,
+                    size: 28,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Audio failed to load',
+                    style: TextStyle(color: Colors.redAccent),
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    onPressed: _initPlayer,
+                    icon: const Icon(Icons.refresh, color: _lavender),
+                    label: const Text(
+                      'Retry',
+                      style: TextStyle(color: _lavender),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              TextButton.icon(
-                onPressed: _initPlayer,
-                icon: const Icon(Icons.refresh, color: _lavender),
-                label: const Text(
-                  'Retry',
-                  style: TextStyle(color: _lavender),
-                ),
-              ),
-            ],
-          ),
+            ),
+            Positioned(top: 4, right: 4, child: _downloadButton()),
+          ],
         ),
       );
     }
@@ -176,95 +190,113 @@ class _PlaySegmentState extends State<PlaySegment> {
     return SizedBox(
       width: widget.width,
       height: widget.height,
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // ── Segment timestamp label ──────────────────────────────────
-              Text(
-                '${_formatMs(widget.startMs)}  →  ${_formatMs(widget.endMs)}',
-                style: const TextStyle(
-                  color: _lavender,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1.2,
-                ),
-              ),
+      child: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // ── Segment timestamp label ──────────────────────────────────
+                  Text(
+                    '${_formatMs(widget.startMs)}  →  ${_formatMs(widget.endMs)}',
+                    style: const TextStyle(
+                      color: _lavender,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
 
-              const SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
-              // ── Play / Pause button ──────────────────────────────────────
-              GestureDetector(
-                onTap: _togglePlayPause,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _lavender,
-                    boxShadow: [
-                      BoxShadow(
-                        color: _lavender.withOpacity(_isPlaying ? 0.6 : 0.3),
-                        blurRadius: _isPlaying ? 20 : 8,
-                        spreadRadius: _isPlaying ? 4 : 1,
+                  // ── Play / Pause button ──────────────────────────────────────
+                  GestureDetector(
+                    onTap: _togglePlayPause,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _lavender,
+                        boxShadow: [
+                          BoxShadow(
+                            color: _lavender.withOpacity(
+                              _isPlaying ? 0.6 : 0.3,
+                            ),
+                            blurRadius: _isPlaying ? 20 : 8,
+                            spreadRadius: _isPlaying ? 4 : 1,
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        _isPlaying
+                            ? Icons.pause_rounded
+                            : Icons.play_arrow_rounded,
+                        color: Colors.white,
+                        size: 36,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // ── Progress bar ─────────────────────────────────────────────
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: _segmentProgress,
+                      minHeight: 4,
+                      backgroundColor: _lavenderDim,
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        _lavender,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  // ── Elapsed / total ──────────────────────────────────────────
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        _formatMs(
+                          widget.startMs +
+                              (_segmentProgress * segmentDurationMs).round(),
+                        ),
+                        style: TextStyle(
+                          color: _lavender.withOpacity(0.7),
+                          fontSize: 11,
+                        ),
+                      ),
+                      Text(
+                        _formatMs(widget.endMs),
+                        style: TextStyle(
+                          color: _lavender.withOpacity(0.7),
+                          fontSize: 11,
+                        ),
                       ),
                     ],
                   ),
-                  child: Icon(
-                    _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    color: Colors.white,
-                    size: 36,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              // ── Progress bar ─────────────────────────────────────────────
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: _segmentProgress,
-                  minHeight: 4,
-                  backgroundColor: _lavenderDim,
-                  valueColor: const AlwaysStoppedAnimation<Color>(_lavender),
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              // ── Elapsed / total ──────────────────────────────────────────
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    _formatMs(
-                      widget.startMs +
-                          (_segmentProgress * segmentDurationMs).round(),
-                    ),
-                    style: TextStyle(
-                      color: _lavender.withOpacity(0.7),
-                      fontSize: 11,
-                    ),
-                  ),
-                  Text(
-                    _formatMs(widget.endMs),
-                    style: TextStyle(
-                      color: _lavender.withOpacity(0.7),
-                      fontSize: 11,
-                    ),
-                  ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
+          Positioned(top: 4, right: 4, child: _downloadButton()),
+        ],
       ),
     );
   }
+
+  Widget _downloadButton() => MediaDownloadButton(
+    sourceUrl: widget.audioUrl,
+    fileName: 'Audio',
+    kind: MediaDownloadKind.audio,
+    color: _lavender,
+  );
 }
 // Set your widget name, define your parameter, and then add the
 // boilerplate code using the green button on the right!

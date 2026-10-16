@@ -20,6 +20,7 @@ import 'dart:math' as math;
 import 'package:assets_audio_player/assets_audio_player.dart';
 import 'package:flutter/material.dart';
 
+import '/components/media_download_button.dart';
 import '/flutter_flow/flutter_flow_util.dart' show routeObserver;
 import '/flutter_flow/audio_waveform_loader.dart';
 
@@ -70,8 +71,9 @@ class _FlutterFlowAudioPlayerState extends State<FlutterFlowAudioPlayer>
   }
 
   Future openPlayer() async {
-    _assetsAudioPlayer ??=
-        AssetsAudioPlayer.withId(generateRandomAlphaNumericString());
+    _assetsAudioPlayer ??= AssetsAudioPlayer.withId(
+      generateRandomAlphaNumericString(),
+    );
     if (_assetsAudioPlayer?.playlist != null) {
       _assetsAudioPlayer!.playlist!.replaceAt(0, (oldAudio) => widget.audio);
     } else {
@@ -95,7 +97,8 @@ class _FlutterFlowAudioPlayerState extends State<FlutterFlowAudioPlayer>
   @override
   void didUpdateWidget(FlutterFlowAudioPlayer old) {
     super.didUpdateWidget(old);
-    final changed = old.audio.path != widget.audio.path ||
+    final changed =
+        old.audio.path != widget.audio.path ||
         old.audio.audioType != widget.audio.audioType;
     final isPlaying = _assetsAudioPlayer?.isPlaying.value ?? false;
     if (changed && !isPlaying) {
@@ -145,85 +148,86 @@ class _FlutterFlowAudioPlayerState extends State<FlutterFlowAudioPlayer>
   }
 
   Widget _buildSpeedMenu() => PopupMenuButton<double>(
-        tooltip: 'Playback speed',
-        initialValue: _playbackSpeed,
-        onSelected: _setPlaybackSpeed,
-        itemBuilder: (context) => [
-          for (final speed in _playbackSpeeds)
-            PopupMenuItem<double>(
-              value: speed,
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 52,
-                    child: Text(
-                      _formatPlaybackSpeed(speed),
-                    ),
-                  ),
-                  if (speed == _playbackSpeed)
-                    Icon(Icons.check_rounded,
-                        size: 18, color: widget.playbackButtonColor),
-                ],
-              ),
-            ),
-        ],
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Text(
-            _formatPlaybackSpeed(_playbackSpeed),
-            style: widget.playbackDurationTextStyle,
+    tooltip: 'Playback speed',
+    initialValue: _playbackSpeed,
+    onSelected: _setPlaybackSpeed,
+    itemBuilder: (context) => [
+      for (final speed in _playbackSpeeds)
+        PopupMenuItem<double>(
+          value: speed,
+          child: Row(
+            children: [
+              SizedBox(width: 52, child: Text(_formatPlaybackSpeed(speed))),
+              if (speed == _playbackSpeed)
+                Icon(
+                  Icons.check_rounded,
+                  size: 18,
+                  color: widget.playbackButtonColor,
+                ),
+            ],
           ),
         ),
-      );
+    ],
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Text(
+        _formatPlaybackSpeed(_playbackSpeed),
+        style: widget.playbackDurationTextStyle,
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) =>
       _assetsAudioPlayer!.builderRealtimePlayingInfos(
-          builder: (context, infos) => PlayerBuilder.isPlaying(
-              player: _assetsAudioPlayer!,
-              builder: (context, isPlaying) {
-                final childWidget = Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: widget.fillColor,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
+        builder: (context, infos) => PlayerBuilder.isPlaying(
+          player: _assetsAudioPlayer!,
+          builder: (context, isPlaying) {
+            final childWidget = Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: widget.fillColor,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsetsDirectional.fromSTEB(
-                                  15, 10, 0, 0),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.max,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    widget.audio.metas.title ?? 'Audio Title',
-                                    style: widget.titleTextStyle,
-                                  ),
-                                  Text(
-                                    playbackStateText(infos),
-                                    style: widget.playbackDurationTextStyle,
-                                  )
-                                ],
-                              ),
-                            ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            15,
+                            10,
+                            0,
+                            0,
                           ),
-                          if (widget.enablePlaybackEnhancements)
-                            _buildSpeedMenu(),
-                          if (widget.enablePlaybackEnhancements)
-                            IconButton(
-                              tooltip: 'Open waveform player',
-                              onPressed: () => showDialog<void>(
-                                context: context,
-                                builder: (dialogContext) =>
-                                    _ExpandedAudioWaveformPlayer(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.max,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                widget.audio.metas.title ?? 'Audio Title',
+                                style: widget.titleTextStyle,
+                              ),
+                              Text(
+                                playbackStateText(infos),
+                                style: widget.playbackDurationTextStyle,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      if (widget.enablePlaybackEnhancements) _buildSpeedMenu(),
+                      if (widget.enablePlaybackEnhancements)
+                        IconButton(
+                          tooltip: 'Open waveform player',
+                          onPressed: () => showDialog<void>(
+                            context: context,
+                            builder: (dialogContext) =>
+                                _ExpandedAudioWaveformPlayer(
                                   player: _assetsAudioPlayer!,
                                   audioPath: widget.audio.path,
                                   title: widget.audio.metas.title ?? 'Audio',
@@ -234,59 +238,67 @@ class _FlutterFlowAudioPlayerState extends State<FlutterFlowAudioPlayer>
                                   activeTrackColor: widget.activeTrackColor,
                                   inactiveTrackColor:
                                       widget.inactiveTrackColor ??
-                                          const Color(0xFFC9D0D5),
+                                      const Color(0xFFC9D0D5),
                                   playbackButtonColor:
                                       widget.playbackButtonColor,
                                   durationTextStyle:
                                       widget.playbackDurationTextStyle,
                                 ),
-                              ),
-                              icon: Icon(
-                                Icons.open_in_full_rounded,
-                                color: widget.playbackButtonColor,
-                              ),
-                            ),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(34),
-                            child: Material(
-                              color: Colors.transparent,
-                              child: IconButton(
-                                tooltip:
-                                    isPlaying ? 'Pause audio' : 'Play audio',
-                                onPressed: _assetsAudioPlayer!.playOrPause,
-                                icon: Icon(
-                                  (isPlaying)
-                                      ? Icons.pause_circle_filled_rounded
-                                      : Icons.play_circle_fill_rounded,
-                                  color: widget.playbackButtonColor,
-                                  size: 34,
-                                ),
-                                iconSize: 34,
-                              ),
-                            ),
                           ),
-                        ],
+                          icon: Icon(
+                            Icons.open_in_full_rounded,
+                            color: widget.playbackButtonColor,
+                          ),
+                        ),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(34),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: IconButton(
+                            tooltip: isPlaying ? 'Pause audio' : 'Play audio',
+                            onPressed: _assetsAudioPlayer!.playOrPause,
+                            icon: Icon(
+                              (isPlaying)
+                                  ? Icons.pause_circle_filled_rounded
+                                  : Icons.play_circle_fill_rounded,
+                              color: widget.playbackButtonColor,
+                              size: 34,
+                            ),
+                            iconSize: 34,
+                          ),
+                        ),
                       ),
-                      PositionSeekWidget(
-                        currentPosition: currentPosition(infos),
-                        duration: duration(infos),
-                        seekTo: (to) {
-                          _assetsAudioPlayer!.seek(to);
-                        },
-                        activeTrackColor: widget.activeTrackColor,
-                        inactiveTrackColor: widget.inactiveTrackColor,
+                      MediaDownloadButton(
+                        sourceUrl: widget.audio.path,
+                        fileName: widget.audio.metas.title ?? 'Audio',
+                        kind: MediaDownloadKind.audio,
+                        color: widget.playbackButtonColor,
                       ),
                     ],
                   ),
-                );
-                return Material(
-                    color: Colors.transparent,
-                    elevation: widget.elevation,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: childWidget);
-              }));
+                  PositionSeekWidget(
+                    currentPosition: currentPosition(infos),
+                    duration: duration(infos),
+                    seekTo: (to) {
+                      _assetsAudioPlayer!.seek(to);
+                    },
+                    activeTrackColor: widget.activeTrackColor,
+                    inactiveTrackColor: widget.inactiveTrackColor,
+                  ),
+                ],
+              ),
+            );
+            return Material(
+              color: Colors.transparent,
+              elevation: widget.elevation,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: childWidget,
+            );
+          },
+        ),
+      );
 }
 
 const List<double> _playbackSpeeds = [
@@ -349,154 +361,164 @@ class _ExpandedAudioWaveformPlayerState
 
   @override
   Widget build(BuildContext context) => Dialog(
-        backgroundColor: widget.fillColor,
-        insetPadding: const EdgeInsets.all(20),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: widget.player.builderRealtimePlayingInfos(
-              builder: (context, infos) => PlayerBuilder.isPlaying(
-                player: widget.player,
-                builder: (context, isPlaying) {
-                  final currentPosition = infos.currentPosition.ensureFinite;
-                  final duration = infos.duration.ensureFinite;
-                  return Column(
-                    mainAxisSize: MainAxisSize.min,
+    backgroundColor: widget.fillColor,
+    insetPadding: const EdgeInsets.all(20),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 760),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: widget.player.builderRealtimePlayingInfos(
+          builder: (context, infos) => PlayerBuilder.isPlaying(
+            player: widget.player,
+            builder: (context, isPlaying) {
+              final currentPosition = infos.currentPosition.ensureFinite;
+              final duration = infos.duration.ensureFinite;
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          Icon(Icons.graphic_eq_rounded,
-                              color: widget.playbackButtonColor, size: 26),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              widget.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: widget.titleTextStyle,
-                            ),
-                          ),
-                          IconButton(
-                            tooltip: 'Close waveform player',
-                            onPressed: () => Navigator.of(context).pop(),
-                            icon: const Icon(Icons.close_rounded),
-                          ),
-                        ],
+                      Icon(
+                        Icons.graphic_eq_rounded,
+                        color: widget.playbackButtonColor,
+                        size: 26,
                       ),
-                      const SizedBox(height: 24),
-                      FutureBuilder<List<double>>(
-                        future: _waveform,
-                        builder: (context, snapshot) {
-                          if (snapshot.hasData) {
-                            return _WaveformTimeline(
-                              amplitudes: snapshot.data!,
-                              position: currentPosition,
-                              duration: duration,
-                              activeColor: widget.activeTrackColor,
-                              inactiveColor: widget.inactiveTrackColor,
-                              onSeek: (position) =>
-                                  widget.player.seek(position),
-                            );
-                          }
-                          if (snapshot.hasError) {
-                            return Column(
-                              children: [
-                                const Icon(Icons.graphic_eq_rounded, size: 34),
-                                const SizedBox(height: 8),
-                                const Text(
-                                  'Waveform is unavailable on this device. '
-                                  'Use the timeline below to navigate.',
-                                  textAlign: TextAlign.center,
-                                ),
-                                TextButton.icon(
-                                  onPressed: () => setState(() => _waveform =
-                                      loadAudioWaveform(widget.audioPath)),
-                                  icon: const Icon(Icons.refresh_rounded),
-                                  label: const Text('Try again'),
-                                ),
-                              ],
-                            );
-                          }
-                          return const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 42),
-                            child: Column(
-                              children: [
-                                CircularProgressIndicator(),
-                                SizedBox(height: 12),
-                                Text('Preparing waveform…'),
-                              ],
-                            ),
-                          );
-                        },
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          widget.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: widget.titleTextStyle,
+                        ),
                       ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Text(durationToString(currentPosition),
-                              style: widget.durationTextStyle),
-                          Expanded(
-                            child: PositionSeekWidget(
-                              currentPosition: currentPosition,
-                              duration: duration,
-                              seekTo: widget.player.seek,
-                              activeTrackColor: widget.activeTrackColor,
-                              inactiveTrackColor: widget.inactiveTrackColor,
-                            ),
-                          ),
-                          Text(durationToString(duration),
-                              style: widget.durationTextStyle),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          PopupMenuButton<double>(
-                            tooltip: 'Playback speed',
-                            initialValue: _speed,
-                            onSelected: (speed) {
-                              widget.onSpeedChanged(speed);
-                              if (mounted) setState(() => _speed = speed);
-                            },
-                            itemBuilder: (context) => [
-                              for (final speed in _playbackSpeeds)
-                                PopupMenuItem<double>(
-                                  value: speed,
-                                  child: Text(_formatPlaybackSpeed(speed)),
-                                ),
-                            ],
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
-                              child: Text(
-                                _formatPlaybackSpeed(_speed),
-                                style: widget.durationTextStyle,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 20),
-                          IconButton.filled(
-                            tooltip: isPlaying ? 'Pause audio' : 'Play audio',
-                            onPressed: widget.player.playOrPause,
-                            icon: Icon(isPlaying
-                                ? Icons.pause_rounded
-                                : Icons.play_arrow_rounded),
-                            iconSize: 32,
-                            style: IconButton.styleFrom(
-                              backgroundColor: widget.playbackButtonColor,
-                            ),
-                          ),
-                        ],
+                      IconButton(
+                        tooltip: 'Close waveform player',
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.close_rounded),
                       ),
                     ],
-                  );
-                },
-              ),
-            ),
+                  ),
+                  const SizedBox(height: 24),
+                  FutureBuilder<List<double>>(
+                    future: _waveform,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasData) {
+                        return _WaveformTimeline(
+                          amplitudes: snapshot.data!,
+                          position: currentPosition,
+                          duration: duration,
+                          activeColor: widget.activeTrackColor,
+                          inactiveColor: widget.inactiveTrackColor,
+                          onSeek: (position) => widget.player.seek(position),
+                        );
+                      }
+                      if (snapshot.hasError) {
+                        return Column(
+                          children: [
+                            const Icon(Icons.graphic_eq_rounded, size: 34),
+                            const SizedBox(height: 8),
+                            const Text(
+                              'Waveform is unavailable on this device. '
+                              'Use the timeline below to navigate.',
+                              textAlign: TextAlign.center,
+                            ),
+                            TextButton.icon(
+                              onPressed: () => setState(
+                                () => _waveform = loadAudioWaveform(
+                                  widget.audioPath,
+                                ),
+                              ),
+                              icon: const Icon(Icons.refresh_rounded),
+                              label: const Text('Try again'),
+                            ),
+                          ],
+                        );
+                      }
+                      return const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 42),
+                        child: Column(
+                          children: [
+                            CircularProgressIndicator(),
+                            SizedBox(height: 12),
+                            Text('Preparing waveform…'),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Text(
+                        durationToString(currentPosition),
+                        style: widget.durationTextStyle,
+                      ),
+                      Expanded(
+                        child: PositionSeekWidget(
+                          currentPosition: currentPosition,
+                          duration: duration,
+                          seekTo: widget.player.seek,
+                          activeTrackColor: widget.activeTrackColor,
+                          inactiveTrackColor: widget.inactiveTrackColor,
+                        ),
+                      ),
+                      Text(
+                        durationToString(duration),
+                        style: widget.durationTextStyle,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      PopupMenuButton<double>(
+                        tooltip: 'Playback speed',
+                        initialValue: _speed,
+                        onSelected: (speed) {
+                          widget.onSpeedChanged(speed);
+                          if (mounted) setState(() => _speed = speed);
+                        },
+                        itemBuilder: (context) => [
+                          for (final speed in _playbackSpeeds)
+                            PopupMenuItem<double>(
+                              value: speed,
+                              child: Text(_formatPlaybackSpeed(speed)),
+                            ),
+                        ],
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Text(
+                            _formatPlaybackSpeed(_speed),
+                            style: widget.durationTextStyle,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      IconButton.filled(
+                        tooltip: isPlaying ? 'Pause audio' : 'Play audio',
+                        onPressed: widget.player.playOrPause,
+                        icon: Icon(
+                          isPlaying
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                        ),
+                        iconSize: 32,
+                        style: IconButton.styleFrom(
+                          backgroundColor: widget.playbackButtonColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            },
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _WaveformTimeline extends StatefulWidget {
@@ -533,43 +555,42 @@ class _WaveformTimelineState extends State<_WaveformTimeline> {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.maxWidth;
-          final position = _dragPosition ?? widget.position;
-          return GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTapUp: (details) =>
-                widget.onSeek(_positionAt(details.localPosition.dx, width)),
-            onHorizontalDragStart: (details) => setState(() {
-              _dragPosition = _positionAt(details.localPosition.dx, width);
-            }),
-            onHorizontalDragUpdate: (details) => setState(() {
-              _dragPosition = _positionAt(details.localPosition.dx, width);
-            }),
-            onHorizontalDragEnd: (_) {
-              final seekPosition = _dragPosition;
-              setState(() => _dragPosition = null);
-              if (seekPosition != null) widget.onSeek(seekPosition);
-            },
-            child: SizedBox(
-              width: width,
-              height: 132,
-              child: CustomPaint(
-                painter: _WaveformTimelinePainter(
-                  amplitudes: widget.amplitudes,
-                  progress: widget.duration.inMilliseconds == 0
-                      ? 0
-                      : (position.inMilliseconds /
-                              widget.duration.inMilliseconds)
-                          .clamp(0.0, 1.0),
-                  activeColor: widget.activeColor,
-                  inactiveColor: widget.inactiveColor,
-                ),
-              ),
-            ),
-          );
+    builder: (context, constraints) {
+      final width = constraints.maxWidth;
+      final position = _dragPosition ?? widget.position;
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapUp: (details) =>
+            widget.onSeek(_positionAt(details.localPosition.dx, width)),
+        onHorizontalDragStart: (details) => setState(() {
+          _dragPosition = _positionAt(details.localPosition.dx, width);
+        }),
+        onHorizontalDragUpdate: (details) => setState(() {
+          _dragPosition = _positionAt(details.localPosition.dx, width);
+        }),
+        onHorizontalDragEnd: (_) {
+          final seekPosition = _dragPosition;
+          setState(() => _dragPosition = null);
+          if (seekPosition != null) widget.onSeek(seekPosition);
         },
+        child: SizedBox(
+          width: width,
+          height: 132,
+          child: CustomPaint(
+            painter: _WaveformTimelinePainter(
+              amplitudes: widget.amplitudes,
+              progress: widget.duration.inMilliseconds == 0
+                  ? 0
+                  : (position.inMilliseconds / widget.duration.inMilliseconds)
+                        .clamp(0.0, 1.0),
+              activeColor: widget.activeColor,
+              inactiveColor: widget.inactiveColor,
+            ),
+          ),
+        ),
       );
+    },
+  );
 }
 
 class _WaveformTimelinePainter extends CustomPainter {
@@ -594,8 +615,10 @@ class _WaveformTimelinePainter extends CustomPainter {
     final remainingPaint = Paint()
       ..color = inactiveColor.withValues(alpha: 0.68);
     for (var i = 0; i < amplitudes.length; i++) {
-      final barHeight = (amplitudes[i].clamp(0.035, 1.0) * size.height)
-          .clamp(5.0, size.height);
+      final barHeight = (amplitudes[i].clamp(0.035, 1.0) * size.height).clamp(
+        5.0,
+        size.height,
+      );
       final left = i * barStep;
       final barRect = RRect.fromRectAndRadius(
         Rect.fromLTWH(
@@ -676,45 +699,46 @@ class _PositionSeekWidgetState extends State<PositionSeekWidget> {
 
   @override
   Widget build(BuildContext context) => SliderTheme(
-        data: SliderTheme.of(context).copyWith(
-          activeTrackColor: widget.activeTrackColor,
-          inactiveTrackColor:
-              widget.inactiveTrackColor ?? const Color(0xFFC9D0D5),
-          trackShape: const FlutterFlowRoundedRectSliderTrackShape(),
-          trackHeight: 6.0,
-          thumbShape: SliderComponentShape.noThumb,
-          overlayColor: const Color(0xFF57636C).withAlpha(32),
-          overlayShape: const RoundSliderOverlayShape(overlayRadius: 12.0),
-        ),
-        child: Slider(
-          min: 0,
-          max: math.max(1.0, widget.duration.inMilliseconds.toDouble()),
-          value: widget.duration.inMilliseconds == 0
-              ? 0
-              : math.min(1.0, percent) *
-                  widget.duration.inMilliseconds.toDouble(),
-          onChangeEnd: (newValue) => setState(() {
-            listenOnlyUserInteraction = false;
-            widget.seekTo(_visibleValue);
-          }),
-          onChanged: widget.duration.inMilliseconds == 0
-              ? null
-              : (newValue) => setState(() =>
-                  _visibleValue = Duration(milliseconds: newValue.floor())),
-          onChangeStart: widget.duration.inMilliseconds == 0
-              ? null
-              : (_) => setState(() => listenOnlyUserInteraction = true),
-        ),
-      );
+    data: SliderTheme.of(context).copyWith(
+      activeTrackColor: widget.activeTrackColor,
+      inactiveTrackColor: widget.inactiveTrackColor ?? const Color(0xFFC9D0D5),
+      trackShape: const FlutterFlowRoundedRectSliderTrackShape(),
+      trackHeight: 6.0,
+      thumbShape: SliderComponentShape.noThumb,
+      overlayColor: const Color(0xFF57636C).withAlpha(32),
+      overlayShape: const RoundSliderOverlayShape(overlayRadius: 12.0),
+    ),
+    child: Slider(
+      min: 0,
+      max: math.max(1.0, widget.duration.inMilliseconds.toDouble()),
+      value: widget.duration.inMilliseconds == 0
+          ? 0
+          : math.min(1.0, percent) * widget.duration.inMilliseconds.toDouble(),
+      onChangeEnd: (newValue) => setState(() {
+        listenOnlyUserInteraction = false;
+        widget.seekTo(_visibleValue);
+      }),
+      onChanged: widget.duration.inMilliseconds == 0
+          ? null
+          : (newValue) => setState(
+              () => _visibleValue = Duration(milliseconds: newValue.floor()),
+            ),
+      onChangeStart: widget.duration.inMilliseconds == 0
+          ? null
+          : (_) => setState(() => listenOnlyUserInteraction = true),
+    ),
+  );
 }
 
 String durationToString(Duration duration) {
   String twoDigits(int n) => (n >= 10) ? '$n' : '0$n';
 
-  final twoDigitMinutes =
-      twoDigits(duration.inMinutes.remainder(Duration.minutesPerHour).toInt());
+  final twoDigitMinutes = twoDigits(
+    duration.inMinutes.remainder(Duration.minutesPerHour).toInt(),
+  );
   final twoDigitSeconds = twoDigits(
-      duration.inSeconds.remainder(Duration.secondsPerMinute).toInt());
+    duration.inSeconds.remainder(Duration.secondsPerMinute).toInt(),
+  );
   return '$twoDigitMinutes:$twoDigitSeconds';
 }
 
@@ -759,11 +783,13 @@ class FlutterFlowRoundedRectSliderTrackShape extends SliderTrackShape
     // Assign the track segment paints, which are leading: active and
     // trailing: inactive.
     final ColorTween activeTrackColorTween = ColorTween(
-        begin: sliderTheme.disabledActiveTrackColor,
-        end: sliderTheme.activeTrackColor);
+      begin: sliderTheme.disabledActiveTrackColor,
+      end: sliderTheme.activeTrackColor,
+    );
     final ColorTween inactiveTrackColorTween = ColorTween(
-        begin: sliderTheme.disabledInactiveTrackColor,
-        end: sliderTheme.inactiveTrackColor);
+      begin: sliderTheme.disabledInactiveTrackColor,
+      end: sliderTheme.inactiveTrackColor,
+    );
     final Paint activePaint = Paint()
       ..color = activeTrackColorTween.evaluate(enableAnimation)!;
     final Paint inactivePaint = Paint()
@@ -812,8 +838,12 @@ class FlutterFlowRoundedRectSliderTrackShape extends SliderTrackShape
 
 String generateRandomAlphaNumericString() {
   const chars = 'abcdefghijklmnopqrstuvwxyz1234567890';
-  return String.fromCharCodes(Iterable.generate(
-      8, (_) => chars.codeUnits[math.Random().nextInt(chars.length)]));
+  return String.fromCharCodes(
+    Iterable.generate(
+      8,
+      (_) => chars.codeUnits[math.Random().nextInt(chars.length)],
+    ),
+  );
 }
 
 extension _AudioPlayerDurationExtensions on Duration {

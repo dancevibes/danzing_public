@@ -7,6 +7,7 @@ import '/custom_code/widgets/index.dart'; // Imports other custom widgets
 import '/custom_code/actions/index.dart'; // Imports custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
+import '/components/media_download_button.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -140,16 +141,23 @@ class _AudioSyncWidgetState extends State<AudioSyncWidget> {
           color: const Color(0xFF1A1A2E),
           borderRadius: BorderRadius.circular(20),
         ),
-        child: const Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CircularProgressIndicator(color: _lavender),
-              SizedBox(height: 16),
-              Text('Loading audio...',
-                  style: TextStyle(color: _lavenderDim, fontSize: 13)),
-            ],
-          ),
+        child: Stack(
+          children: [
+            const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(color: _lavender),
+                  SizedBox(height: 16),
+                  Text(
+                    'Loading audio...',
+                    style: TextStyle(color: _lavenderDim, fontSize: 13),
+                  ),
+                ],
+              ),
+            ),
+            Positioned(top: 4, right: 4, child: _downloadButton()),
+          ],
         ),
       );
     }
@@ -162,27 +170,40 @@ class _AudioSyncWidgetState extends State<AudioSyncWidget> {
           color: const Color(0xFF1A1A2E),
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.error_outline,
-                  color: Colors.redAccent, size: 32),
-              const SizedBox(height: 12),
-              const Text('Could not load audio',
-                  style: TextStyle(
+        child: Stack(
+          children: [
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    color: Colors.redAccent,
+                    size: 32,
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Could not load audio',
+                    style: TextStyle(
                       color: Colors.redAccent,
                       fontSize: 14,
-                      fontWeight: FontWeight.w600)),
-              const SizedBox(height: 8),
-              TextButton.icon(
-                onPressed: _initAudio,
-                icon: const Icon(Icons.refresh, color: _lavender, size: 18),
-                label: const Text('Retry',
-                    style: TextStyle(color: _lavender, fontSize: 13)),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    onPressed: _initAudio,
+                    icon: const Icon(Icons.refresh, color: _lavender, size: 18),
+                    label: const Text(
+                      'Retry',
+                      style: TextStyle(color: _lavender, fontSize: 13),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            Positioned(top: 4, right: 4, child: _downloadButton()),
+          ],
         ),
       );
     }
@@ -206,7 +227,9 @@ class _AudioSyncWidgetState extends State<AudioSyncWidget> {
                 width: 6,
                 height: 6,
                 decoration: const BoxDecoration(
-                    color: _lavender, shape: BoxShape.circle),
+                  color: _lavender,
+                  shape: BoxShape.circle,
+                ),
               ),
               const SizedBox(width: 8),
               const Text(
@@ -218,11 +241,14 @@ class _AudioSyncWidgetState extends State<AudioSyncWidget> {
                   letterSpacing: 0.3,
                 ),
               ),
+              _downloadButton(),
               const Spacer(),
               Text(
                 _formatMs(_total.inMilliseconds),
-                style:
-                    TextStyle(color: _lavender.withOpacity(0.5), fontSize: 11),
+                style: TextStyle(
+                  color: _lavender.withOpacity(0.5),
+                  fontSize: 11,
+                ),
               ),
             ],
           ),
@@ -237,7 +263,7 @@ class _AudioSyncWidgetState extends State<AudioSyncWidget> {
               final rightPx = barWidth - (_endFraction * barWidth);
               final playheadPx = _total.inMilliseconds > 0
                   ? (_position.inMilliseconds / _total.inMilliseconds) *
-                      barWidth
+                        barWidth
                   : 0.0;
 
               return SizedBox(
@@ -409,8 +435,11 @@ class _AudioSyncWidgetState extends State<AudioSyncWidget> {
                     child: const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.check_rounded,
-                            color: Colors.white, size: 18),
+                        Icon(
+                          Icons.check_rounded,
+                          color: Colors.white,
+                          size: 18,
+                        ),
                         SizedBox(width: 6),
                         Text(
                           'Confirm segment',
@@ -431,6 +460,13 @@ class _AudioSyncWidgetState extends State<AudioSyncWidget> {
       ),
     );
   }
+
+  Widget _downloadButton() => MediaDownloadButton(
+    sourceUrl: widget.audioUrl,
+    fileName: 'Audio',
+    kind: MediaDownloadKind.audio,
+    color: _lavenderBright,
+  );
 }
 
 class _RangeSliderRow extends StatelessWidget {

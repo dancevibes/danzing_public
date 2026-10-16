@@ -7,6 +7,7 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/backend/schema/correction_item_record.dart';
 import '/backend/schema/feedback_session_record.dart';
 import '/backend/schema/routines_record.dart';
+import '/components/media_download_button.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 
@@ -99,8 +100,9 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
       return;
     }
 
-    final controller =
-        VideoPlayerController.networkUrl(Uri.parse(widget.videoUrl));
+    final controller = VideoPlayerController.networkUrl(
+      Uri.parse(widget.videoUrl),
+    );
     _controller = controller;
     try {
       await controller.initialize();
@@ -119,11 +121,12 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
   }
 
   Duration get _position => Duration(
-        milliseconds: (_dragPosition ??
+    milliseconds:
+        (_dragPosition ??
                 _controller?.value.position.inMilliseconds.toDouble() ??
                 0)
             .round(),
-      );
+  );
 
   Duration get _duration => _controller?.value.duration ?? Duration.zero;
 
@@ -159,9 +162,7 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: _surface,
-      builder: (context) => _buildCorrectionsPanel(
-        closeable: true,
-      ),
+      builder: (context) => _buildCorrectionsPanel(closeable: true),
     );
   }
 
@@ -175,9 +176,7 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: _surface,
-      builder: (context) => _buildCorrectionsPanel(
-        closeable: true,
-      ),
+      builder: (context) => _buildCorrectionsPanel(closeable: true),
     );
   }
 
@@ -245,12 +244,12 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
       final sessions = widget.fileRef == null
           ? <FeedbackSessionRecord>[]
           : (await FeedbackSessionRecord.collection
-                  .where('videoRef', isEqualTo: widget.fileRef)
-                  .limit(1)
-                  .get())
-              .docs
-              .map(FeedbackSessionRecord.fromSnapshot)
-              .toList();
+                    .where('videoRef', isEqualTo: widget.fileRef)
+                    .limit(1)
+                    .get())
+                .docs
+                .map(FeedbackSessionRecord.fromSnapshot)
+                .toList();
       DocumentReference sessionRef;
       if (sessions.isEmpty) {
         sessionRef = FeedbackSessionRecord.collection.doc();
@@ -295,16 +294,17 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                '${noteType == 'comment' ? 'Comment' : 'Note'} saved at ${_formatDuration(Duration(milliseconds: timestamp))}.'),
+              '${noteType == 'comment' ? 'Comment' : 'Note'} saved at ${_formatDuration(Duration(milliseconds: timestamp))}.',
+            ),
           ),
         );
         setState(() => _showNotes = noteType != 'correction');
       }
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Unable to save note: $error')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Unable to save note: $error')));
       }
     }
   }
@@ -325,7 +325,8 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
       if (!mounted) return;
       if (available.isEmpty) {
         _showMessage(
-            'There are no unlinked correction sessions for this routine.');
+          'There are no unlinked correction sessions for this routine.',
+        );
         return;
       }
       final selected = <DocumentReference>{};
@@ -429,9 +430,9 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Widget _buildCorrectionsPanel({
@@ -451,7 +452,8 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
           ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(context).height -
+              maxHeight:
+                  MediaQuery.sizeOf(context).height -
                   MediaQuery.viewInsetsOf(context).bottom,
             ),
             child: Column(
@@ -487,9 +489,7 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
                   ],
                 ),
                 const Divider(color: _line),
-                Flexible(
-                  child: _correctionItems(showingNotes: showingNotes),
-                ),
+                Flexible(child: _correctionItems(showingNotes: showingNotes)),
                 if (widget.routineRef != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
@@ -571,9 +571,7 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
           );
         }
         if (!snapshot.hasData) {
-          return const Center(
-            child: CircularProgressIndicator(color: _blue),
-          );
+          return const Center(child: CircularProgressIndicator(color: _blue));
         }
         final sessions = snapshot.data!.docs
             .map(FeedbackSessionRecord.fromSnapshot)
@@ -592,10 +590,7 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
         return ListView(
           children: sessions
               .map(
-                (session) => _sessionItems(
-                  session,
-                  showingNotes: showingNotes,
-                ),
+                (session) => _sessionItems(session, showingNotes: showingNotes),
               )
               .toList(),
         );
@@ -627,11 +622,12 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
             child: LinearProgressIndicator(color: _blue),
           );
         }
-        final items = snapshot.data!.docs
-            .map(CorrectionItemRecord.fromSnapshot)
-            .where((item) => _isNote(item) == showingNotes)
-            .toList()
-          ..sort((a, b) => a.startMs.compareTo(b.startMs));
+        final items =
+            snapshot.data!.docs
+                .map(CorrectionItemRecord.fromSnapshot)
+                .where((item) => _isNote(item) == showingNotes)
+                .toList()
+              ..sort((a, b) => a.startMs.compareTo(b.startMs));
         if (items.isEmpty) return const SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -693,10 +689,7 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
                   const SizedBox(height: 7),
                   Text(
                     names.isEmpty ? 'No dancers tagged' : names.join(', '),
-                    style: const TextStyle(
-                      color: Colors.white60,
-                      fontSize: 12,
-                    ),
+                    style: const TextStyle(color: Colors.white60, fontSize: 12),
                   ),
                   const SizedBox(height: 7),
                   Row(
@@ -741,7 +734,11 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
             maxLines: 3,
             decoration: InputDecoration(
               hintText:
-                  'Add a ${_commentMode ? 'comment' : _showNotes ? 'note' : 'correction'} at ${_formatDuration(_position)}...',
+                  'Add a ${_commentMode
+                      ? 'comment'
+                      : _showNotes
+                      ? 'note'
+                      : 'correction'} at ${_formatDuration(_position)}...',
               hintStyle: const TextStyle(color: Colors.white54, fontSize: 13),
               filled: true,
               fillColor: _panel,
@@ -763,8 +760,8 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
             noteType: _commentMode
                 ? 'comment'
                 : _showNotes
-                    ? 'note'
-                    : 'correction',
+                ? 'note'
+                : 'correction',
           ),
           style: IconButton.styleFrom(
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -805,33 +802,51 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
         border: Border.all(color: _line),
         borderRadius: BorderRadius.circular(10),
         boxShadow: const [
-          BoxShadow(
-            color: Color(0x331738FF),
-            blurRadius: 18,
-            spreadRadius: 1,
-          ),
+          BoxShadow(color: Color(0x331738FF), blurRadius: 18, spreadRadius: 1),
         ],
       ),
       clipBehavior: Clip.antiAlias,
-      child: Center(
-        child: _playerError != null
-            ? Padding(
-                padding: const EdgeInsets.all(20),
-                child: Text(
-                  _playerError!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white70),
-                ),
-              )
-            : controller == null || !controller.value.isInitialized
-                ? const CircularProgressIndicator(color: _blue)
-                : AspectRatio(
-                    aspectRatio: controller.value.aspectRatio,
-                    child: Semantics(
-                      label: widget.title,
-                      child: VideoPlayer(controller),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Center(
+              child: _playerError != null
+                  ? Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Text(
+                        _playerError!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.white70),
+                      ),
+                    )
+                  : controller == null || !controller.value.isInitialized
+                  ? const CircularProgressIndicator(color: _blue)
+                  : AspectRatio(
+                      aspectRatio: controller.value.aspectRatio,
+                      child: Semantics(
+                        label: widget.title,
+                        child: VideoPlayer(controller),
+                      ),
                     ),
-                  ),
+            ),
+          ),
+          Positioned(
+            top: 4,
+            right: 4,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                color: Color(0x99080D20),
+                shape: BoxShape.circle,
+              ),
+              child: MediaDownloadButton(
+                sourceUrl: widget.videoUrl,
+                fileName: widget.title,
+                kind: MediaDownloadKind.video,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -873,11 +888,15 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Row(
             children: [
-              Text(_formatDuration(_position),
-                  style: const TextStyle(color: Colors.white70, fontSize: 12)),
+              Text(
+                _formatDuration(_position),
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
+              ),
               const Spacer(),
-              Text(_formatDuration(_duration),
-                  style: const TextStyle(color: Colors.white70, fontSize: 12)),
+              Text(
+                _formatDuration(_duration),
+                style: const TextStyle(color: Colors.white70, fontSize: 12),
+              ),
             ],
           ),
         ),
@@ -915,8 +934,9 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
                           : Icons.play_arrow_rounded,
                       color: Colors.white,
                     ),
-                    tooltip:
-                        controller?.value.isPlaying == true ? 'Pause' : 'Play',
+                    tooltip: controller?.value.isPlaying == true
+                        ? 'Pause'
+                        : 'Play',
                   ),
                   Text(
                     '${_playbackSpeed.toStringAsFixed(_playbackSpeed % 1 == 0 ? 1 : 2)}x',
@@ -946,15 +966,27 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
                         const Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('0.25x',
-                                style: TextStyle(
-                                    color: Colors.white54, fontSize: 10)),
-                            Text('1.0x',
-                                style: TextStyle(
-                                    color: Colors.white54, fontSize: 10)),
-                            Text('2.0x',
-                                style: TextStyle(
-                                    color: Colors.white54, fontSize: 10)),
+                            Text(
+                              '0.25x',
+                              style: TextStyle(
+                                color: Colors.white54,
+                                fontSize: 10,
+                              ),
+                            ),
+                            Text(
+                              '1.0x',
+                              style: TextStyle(
+                                color: Colors.white54,
+                                fontSize: 10,
+                              ),
+                            ),
+                            Text(
+                              '2.0x',
+                              style: TextStyle(
+                                color: Colors.white54,
+                                fontSize: 10,
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -987,8 +1019,10 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.white,
                 side: const BorderSide(color: _blue),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
               ),
             ),
             IconButton.filled(
@@ -1014,10 +1048,7 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
             IconButton(
               onPressed: _openFullScreen,
               tooltip: 'Full screen',
-              icon: const Icon(
-                Icons.fullscreen_rounded,
-                color: Colors.white70,
-              ),
+              icon: const Icon(Icons.fullscreen_rounded, color: Colors.white70),
             ),
           ],
         ),
