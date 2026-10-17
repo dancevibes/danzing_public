@@ -116,7 +116,6 @@ class _EditNotesWidgetState extends State<EditNotesWidget> {
                   child: TextFormField(
                     controller: _model.textController1,
                     focusNode: _model.textFieldFocusNode1,
-                    autofocus: true,
                     obscureText: false,
                     decoration: InputDecoration(
                       isDense: true,
@@ -183,7 +182,6 @@ class _EditNotesWidgetState extends State<EditNotesWidget> {
                         child: TextFormField(
                           controller: _model.textController2,
                           focusNode: _model.textFieldFocusNode2,
-                          autofocus: true,
                           obscureText: false,
                           decoration: InputDecoration(
                             isDense: true,
