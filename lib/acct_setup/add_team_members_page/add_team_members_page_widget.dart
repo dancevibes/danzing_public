@@ -313,6 +313,8 @@ class _AddTeamMembersPageWidgetState extends State<AddTeamMembersPageWidget>
                                       ),
                                       duration: Duration(milliseconds: 4000),
                                       backgroundColor:
+                                          FlutterFlowTheme.of(context)
+                                              .secondaryBackground,
                                     ),
                                   );
                                 },

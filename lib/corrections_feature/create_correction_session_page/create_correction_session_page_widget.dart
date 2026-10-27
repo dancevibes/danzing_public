@@ -338,6 +338,7 @@ class _CreateCorrectionSessionPageWidgetState
                                                                           EdgeInsets
                                                                               .zero,
                                                                       backgroundColor:
+                                                                          Colors
                                                                               .transparent,
                                                                       alignment: AlignmentDirectional(
                                                                               0.0,
@@ -389,6 +390,8 @@ class _CreateCorrectionSessionPageWidgetState
                                                                         insetPadding:
                                                                             EdgeInsets.zero,
                                                                         backgroundColor:
+                                                                            Colors
+                                                                                .transparent,
                                                                         alignment:
                                                                             AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                         child:
@@ -454,6 +457,8 @@ class _CreateCorrectionSessionPageWidgetState
                                                                         insetPadding:
                                                                             EdgeInsets.zero,
                                                                         backgroundColor:
+                                                                            Colors
+                                                                                .transparent,
                                                                         alignment:
                                                                             AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                         child:
@@ -496,6 +501,8 @@ class _CreateCorrectionSessionPageWidgetState
                                                                         insetPadding:
                                                                             EdgeInsets.zero,
                                                                         backgroundColor:
+                                                                            Colors
+                                                                                .transparent,
                                                                         alignment:
                                                                             AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                         child:
@@ -553,6 +560,8 @@ class _CreateCorrectionSessionPageWidgetState
                                                                         insetPadding:
                                                                             EdgeInsets.zero,
                                                                         backgroundColor:
+                                                                            Colors
+                                                                                .transparent,
                                                                         alignment:
                                                                             AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                         child:
@@ -830,6 +839,8 @@ class _CreateCorrectionSessionPageWidgetState
                                                                             insetPadding:
                                                                                 EdgeInsets.zero,
                                                                             backgroundColor:
+                                                                                Colors
+                                                                                    .transparent,
                                                                             alignment:
                                                                                 AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                             child:
@@ -1222,6 +1233,7 @@ class _CreateCorrectionSessionPageWidgetState
                                                               milliseconds:
                                                                   4000),
                                                           backgroundColor:
+                                                              FlutterFlowTheme.of(
                                                                       context)
                                                                   .success,
                                                         ),

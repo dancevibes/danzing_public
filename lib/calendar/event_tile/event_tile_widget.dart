@@ -169,48 +169,52 @@ class _EventTileWidgetState extends State<EventTileWidget> {
                                   ),
                               overflow: TextOverflow.ellipsis,
                             ),
-                            RichText(
-                              textScaler: MediaQuery.of(context).textScaler,
-                              text: TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: dateTimeFormat("jm", widget!.start),
-                                    style: FlutterFlowTheme.of(context)
-                                        .labelSmall
-                                        .override(
-                                          fontFamily: 'Garet',
-                                          color: FlutterFlowTheme.of(context)
-                                              .primaryText,
-                                          fontSize: 16.0,
-                                          letterSpacing: 0.0,
+                            Flexible(
+                              child: RichText(
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textScaler: MediaQuery.of(context).textScaler,
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: dateTimeFormat("jm", widget!.start),
+                                      style: FlutterFlowTheme.of(context)
+                                          .labelSmall
+                                          .override(
+                                            fontFamily: 'Garet',
+                                            color: FlutterFlowTheme.of(context)
+                                                .primaryText,
+                                            fontSize: 16.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w600,
+                                            lineHeight: 1.4,
+                                          ),
+                                    ),
+                                    if (widget!.end != null) ...[
+                                      TextSpan(
+                                        text: '-',
+                                        style: TextStyle(
                                           fontWeight: FontWeight.w600,
-                                          lineHeight: 1.4,
                                         ),
-                                  ),
-                                  if (widget!.end != null) ...[
-                                    TextSpan(
-                                      text: '-',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w600,
                                       ),
-                                    ),
-                                    TextSpan(
-                                      text: dateTimeFormat("jm", widget!.end),
-                                      style: TextStyle(),
-                                    ),
+                                      TextSpan(
+                                        text: dateTimeFormat("jm", widget!.end),
+                                        style: TextStyle(),
+                                      ),
+                                    ],
                                   ],
-                                ],
-                                style: FlutterFlowTheme.of(context)
-                                    .labelSmall
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      fontSize: 16.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w600,
-                                      lineHeight: 1.4,
-                                    ),
+                                  style: FlutterFlowTheme.of(context)
+                                      .labelSmall
+                                      .override(
+                                        fontFamily: 'Garet',
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                        fontSize: 16.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.w600,
+                                        lineHeight: 1.4,
+                                      ),
+                                ),
                               ),
                             ),
                           ].divide(SizedBox(width: 5.0)),

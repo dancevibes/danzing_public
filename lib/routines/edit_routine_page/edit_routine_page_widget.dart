@@ -765,6 +765,7 @@ class _EditRoutinePageWidgetState extends State<EditRoutinePageWidget>
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context)
                                                 .secondary,
                                       ),
                                     );

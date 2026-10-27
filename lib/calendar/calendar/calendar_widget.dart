@@ -643,6 +643,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                             duration:
                                                 Duration(milliseconds: 4000),
                                             backgroundColor:
+                                                FlutterFlowTheme.of(context)
                                                     .success,
                                           ),
                                         );

@@ -267,6 +267,7 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                           duration:
                                               Duration(milliseconds: 4000),
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
                                                   .success,
                                         ),
                                       );
@@ -826,6 +827,7 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                                         insetPadding:
                                                             EdgeInsets.zero,
                                                         backgroundColor:
+                                                            Colors.transparent,
                                                         alignment:
                                                             AlignmentDirectional(
                                                                     0.0, 0.0)
@@ -858,6 +860,7 @@ class _TeacherSettingsWidgetState extends State<TeacherSettingsWidget>
                                                       duration: Duration(
                                                           milliseconds: 4000),
                                                       backgroundColor:
+                                                          FlutterFlowTheme.of(
                                                                   context)
                                                               .success,
                                                     ),

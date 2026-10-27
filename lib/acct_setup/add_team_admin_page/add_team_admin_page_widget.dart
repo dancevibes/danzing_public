@@ -220,29 +220,33 @@ class _AddTeamAdminPageWidgetState extends State<AddTeamAdminPageWidget>
                                   mainAxisSize: MainAxisSize.max,
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    GradientText(
-                                      valueOrDefault<String>(
-                                        _model.studio?.teamName,
-                                        'Studio name',
+                                    Expanded(
+                                      child: GradientText(
+                                        valueOrDefault<String>(
+                                          _model.studio?.teamName,
+                                          'Studio name',
+                                        ),
+                                        textAlign: TextAlign.center,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              fontFamily: 'Garet',
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primaryBackground,
+                                              fontSize: 24.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                        colors: [
+                                          FlutterFlowTheme.of(context).primary,
+                                          FlutterFlowTheme.of(context).secondary
+                                        ],
+                                        gradientDirection:
+                                            GradientDirection.ltr,
+                                        gradientType: GradientType.linear,
+                                        overflow: TextOverflow.clip,
                                       ),
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            fontFamily: 'Garet',
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                            fontSize: 24.0,
-                                            letterSpacing: 0.0,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                      colors: [
-                                        FlutterFlowTheme.of(context).primary,
-                                        FlutterFlowTheme.of(context).secondary
-                                      ],
-                                      gradientDirection: GradientDirection.ltr,
-                                      gradientType: GradientType.linear,
-                                      overflow: TextOverflow.clip,
                                     ),
                                     Container(
                                       width: 60.0,
@@ -596,6 +600,7 @@ class _AddTeamAdminPageWidgetState extends State<AddTeamAdminPageWidget>
                                               duration:
                                                   Duration(milliseconds: 4000),
                                               backgroundColor:
+                                                  FlutterFlowTheme.of(context)
                                                       .secondary,
                                             ),
                                           );

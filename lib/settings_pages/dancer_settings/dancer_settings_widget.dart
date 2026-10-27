@@ -471,6 +471,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                 elevation: 0,
                                                 insetPadding: EdgeInsets.zero,
                                                 backgroundColor:
+                                                    Colors.transparent,
                                                 alignment: AlignmentDirectional(
                                                         0.0, 0.0)
                                                     .resolve(Directionality.of(
@@ -594,6 +595,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
+                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -629,6 +631,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
+                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -666,6 +669,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
+                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -935,6 +939,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                                     EdgeInsets
                                                                         .zero,
                                                                 backgroundColor:
+                                                                    Colors
                                                                         .transparent,
                                                                 alignment: AlignmentDirectional(
                                                                         0.0,
@@ -972,7 +977,8 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                                   milliseconds:
                                                                       4000),
                                                               backgroundColor:
-                                                                          context)
+                                                                  FlutterFlowTheme
+                                                                          .of(context)
                                                                       .success,
                                                             ),
                                                           );

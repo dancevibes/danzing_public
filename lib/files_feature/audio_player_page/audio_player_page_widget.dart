@@ -320,6 +320,8 @@ class _AudioPlayerPageWidgetState extends State<AudioPlayerPageWidget>
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context)
+                                                .success,
                                       ),
                                     );
                                     context.safePop();
@@ -335,6 +337,7 @@ class _AudioPlayerPageWidgetState extends State<AudioPlayerPageWidget>
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context)
                                                 .secondary,
                                       ),
                                     );

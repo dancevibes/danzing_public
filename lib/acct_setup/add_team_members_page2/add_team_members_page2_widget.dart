@@ -272,6 +272,7 @@ class _AddTeamMembersPage2WidgetState extends State<AddTeamMembersPage2Widget> {
                                           duration:
                                               Duration(milliseconds: 4000),
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
                                                   .success,
                                         ),
                                       );

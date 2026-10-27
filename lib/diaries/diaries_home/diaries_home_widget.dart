@@ -389,6 +389,7 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
+                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -591,6 +592,7 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                                 elevation: 0,
                                                 insetPadding: EdgeInsets.zero,
                                                 backgroundColor:
+                                                    Colors.transparent,
                                                 alignment: AlignmentDirectional(
                                                         0.0, 0.0)
                                                     .resolve(Directionality.of(

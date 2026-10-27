@@ -433,6 +433,8 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                         },
                                         selectedChipStyle: ChipStyle(
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
+                                                  .cTAs,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)
                                               .bodyMedium
@@ -459,6 +461,7 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                         ),
                                         unselectedChipStyle: ChipStyle(
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
                                                   .secondaryBackground,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)
@@ -550,6 +553,7 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                         },
                                         selectedChipStyle: ChipStyle(
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
                                                   .tertiary,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)
@@ -577,6 +581,7 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                         ),
                                         unselectedChipStyle: ChipStyle(
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
                                                   .secondaryBackground,
                                           textStyle: FlutterFlowTheme.of(
                                                   context)

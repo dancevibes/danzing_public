@@ -197,6 +197,8 @@ class _ParentSelectionWidgetState extends State<ParentSelectionWidget>
                               ),
                               duration: Duration(milliseconds: 4000),
                               backgroundColor:
+                                  FlutterFlowTheme.of(context)
+                                      .secondaryBackground,
                             ),
                           );
                         }
@@ -584,6 +586,7 @@ class _ParentSelectionWidgetState extends State<ParentSelectionWidget>
                                                     duration: Duration(
                                                         milliseconds: 4000),
                                                     backgroundColor:
+                                                        FlutterFlowTheme.of(
                                                                 context)
                                                             .error,
                                                   ),

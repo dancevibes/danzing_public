@@ -407,6 +407,7 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                       },
                                       selectedChipStyle: ChipStyle(
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context).cTAs,
                                         textStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -431,6 +432,7 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                       ),
                                       unselectedChipStyle: ChipStyle(
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context)
                                                 .secondaryBackground,
                                         textStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
@@ -586,6 +588,7 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                               duration:
                                                   Duration(milliseconds: 4000),
                                               backgroundColor:
+                                                  FlutterFlowTheme.of(context)
                                                       .success,
                                             ),
                                           );
@@ -744,6 +747,7 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                                 duration: Duration(
                                                     milliseconds: 4000),
                                                 backgroundColor:
+                                                    FlutterFlowTheme.of(context)
                                                         .success,
                                               ),
                                             );

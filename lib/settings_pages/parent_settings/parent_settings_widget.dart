@@ -266,6 +266,7 @@ class _ParentSettingsWidgetState extends State<ParentSettingsWidget>
                                           duration:
                                               Duration(milliseconds: 4000),
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
                                                   .success,
                                         ),
                                       );
@@ -837,6 +838,7 @@ class _ParentSettingsWidgetState extends State<ParentSettingsWidget>
                                                             insetPadding:
                                                                 EdgeInsets.zero,
                                                             backgroundColor:
+                                                                Colors
                                                                     .transparent,
                                                             alignment: AlignmentDirectional(
                                                                     0.0, 0.0)
@@ -872,6 +874,7 @@ class _ParentSettingsWidgetState extends State<ParentSettingsWidget>
                                                               milliseconds:
                                                                   4000),
                                                           backgroundColor:
+                                                              FlutterFlowTheme.of(
                                                                       context)
                                                                   .success,
                                                         ),

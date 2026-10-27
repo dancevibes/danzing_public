@@ -70,6 +70,14 @@ class _EditAudioNameWidgetState extends State<EditAudioNameWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (_model.file == null) {
+      return const SizedBox(
+        width: 303.91,
+        height: 295.6,
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
     return Container(
       width: 303.91,
       height: 295.6,

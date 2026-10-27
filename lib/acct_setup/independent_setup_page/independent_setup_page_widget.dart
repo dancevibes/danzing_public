@@ -515,6 +515,7 @@ class _IndependentSetupPageWidgetState extends State<IndependentSetupPageWidget>
                                           duration:
                                               Duration(milliseconds: 4000),
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
                                                   .success,
                                         ),
                                       );
@@ -533,6 +534,7 @@ class _IndependentSetupPageWidgetState extends State<IndependentSetupPageWidget>
                                           duration:
                                               Duration(milliseconds: 4000),
                                           backgroundColor:
+                                              FlutterFlowTheme.of(context)
                                                   .success,
                                         ),
                                       );

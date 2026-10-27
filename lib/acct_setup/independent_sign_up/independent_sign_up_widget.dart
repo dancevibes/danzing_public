@@ -288,6 +288,7 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                   FlutterFlowTheme.of(context)
                                                       .primary,
                                               backgroundColor:
+                                                  Color(0x4D1800AD),
                                               barRadius: Radius.circular(12.0),
                                               padding: EdgeInsets.zero,
                                             ).animateOnPageLoad(animationsMap[
@@ -1031,8 +1032,9 @@ class _IndependentSignUpWidgetState extends State<IndependentSignUpWidget>
                                                                   milliseconds:
                                                                       4000),
                                                               backgroundColor:
-                                                                          context)
-                                                                      .error,
+                                                                          FlutterFlowTheme
+                                                                                  .of(context)
+                                                                              .error,
                                                             ),
                                                           );
                                                         }

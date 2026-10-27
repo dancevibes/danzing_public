@@ -502,6 +502,7 @@ class _DancerCorrectionsWidgetState extends State<DancerCorrectionsWidget>
                                                   duration: Duration(
                                                       milliseconds: 4000),
                                                   backgroundColor:
+                                                      FlutterFlowTheme.of(
                                                               context)
                                                           .error,
                                                 ),

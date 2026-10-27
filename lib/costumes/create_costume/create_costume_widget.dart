@@ -291,6 +291,7 @@ class _CreateCostumeWidgetState extends State<CreateCostumeWidget>
                                 ),
                                 duration: Duration(milliseconds: 4000),
                                 backgroundColor:
+                                    FlutterFlowTheme.of(context).success,
                               ),
                             );
                           }),

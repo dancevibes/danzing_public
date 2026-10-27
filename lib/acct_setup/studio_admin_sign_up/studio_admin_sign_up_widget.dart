@@ -709,6 +709,7 @@ class _StudioAdminSignUpWidgetState extends State<StudioAdminSignUpWidget>
                                                         duration: Duration(
                                                             milliseconds: 4000),
                                                         backgroundColor:
+                                                            FlutterFlowTheme.of(
                                                                     context)
                                                                 .error,
                                                       ),

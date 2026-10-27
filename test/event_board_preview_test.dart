@@ -15,11 +15,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final eventRef = FirebaseFirestore.instance
-        .collection('preview')
-        .doc('sample')
-        .collection('timelineEvents')
-        .doc('sample-event');
+    final eventRef = _PreviewDocumentReference();
 
     final event = TimelineEventsRecord.getDocumentFromData({
       'title': 'Preview Dance Event',
@@ -42,4 +38,44 @@ void main() {
     expect(find.byType(EventBoardWidget), findsOneWidget);
     expect(find.text('Preview Dance Event'), findsOneWidget);
   });
+}
+
+// ignore: subtype_of_sealed_class
+class _PreviewDocumentReference
+    implements DocumentReference<Map<String, dynamic>> {
+  @override
+  CollectionReference<Map<String, dynamic>> collection(String _) =>
+      _PreviewCollectionReference();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+// ignore: subtype_of_sealed_class
+class _PreviewCollectionReference
+    implements CollectionReference<Map<String, dynamic>> {
+  @override
+  Query<Map<String, dynamic>> orderBy(
+    Object field, {
+    bool descending = false,
+  }) =>
+      this;
+
+  @override
+  Stream<QuerySnapshot<Map<String, dynamic>>> snapshots({
+    bool includeMetadataChanges = false,
+    ListenSource source = ListenSource.defaultSource,
+  }) =>
+      Stream.value(_PreviewQuerySnapshot());
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _PreviewQuerySnapshot implements QuerySnapshot<Map<String, dynamic>> {
+  @override
+  List<QueryDocumentSnapshot<Map<String, dynamic>>> get docs => const [];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

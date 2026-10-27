@@ -246,6 +246,7 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                     insetPadding:
                                                         EdgeInsets.zero,
                                                     backgroundColor:
+                                                        Colors.transparent,
                                                     alignment:
                                                         AlignmentDirectional(
                                                                 0.0, 0.0)

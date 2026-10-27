@@ -257,6 +257,7 @@ class _ViewCorrectionItemsPageWidgetState
                                                 elevation: 0,
                                                 insetPadding: EdgeInsets.zero,
                                                 backgroundColor:
+                                                    Colors.transparent,
                                                 alignment: AlignmentDirectional(
                                                         0.0, 0.0)
                                                     .resolve(Directionality.of(
@@ -294,6 +295,7 @@ class _ViewCorrectionItemsPageWidgetState
                                                     insetPadding:
                                                         EdgeInsets.zero,
                                                     backgroundColor:
+                                                        Colors.transparent,
                                                     alignment:
                                                         AlignmentDirectional(
                                                                 0.0, 0.0)
@@ -328,6 +330,7 @@ class _ViewCorrectionItemsPageWidgetState
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
+                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -381,6 +384,7 @@ class _ViewCorrectionItemsPageWidgetState
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
+                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -416,6 +420,7 @@ class _ViewCorrectionItemsPageWidgetState
                                                     insetPadding:
                                                         EdgeInsets.zero,
                                                     backgroundColor:
+                                                        Colors.transparent,
                                                     alignment:
                                                         AlignmentDirectional(
                                                                 0.0, 0.0)
@@ -625,6 +630,7 @@ class _ViewCorrectionItemsPageWidgetState
                                                                           EdgeInsets
                                                                               .zero,
                                                                       backgroundColor:
+                                                                          Colors
                                                                               .transparent,
                                                                       alignment: AlignmentDirectional(
                                                                               0.0,
@@ -759,6 +765,8 @@ class _ViewCorrectionItemsPageWidgetState
                                                                         duration:
                                                                             Duration(milliseconds: 4000),
                                                                         backgroundColor:
+                                                                            FlutterFlowTheme.of(context)
+                                                                                .success,
                                                                       ),
                                                                     );
                                                                   }
@@ -824,6 +832,8 @@ class _ViewCorrectionItemsPageWidgetState
                                                                         duration:
                                                                             Duration(milliseconds: 4000),
                                                                         backgroundColor:
+                                                                            FlutterFlowTheme.of(context)
+                                                                                .success,
                                                                       ),
                                                                     );
                                                                   }
@@ -960,6 +970,7 @@ class _ViewCorrectionItemsPageWidgetState
                                                                             insetPadding:
                                                                                 EdgeInsets.zero,
                                                                             backgroundColor:
+                                                                                Colors.transparent,
                                                                             alignment:
                                                                                 AlignmentDirectional(0.0, 0.0).resolve(Directionality.of(context)),
                                                                             child:

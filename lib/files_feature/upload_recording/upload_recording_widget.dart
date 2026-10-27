@@ -442,6 +442,7 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                                       },
                                       selectedChipStyle: ChipStyle(
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context).cTAs,
                                         textStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -466,6 +467,7 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                                       ),
                                       unselectedChipStyle: ChipStyle(
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context)
                                                 .secondaryBackground,
                                         textStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
@@ -632,6 +634,7 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                                                     duration: Duration(
                                                         milliseconds: 4000),
                                                     backgroundColor:
+                                                        FlutterFlowTheme.of(
                                                                 context)
                                                             .success,
                                                   ),

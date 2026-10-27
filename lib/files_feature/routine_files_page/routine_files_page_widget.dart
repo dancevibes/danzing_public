@@ -381,7 +381,8 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                           duration:
                                               Duration(milliseconds: 4000),
                                           backgroundColor:
-                                                  .success,
+                                              FlutterFlowTheme.of(context)
+                                                  .secondary,
                                         ),
                                       );
                                     }

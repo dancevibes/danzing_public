@@ -987,6 +987,7 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                   duration: Duration(
                                                       milliseconds: 4000),
                                                   backgroundColor:
+                                                      FlutterFlowTheme.of(
                                                               context)
                                                           .error,
                                                 ),
@@ -1007,6 +1008,7 @@ class _TeamMemberSignUpWidgetState extends State<TeamMemberSignUpWidget>
                                                 duration: Duration(
                                                     milliseconds: 4000),
                                                 backgroundColor:
+                                                    FlutterFlowTheme.of(context)
                                                         .error,
                                               ),
                                             );

@@ -252,7 +252,9 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                                 routineRef:
                                                     containerRoutinesRecord
                                                         .reference,
-                                              );
+                                              ),
+                                            ),
+                                          );
                                         },
                                       );
                                     },
@@ -279,7 +281,8 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                 return Center(
                                   child: LinearProgressIndicator(
                                     color: FlutterFlowTheme.of(context).primary,
-                                  );
+                                  ),
+                                );
                               }
                               List<FilesRecord> listViewFilesRecordList =
                                   filterAndSortList(
@@ -361,6 +364,7 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                                   elevation: 0,
                                                   insetPadding: EdgeInsets.zero,
                                                   backgroundColor:
+                                                      Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
                                                               0.0, 0.0)
@@ -478,7 +482,9 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                     ),
                                   );
                                 },
-                              );
+                              ),
+                            ],
+                          );
                             },
                           ),
                         ].divide(SizedBox(height: 3.0)),

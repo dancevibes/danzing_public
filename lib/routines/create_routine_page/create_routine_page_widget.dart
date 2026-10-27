@@ -923,6 +923,7 @@ class _CreateRoutinePageWidgetState extends State<CreateRoutinePageWidget>
                                             duration:
                                                 Duration(milliseconds: 4000),
                                             backgroundColor:
+                                                FlutterFlowTheme.of(context)
                                                     .secondary,
                                           ),
                                         );
@@ -948,6 +949,7 @@ class _CreateRoutinePageWidgetState extends State<CreateRoutinePageWidget>
                                             duration:
                                                 Duration(milliseconds: 4000),
                                             backgroundColor:
+                                                FlutterFlowTheme.of(context)
                                                     .secondary,
                                           ),
                                         );
@@ -973,6 +975,8 @@ class _CreateRoutinePageWidgetState extends State<CreateRoutinePageWidget>
                                       ),
                                       duration: Duration(milliseconds: 4000),
                                       backgroundColor:
+                                          FlutterFlowTheme.of(context)
+                                              .secondary,
                                     ),
                                   );
                                 }

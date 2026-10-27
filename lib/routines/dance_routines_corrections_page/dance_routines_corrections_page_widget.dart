@@ -560,6 +560,7 @@ class _DanceRoutinesCorrectionsPageWidgetState
                                                           insetPadding:
                                                               EdgeInsets.zero,
                                                           backgroundColor:
+                                                              Colors
                                                                   .transparent,
                                                           alignment: AlignmentDirectional(
                                                                   0.0, 0.0)
@@ -1050,6 +1051,7 @@ class _DanceRoutinesCorrectionsPageWidgetState
                                             duration:
                                                 Duration(milliseconds: 4000),
                                             backgroundColor:
+                                                FlutterFlowTheme.of(context)
                                                     .success,
                                           ),
                                         );
@@ -1106,6 +1108,7 @@ class _DanceRoutinesCorrectionsPageWidgetState
                                               duration:
                                                   Duration(milliseconds: 4000),
                                               backgroundColor:
+                                                  FlutterFlowTheme.of(context)
                                                       .success,
                                             ),
                                           );

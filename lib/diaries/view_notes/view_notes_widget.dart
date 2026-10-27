@@ -304,6 +304,8 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context)
+                                                .success,
                                       ),
                                     );
                                     context.safePop();
@@ -319,6 +321,7 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                         ),
                                         duration: Duration(milliseconds: 4000),
                                         backgroundColor:
+                                            FlutterFlowTheme.of(context)
                                                 .secondary,
                                       ),
                                     );

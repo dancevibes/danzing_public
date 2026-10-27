@@ -1,6 +1,7 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/files_empty_state/files_empty_state_widget.dart';
+import '/components/global_list_controls/global_list_controls.dart';
 import '/components/loading_overlay/loading_overlay_widget.dart';
 import '/components/routines_empty_state/routines_empty_state_widget.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -420,6 +421,7 @@ class _FileStoragePageWidgetState extends State<FileStoragePageWidget>
                                                         duration: Duration(
                                                             milliseconds: 4000),
                                                         backgroundColor:
+                                                            FlutterFlowTheme.of(
                                                                     context)
                                                                 .error,
                                                       ),
