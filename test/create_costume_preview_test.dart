@@ -5,6 +5,11 @@ import 'package:dan_z_i_n_g/backend/schema/routines_record.dart';
 
 void main() {
   testWidgets('Preview CreateCostumeWidget', (tester) async {
+    await initializeWidgetPreviewFirebase();
+    final routineReference = previewFirestoreReference(
+      'routines',
+      'preview-routine',
+    );
     await pumpWidgetPreview(
       tester,
       CreateCostumeWidget(
@@ -16,8 +21,8 @@ void main() {
           'end': DateTime(2026, 10, 10, 12),
           'created_time': DateTime(2026, 10, 1),
           'location': 'Preview Studio',
-        }, PreviewDocumentReference()),
-        routineRef: PreviewDocumentReference(),
+        }, routineReference),
+        routineRef: routineReference,
       ),
     );
 

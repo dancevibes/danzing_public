@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:provider/provider.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -33,8 +35,9 @@ import 'index.dart';
 
 import 'package:flutter/services.dart';
 
-const MethodChannel _quickActionChannel =
-    MethodChannel('com.danzing.app/quick_actions');
+const MethodChannel _quickActionChannel = MethodChannel(
+  'com.danzing.app/quick_actions',
+);
 
 void _initQuickActionListener() {
   _quickActionChannel.setMethodCallHandler((call) async {
@@ -84,10 +87,7 @@ void main() async {
 
   _initQuickActionListener();
 
-  runApp(ChangeNotifierProvider(
-    create: (context) => appState,
-    child: MyApp(),
-  ));
+  runApp(ChangeNotifierProvider(create: (context) => appState, child: MyApp()));
 }
 
 class MyApp extends StatefulWidget {
@@ -102,10 +102,10 @@ class MyApp extends StatefulWidget {
 class MyAppScrollBehavior extends MaterialScrollBehavior {
   @override
   Set<PointerDeviceKind> get dragDevices => {
-        PointerDeviceKind.touch,
-        PointerDeviceKind.mouse,
-        PointerDeviceKind.trackpad,
-      };
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+  };
 }
 
 class _MyAppState extends State<MyApp> {
@@ -122,11 +122,15 @@ class _MyAppState extends State<MyApp> {
     return matchList.uri.path;
   }
 
-  List<String> getRouteStack() =>
-      _router.routerDelegate.currentConfiguration.matches
-          .map((e) => getRoute(e))
-          .toList();
-  late Stream<BaseAuthUser> userStream;
+  List<String> getRouteStack() => _router
+      .routerDelegate
+      .currentConfiguration
+      .matches
+      .map((e) => getRoute(e))
+      .toList();
+  late StreamSubscription<BaseAuthUser> _userStreamSubscription;
+  late StreamSubscription<Future<String?>> _jwtTokenSubscription;
+  Timer? _splashTimer;
 
   final authUserSub = authenticatedUserStream.listen((_) {});
   final fcmTokenSub = fcmTokenUserStream.listen(
@@ -144,28 +148,30 @@ class _MyAppState extends State<MyApp> {
 
     _appStateNotifier = AppStateNotifier.instance;
     _router = createRouter(_appStateNotifier);
-    userStream = danZINGFirebaseUserStream()
-      ..listen((user) {
-        _appStateNotifier.update(user);
-      });
-    jwtTokenStream.listen((_) {});
-    Future.delayed(
-      Duration(milliseconds: 2000),
+    _userStreamSubscription = danZINGFirebaseUserStream().listen((user) {
+      _appStateNotifier.update(user);
+    });
+    _jwtTokenSubscription = jwtTokenStream.listen((_) {});
+    _splashTimer = Timer(
+      const Duration(milliseconds: 2000),
       () => _appStateNotifier.stopShowingSplashImage(),
     );
   }
 
   @override
   void dispose() {
+    _splashTimer?.cancel();
+    _userStreamSubscription.cancel();
+    _jwtTokenSubscription.cancel();
     authUserSub.cancel();
     fcmTokenSub.cancel();
     super.dispose();
   }
 
   void setThemeMode(ThemeMode mode) => safeSetState(() {
-        _themeMode = mode;
-        FlutterFlowTheme.saveThemeMode(mode);
-      });
+    _themeMode = mode;
+    FlutterFlowTheme.saveThemeMode(mode);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -289,43 +295,30 @@ class _NavBarPageState extends State<NavBarPage> {
         type: BottomNavigationBarType.fixed,
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(
-              Icons.drive_file_move,
-              size: 24.0,
-            ),
+            icon: Icon(Icons.drive_file_move, size: 24.0),
             label: 'File storage',
             tooltip: '',
           ),
           BottomNavigationBarItem(
-            icon: Icon(
-              Icons.calendar_month_rounded,
-            ),
+            icon: Icon(Icons.calendar_month_rounded),
             label: '',
             tooltip: '',
           ),
           BottomNavigationBarItem(
-            icon: Icon(
-              Icons.home_outlined,
-              size: 24.0,
-            ),
+            icon: Icon(Icons.home_outlined, size: 24.0),
             label: 'Home',
             tooltip: '',
           ),
           BottomNavigationBarItem(
-            icon: Icon(
-              Icons.edit_note_sharp,
-              size: 24.0,
-            ),
+            icon: Icon(Icons.edit_note_sharp, size: 24.0),
             label: 'Correction page',
             tooltip: '',
           ),
           BottomNavigationBarItem(
-            icon: Icon(
-              Icons.menu_book_rounded,
-            ),
+            icon: Icon(Icons.menu_book_rounded),
             label: '',
             tooltip: '',
-          )
+          ),
         ],
       ),
     );

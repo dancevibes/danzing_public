@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dan_z_i_n_g/auth/base_auth_user_provider.dart' as auth;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_core_platform_interface/test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -13,18 +15,56 @@ import 'package:provider/provider.dart';
 import 'package:dan_z_i_n_g/app_state.dart';
 
 var _previewFirebaseInitialized = false;
+var _previewAppStateInitialized = false;
 
 Future<void> initializeWidgetPreviewFirebase() async {
-  if (_previewFirebaseInitialized) return;
-  setupFirebaseCoreMocks();
-  await Firebase.initializeApp();
-  _previewFirebaseInitialized = true;
+  if (!_previewFirebaseInitialized) {
+    setupFirebaseCoreMocks();
+    await Firebase.initializeApp();
+    _previewFirebaseInitialized = true;
+  }
+  if (!_previewAppStateInitialized) {
+    FlutterSecureStorage.setMockInitialValues({});
+    await FFAppState().initializePersistedState();
+    _previewAppStateInitialized = true;
+  }
 }
 
 DocumentReference<Map<String, dynamic>> previewFirestoreReference(
   String collection,
   String id,
 ) => FirebaseFirestore.instance.collection(collection).doc(id);
+
+void setPreviewAuthenticatedUser() {
+  auth.currentUser = PreviewAuthUser();
+}
+
+class PreviewAuthUser extends auth.BaseAuthUser {
+  @override
+  bool get loggedIn => true;
+
+  @override
+  bool get emailVerified => true;
+
+  @override
+  auth.AuthUserInfo get authUserInfo => const auth.AuthUserInfo(
+    uid: 'preview-user',
+    email: 'preview@example.com',
+    displayName: 'Preview User',
+  );
+
+  @override
+  Future<void> delete() async {}
+
+  @override
+  Future<void> updateEmail(String email) async {}
+
+  @override
+  Future<void> updatePassword(String newPassword) async {}
+
+  @override
+  Future<void> sendEmailVerification() async {}
+}
 
 Future<void> pumpWidgetPreview(
   WidgetTester tester,
@@ -49,10 +89,7 @@ Future<void> pumpWidgetPreview(
     if (withRouter) {
       final router = GoRouter(
         routes: [
-          GoRoute(
-            path: '/',
-            builder: (context, state) => previewContent,
-          ),
+          GoRoute(path: '/', builder: (context, state) => previewContent),
         ],
       );
       addTearDown(router.dispose);
@@ -73,6 +110,7 @@ Future<void> pumpWidgetPreview(
       );
     }
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 1));
   }, createHttpClient: (_) => _PreviewHttpClient());
 }
 

@@ -4,6 +4,7 @@ import 'widget_preview_test_support.dart';
 
 void main() {
   testWidgets('Preview DancerSettingsWidget', (tester) async {
+    setPreviewAuthenticatedUser();
     await pumpWidgetPreview(tester, DancerSettingsWidget());
 
     expect(find.byType(DancerSettingsWidget), findsOneWidget);

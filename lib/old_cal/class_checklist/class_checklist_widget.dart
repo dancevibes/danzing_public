@@ -54,12 +54,9 @@ class _ClassChecklistWidgetState extends State<ClassChecklistWidget> {
             BoxShadow(
               blurRadius: 12.0,
               color: Color(0xFF0A6D4D),
-              offset: Offset(
-                0.0,
-                3.0,
-              ),
+              offset: Offset(0.0, 3.0),
               spreadRadius: 0.0,
-            )
+            ),
           ],
           borderRadius: BorderRadius.circular(12.0),
           border: Border.all(
@@ -84,21 +81,22 @@ class _ClassChecklistWidgetState extends State<ClassChecklistWidget> {
                         child: Text(
                           'Dance Classes',
                           textAlign: TextAlign.center,
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context).classes,
-                                    fontSize: 20.0,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                          style: FlutterFlowTheme.of(context).bodyMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                color: FlutterFlowTheme.of(context).classes,
+                                fontSize: 20.0,
+                                letterSpacing: 0.0,
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
                       ),
                       Align(
                         alignment: AlignmentDirectional(0.0, 0.0),
                         child: Builder(
                           builder: (context) {
-                            final dance = functions
+                            final dance =
+                                functions
                                     .getChecklist('Dance Class')
                                     ?.toList() ??
                                 [];
@@ -115,52 +113,61 @@ class _ClassChecklistWidgetState extends State<ClassChecklistWidget> {
                                   mainAxisSize: MainAxisSize.max,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    Align(
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onDoubleTap: () async {
-                                          await Clipboard.setData(
-                                              ClipboardData(text: danceItem));
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                            SnackBar(
-                                              content: Text(
-                                                'Checklist item copied!',
-                                                style: TextStyle(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
+                                    Expanded(
+                                      child: Align(
+                                        alignment: AlignmentDirectional(
+                                          0.0,
+                                          0.0,
+                                        ),
+                                        child: InkWell(
+                                          splashColor: Colors.transparent,
+                                          focusColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          onDoubleTap: () async {
+                                            await Clipboard.setData(
+                                              ClipboardData(text: danceItem),
+                                            );
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
+                                              SnackBar(
+                                                content: Text(
+                                                  'Checklist item copied!',
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                      context,
+                                                    ).secondaryBackground,
+                                                  ),
                                                 ),
+                                                duration: Duration(
+                                                  milliseconds: 4000,
+                                                ),
+                                                backgroundColor:
+                                                    FlutterFlowTheme.of(
+                                                      context,
+                                                    ).success,
                                               ),
-                                              duration:
-                                                  Duration(milliseconds: 4000),
-                                              backgroundColor:
-                                                  FlutterFlowTheme.of(context)
-                                                      .success,
+                                            );
+                                          },
+                                          child: Text(
+                                            valueOrDefault<String>(
+                                              functions
+                                                  .getChecklist('Dance Class')
+                                                  ?.elementAtOrNull(danceIndex),
+                                              'dance',
                                             ),
-                                          );
-                                        },
-                                        child: Text(
-                                          valueOrDefault<String>(
-                                            functions
-                                                .getChecklist('Dance Class')
-                                                ?.elementAtOrNull(danceIndex),
-                                            'dance',
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  fontFamily: 'Garet',
+                                                  color: FlutterFlowTheme.of(
+                                                    context,
+                                                  ).primaryText,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
                                           ),
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                fontFamily: 'Garet',
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryText,
-                                                letterSpacing: 0.0,
-                                                fontWeight: FontWeight.w500,
-                                              ),
                                         ),
                                       ),
                                     ),

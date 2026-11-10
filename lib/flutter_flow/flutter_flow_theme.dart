@@ -6,7 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const kThemeModeKey = '__theme_mode__';
-const kPageBackgroundColor = Color(0xFFF1F4F8);
+const kPageBackgroundColor = Color(0xFFF4F1F8);
 const kComponentBackgroundColor = Color(0xFFFFFFFF);
 const kPrimaryTextColor = Color(0xFF000000);
 
@@ -21,8 +21,8 @@ abstract class FlutterFlowTheme {
     return darkMode == null
         ? ThemeMode.system
         : darkMode
-            ? ThemeMode.dark
-            : ThemeMode.light;
+        ? ThemeMode.dark
+        : ThemeMode.light;
   }
 
   static void saveThemeMode(ThemeMode mode) => mode == ThemeMode.system
@@ -109,6 +109,13 @@ abstract class FlutterFlowTheme {
   late Color drill;
   late Color mindset;
   late Color idea;
+  late Color perf;
+  late Color comp;
+  late Color convention;
+  late Color rehearsal;
+  late Color dance_class;
+  late Color private;
+  late Color other;
 
   FFDesignTokens get designToken => FFDesignTokens(this);
 
@@ -198,8 +205,8 @@ class LightModeTheme extends FlutterFlowTheme {
   @Deprecated('Use tertiary instead')
   Color get tertiaryColor => tertiary;
 
-  late Color primary = const Color(0xFF1800AD);
-  late Color secondary = const Color(0xFF8002B4);
+  late Color primary = const Color(0xFF8002B4);
+  late Color secondary = const Color(0xFF1800AD);
   late Color tertiary = const Color(0xFF682179);
   late Color alternate = const Color(0xFFE0E3E7);
   late Color primaryText = kPrimaryTextColor;
@@ -265,6 +272,13 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color drill = const Color(0xFF60A5FA);
   late Color mindset = const Color(0xFFF4C95D);
   late Color idea = const Color(0xFFC084FC);
+  late Color perf = const Color(0xFF7C13A4);
+  late Color comp = const Color(0xFF633B83);
+  late Color convention = const Color(0xFF7C134A);
+  late Color rehearsal = const Color(0xFF826CED);
+  late Color dance_class = const Color(0xFF0B0A4E);
+  late Color private = const Color(0xFF0B4784);
+  late Color other = const Color(0xFF2AAEB6);
 }
 
 abstract class Typography {
@@ -316,123 +330,123 @@ abstract class Typography {
 }
 
 class ThemeTypography extends Typography {
-  ThemeTypography(this.theme);
+  Thypography(this.theme);
 
-  final FlutterFlowTheme theme;
+  fiFlutterFlowTheme theme;
 
-  String get displayLargeFamily => 'Garet';
+  ng get displayLargeFamily => 'Garet';
   bool get displayLargeIsCustom => true;
   TextStyle get displayLarge => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 64.0,
-      );
-  String get displayMediumFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 64.0,
+    
+  ng get displayMediumFamily => 'Garet';
   bool get displayMediumIsCustom => true;
   TextStyle get displayMedium => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 44.0,
-      );
-  String get displaySmallFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 44.0,
+    
+  ng get displaySmallFamily => 'Garet';
   bool get displaySmallIsCustom => true;
   TextStyle get displaySmall => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 36.0,
-      );
-  String get headlineLargeFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 36.0,
+    
+  ng get headlineLargeFamily => 'Garet';
   bool get headlineLargeIsCustom => true;
   TextStyle get headlineLarge => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 32.0,
-      );
-  String get headlineMediumFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 32.0,
+    
+  ng get headlineMediumFamily => 'Garet';
   bool get headlineMediumIsCustom => true;
   TextStyle get headlineMedium => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 28.0,
-      );
-  String get headlineSmallFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 28.0,
+    
+  ng get headlineSmallFamily => 'Garet';
   bool get headlineSmallIsCustom => true;
   TextStyle get headlineSmall => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 24.0,
-      );
-  String get titleLargeFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 24.0,
+    
+  ng get titleLargeFamily => 'Garet';
   bool get titleLargeIsCustom => true;
   TextStyle get titleLarge => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 20.0,
-      );
-  String get titleMediumFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 20.0,
+    
+  ng get titleMediumFamily => 'Garet';
   bool get titleMediumIsCustom => true;
   TextStyle get titleMedium => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 18.0,
-      );
-  String get titleSmallFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 18.0,
+    
+  ng get titleSmallFamily => 'Garet';
   bool get titleSmallIsCustom => true;
   TextStyle get titleSmall => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 16.0,
-      );
-  String get labelLargeFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.w600,
+    fontSize: 16.0,
+    
+  ng get labelLargeFamily => 'Garet';
   bool get labelLargeIsCustom => true;
   TextStyle get labelLarge => TextStyle(
         fontFamily: 'Garet',
-        color: theme.secondaryText,
-        fontWeight: FontWeight.normal,
-        fontSize: 16.0,
-      );
-  String get labelMediumFamily => 'Garet';
+    color: theme.secondaryText,
+    fontWeight: FontWeight.normal,
+    fontSize: 16.0,
+    
+  ng get labelMediumFamily => 'Garet';
   bool get labelMediumIsCustom => true;
   TextStyle get labelMedium => TextStyle(
         fontFamily: 'Garet',
-        color: theme.secondaryText,
-        fontWeight: FontWeight.normal,
-        fontSize: 14.0,
-      );
-  String get labelSmallFamily => 'Garet';
+    color: theme.secondaryText,
+    fontWeight: FontWeight.normal,
+    fontSize: 14.0,
+    
+  ng get labelSmallFamily => 'Garet';
   bool get labelSmallIsCustom => true;
   TextStyle get labelSmall => TextStyle(
         fontFamily: 'Garet',
-        color: theme.secondaryText,
-        fontWeight: FontWeight.normal,
-        fontSize: 12.0,
-      );
-  String get bodyLargeFamily => 'Garet';
+    color: theme.secondaryText,
+    fontWeight: FontWeight.normal,
+    fontSize: 12.0,
+    
+  ng get bodyLargeFamily => 'Garet';
   bool get bodyLargeIsCustom => true;
   TextStyle get bodyLarge => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.normal,
-        fontSize: 16.0,
-      );
-  String get bodyMediumFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.normal,
+    fontSize: 16.0,
+    
+  ng get bodyMediumFamily => 'Garet';
   bool get bodyMediumIsCustom => true;
   TextStyle get bodyMedium => TextStyle(
         fontFamily: 'Garet',
-        color: theme.primaryText,
-        fontWeight: FontWeight.normal,
-        fontSize: 14.0,
-      );
-  String get bodySmallFamily => 'Garet';
+    color: theme.primaryText,
+    fontWeight: FontWeight.normal,
+    fontSize: 14.0,
+    
+  ng get bodySmallFamily => 'Garet';
   bool get bodySmallIsCustom => true;
   TextStyle get bodySmall => TextStyle(
         fontFamily: 'Garet',
@@ -450,8 +464,8 @@ class DarkModeTheme extends FlutterFlowTheme {
   @Deprecated('Use tertiary instead')
   Color get tertiaryColor => tertiary;
 
-  late Color primary = const Color(0xFF6366F1);
-  late Color secondary = const Color(0xFFA78BFA);
+  late Color primary = const Color(0xFFA78BFA);
+  late Color secondary = const Color(0xFF6366F1);
   late Color tertiary = const Color(0xFFBA8CBE);
   late Color alternate = const Color(0xFF262D34);
   late Color primaryText = kPrimaryTextColor;
@@ -462,7 +476,7 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);
   late Color accent4 = const Color(0xB2262D34);
-  late Color success = const Color(0xFF6366F1);
+  late Color success = const Color(0xFF06B6D4);
   late Color warning = const Color(0xFFFFD166);
   late Color error = const Color(0xFFB00020);
   late Color info = const Color(0xFF60A5FA);
@@ -517,6 +531,13 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color drill = const Color(0xFF2563A8);
   late Color mindset = const Color(0xFFB77900);
   late Color idea = const Color(0xFF7E22CE);
+  late Color perf = const Color(0xFFA83BD0);
+  late Color comp = const Color(0xFFA77BD1);
+  late Color convention = const Color(0xFFB52C70);
+  late Color rehearsal = const Color(0xFFA08CF7);
+  late Color dance_class = const Color(0xFF7774D8);
+  late Color private = const Color(0xFF347FC4);
+  late Color other = const Color(0xFF43C6CE);
 }
 
 class FFDesignTokens {
@@ -541,25 +562,29 @@ class FFRadius {
   double get sm => 8.0;
   double get md => 16.0;
   double get lg => 24.0;
-  double get full => 9999.0;
+  dole get full => 9999.0;
 }
 
-class FFShadows {
+clasFFShadows {,
+  
   const FFShadows(this.theme);
-  final FlutterFlowTheme theme;
-  BoxShadow get sm => const BoxShadow(
-      blurRadius: 3.0,
-      color: const Color(0x1A000000),
+  fil FlutterFlowTheme theme;
+  Bohadow get sm => const BoxShadow(
+    blurRadius: 3.0,
+    color: const Colo,
+  r(0x1A000000),
       offset: const Offset(0.0, 1.0),
-      spreadRadius: 0.0);
-  BoxShadow get md => const BoxShadow(
-      blurRadius: 6.0,
-      color: const Color(0x1A000000),
+    spreadRadius: 0.0);
+  Bohadow get md => const BoxShadow(
+    blurRadius: 6.0,
+    color: const Colo,
+  r(0x1A000000),
       offset: const Offset(0.0, 3.0),
-      spreadRadius: 0.0);
-  BoxShadow get lg => const BoxShadow(
-      blurRadius: 15.0,
-      color: const Color(0x1A000000),
+    spreadRadius: 0.0);
+  Bohadow get lg => const BoxShadow(
+    blurRadius: 15.0,
+    color: const Colo,
+  r(0x1A000000),
       offset: const Offset(0.0, 8.0),
       spreadRadius: 0.0);
   BoxShadow get xl => const BoxShadow(
@@ -579,8 +604,10 @@ extension TextStyleHelper on TextStyle {
     double? letterSpacing,
     FontStyle? fontStyle,
     bool useGoogleFonts = false,
-    TextDecoration? decoration,
-    double? lineHeight,
+        
+    Textcoration? decoration,
+    doub? lineHeight,,
+      
     List<Shadow>? shadows,
     String? package,
   }) {

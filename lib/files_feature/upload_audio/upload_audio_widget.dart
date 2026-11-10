@@ -24,11 +24,7 @@ import 'upload_audio_model.dart';
 export 'upload_audio_model.dart';
 
 class UploadAudioWidget extends StatefulWidget {
-  const UploadAudioWidget({
-    super.key,
-    this.routineRef,
-    this.uploadSource,
-  });
+  const UploadAudioWidget({super.key, this.routineRef, this.uploadSource});
 
   final DocumentReference? routineRef;
   final String? uploadSource;
@@ -67,21 +63,20 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
           var downloadUrls = <String>[];
           try {
             selectedUploadedFiles = selectedFiles
-                .map((m) => FFUploadedFile(
-                      name: m.storagePath.split('/').last,
-                      bytes: m.bytes,
-                      originalFilename: m.originalFilename,
-                    ))
+                .map(
+                  (m) => FFUploadedFile(
+                    name: m.storagePath.split('/').last,
+                    bytes: m.bytes,
+                    originalFilename: m.originalFilename,
+                  ),
+                )
                 .toList();
 
             downloadUrls = (await Future.wait(
               selectedFiles.map(
                 (f) async => await uploadData(f.storagePath, f.bytes),
               ),
-            ))
-                .where((u) => u != null)
-                .map((u) => u!)
-                .toList();
+            )).where((u) => u != null).map((u) => u!).toList();
           } finally {
             _model.isDataUploading_audioUpload = false;
           }
@@ -199,7 +194,7 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
               gradient: LinearGradient(
                 colors: [
                   FlutterFlowTheme.of(context).fileGradientBase,
-                  FlutterFlowTheme.of(context).fileGradientStop
+                  FlutterFlowTheme.of(context).fileGradientStop,
                 ],
                 stops: [0.0, 0.75],
                 begin: AlignmentDirectional(-0.64, 1.0),
@@ -222,8 +217,7 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                           children: [
                             TextSpan(
                               text: 'Upload ',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodyMedium
+                              style: FlutterFlowTheme.of(context).bodyMedium
                                   .override(
                                     fontFamily: 'Garet',
                                     color: FlutterFlowTheme.of(context).audio,
@@ -234,23 +228,22 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                             ),
                             TextSpan(
                               text: 'Audio',
-                              style: TextStyle(
-                                fontStyle: FontStyle.normal,
-                              ),
-                            )
+                              style: TextStyle(fontStyle: FontStyle.normal),
+                            ),
                           ],
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context).audio,
-                                    fontSize: 24.0,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                          style: FlutterFlowTheme.of(context).bodyMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                color: FlutterFlowTheme.of(context).audio,
+                                fontSize: 24.0,
+                                letterSpacing: 0.0,
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
                         textAlign: TextAlign.center,
                       ).animateOnPageLoad(
-                          animationsMap['richTextOnPageLoadAnimation']!),
+                        animationsMap['richTextOnPageLoadAnimation']!,
+                      ),
                     ],
                   ),
                   Column(
@@ -288,7 +281,7 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w500,
                                             ),
-                                      )
+                                      ),
                                     ],
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
@@ -322,16 +315,18 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                       ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondary,
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).secondary,
                                       width: 3.0,
                                     ),
                                     borderRadius: BorderRadius.circular(12.0),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
-                                      color:
-                                          FlutterFlowTheme.of(context).primary,
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).primary,
                                       width: 3.0,
                                     ),
                                     borderRadius: BorderRadius.circular(12.0),
@@ -351,18 +346,19 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                     borderRadius: BorderRadius.circular(12.0),
                                   ),
                                   filled: true,
-                                  fillColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                  fillColor: FlutterFlowTheme.of(
+                                    context,
+                                  ).secondaryBackground,
                                 ),
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
+                                style: FlutterFlowTheme.of(context).bodyMedium
                                     .override(
                                       fontFamily: 'Garet',
                                       fontSize: 24.0,
                                       letterSpacing: 0.0,
                                     ),
-                                cursorColor:
-                                    FlutterFlowTheme.of(context).primaryText,
+                                cursorColor: FlutterFlowTheme.of(
+                                  context,
+                                ).primaryText,
                                 enableInteractiveSelection: true,
                                 validator: _model.textControllerValidator
                                     .asValidator(context),
@@ -380,92 +376,102 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                         .bodyMedium
                                         .override(
                                           fontFamily: 'Garet',
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondary,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).secondary,
                                           fontSize: 20.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w600,
                                         ),
                                   ),
                                 ),
-                                Expanded(
-                                  child: Align(
-                                    alignment: AlignmentDirectional(0.0, 0.0),
-                                    child: FlutterFlowChoiceChips(
-                                      options: [
-                                        ChipData('choreography'),
-                                        ChipData('rehearsal'),
-                                        ChipData('performance')
-                                      ],
-                                      onChanged: (val) async {
-                                        safeSetState(() =>
-                                            _model.choiceChipsValue =
-                                                val?.firstOrNull);
-                                        _model.selectedSubFolder =
-                                            _model.choiceChipsValue;
-                                        safeSetState(() {});
-                                      },
-                                      selectedChipStyle: ChipStyle(
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context).cTAs,
-                                        textStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
-                                              letterSpacing: 0.0,
-                                            ),
-                                        iconColor: FlutterFlowTheme.of(context)
-                                            .alternate,
-                                        iconSize: 16.0,
-                                        labelPadding:
-                                            EdgeInsetsDirectional.fromSTEB(
-                                                12.0, 4.0, 12.0, 4.0),
-                                        elevation: 0.0,
-                                        borderColor:
-                                            FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                        borderRadius:
-                                            BorderRadius.circular(12.0),
-                                      ),
-                                      unselectedChipStyle: ChipStyle(
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                        textStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryText,
-                                              letterSpacing: 0.0,
-                                            ),
-                                        iconColor: FlutterFlowTheme.of(context)
-                                            .secondaryBackground,
-                                        iconSize: 16.0,
-                                        labelPadding:
-                                            EdgeInsetsDirectional.fromSTEB(
-                                                12.0, 4.0, 12.0, 4.0),
-                                        elevation: 0.0,
-                                        borderColor:
-                                            FlutterFlowTheme.of(context).cTAs,
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
-                                      ),
-                                      chipSpacing: 8.0,
-                                      rowSpacing: 8.0,
-                                      multiselect: false,
-                                      alignment: WrapAlignment.start,
-                                      controller:
-                                          _model.choiceChipsValueController ??=
-                                              FormFieldController<List<String>>(
-                                        [],
-                                      ),
-                                      wrapped: false,
+                                Align(
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: FlutterFlowChoiceChips(
+                                    options: [
+                                      ChipData('choreography'),
+                                      ChipData('rehearsal'),
+                                      ChipData('performance'),
+                                    ],
+                                    onChanged: (val) async {
+                                      safeSetState(
+                                        () => _model.choiceChipsValue =
+                                            val?.firstOrNull,
+                                      );
+                                      _model.selectedSubFolder =
+                                          _model.choiceChipsValue;
+                                      safeSetState(() {});
+                                    },
+                                    selectedChipStyle: ChipStyle(
+                                      backgroundColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).cTAs,
+                                      textStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            fontFamily: 'Garet',
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).primaryBackground,
+                                            letterSpacing: 0.0,
+                                          ),
+                                      iconColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).alternate,
+                                      iconSize: 16.0,
+                                      labelPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                            12.0,
+                                            4.0,
+                                            12.0,
+                                            4.0,
+                                          ),
+                                      elevation: 0.0,
+                                      borderColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).secondaryBackground,
+                                      borderRadius: BorderRadius.circular(12.0),
                                     ),
+                                    unselectedChipStyle: ChipStyle(
+                                      backgroundColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).secondaryBackground,
+                                      textStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            fontFamily: 'Garet',
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryText,
+                                            letterSpacing: 0.0,
+                                          ),
+                                      iconColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).secondaryBackground,
+                                      iconSize: 16.0,
+                                      labelPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                            12.0,
+                                            4.0,
+                                            12.0,
+                                            4.0,
+                                          ),
+                                      elevation: 0.0,
+                                      borderColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).cTAs,
+                                      borderRadius: BorderRadius.circular(8.0),
+                                    ),
+                                    chipSpacing: 8.0,
+                                    rowSpacing: 8.0,
+                                    multiselect: false,
+                                    alignment: WrapAlignment.start,
+                                    controller:
+                                        _model.choiceChipsValueController ??=
+                                            FormFieldController<List<String>>(
+                                              [],
+                                            ),
+                                    wrapped: false,
                                   ),
                                 ),
                               ].divide(SizedBox(height: 5.0)),
@@ -474,11 +480,16 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                         ),
                       ),
                       Padding(
-                        padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          0.0,
+                          20.0,
+                          0.0,
+                          0.0,
+                        ),
                         child: StreamBuilder<RoutinesRecord>(
-                          stream:
-                              RoutinesRecord.getDocument(widget!.routineRef!),
+                          stream: RoutinesRecord.getDocument(
+                            widget!.routineRef!,
+                          ),
                           builder: (context, snapshot) {
                             // Customize what your widget looks like when it's loading.
                             if (!snapshot.hasData) {
@@ -501,54 +512,52 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                       BoxShadow(
                                         blurRadius: 8.0,
                                         color: Color(0xFF0B005A),
-                                        offset: Offset(
-                                          0.0,
-                                          4.0,
-                                        ),
+                                        offset: Offset(0.0, 4.0),
                                         spreadRadius: 0.0,
-                                      )
+                                      ),
                                     ],
                                   ),
                                   child: FFButtonWidget(
                                     onPressed: () async {
-                                      var filesRecordReference =
-                                          FilesRecord.collection.doc();
-                                      await filesRecordReference
-                                          .set(createFilesRecordData(
-                                        fileName: _model.textController.text,
-                                        subFolder: _model.selectedSubFolder,
-                                        routineRef:
-                                            columnRoutinesRecord.reference,
-                                        uploadedBy: currentUserReference,
-                                        createdAt: getCurrentTimestamp,
-                                        fileType: 'audio',
-                                        audioUrl:
-                                            _model.uploadedFileUrl_audioUpload,
-                                        displayName:
-                                            columnRoutinesRecord.displayName,
-                                        filePath: _model.tempAudioURL,
-                                      ));
+                                      var filesRecordReference = FilesRecord
+                                          .collection
+                                          .doc();
+                                      await filesRecordReference.set(
+                                        createFilesRecordData(
+                                          fileName: _model.textController.text,
+                                          subFolder: _model.selectedSubFolder,
+                                          routineRef:
+                                              columnRoutinesRecord.reference,
+                                          uploadedBy: currentUserReference,
+                                          createdAt: getCurrentTimestamp,
+                                          fileType: 'audio',
+                                          audioUrl: _model
+                                              .uploadedFileUrl_audioUpload,
+                                          displayName:
+                                              columnRoutinesRecord.displayName,
+                                          filePath: _model.tempAudioURL,
+                                        ),
+                                      );
                                       _model.filesRef5 =
                                           FilesRecord.getDocumentFromData(
-                                              createFilesRecordData(
-                                                fileName:
-                                                    _model.textController.text,
-                                                subFolder:
-                                                    _model.selectedSubFolder,
-                                                routineRef: columnRoutinesRecord
-                                                    .reference,
-                                                uploadedBy:
-                                                    currentUserReference,
-                                                createdAt: getCurrentTimestamp,
-                                                fileType: 'audio',
-                                                audioUrl: _model
-                                                    .uploadedFileUrl_audioUpload,
-                                                displayName:
-                                                    columnRoutinesRecord
-                                                        .displayName,
-                                                filePath: _model.tempAudioURL,
-                                              ),
-                                              filesRecordReference);
+                                            createFilesRecordData(
+                                              fileName:
+                                                  _model.textController.text,
+                                              subFolder:
+                                                  _model.selectedSubFolder,
+                                              routineRef: columnRoutinesRecord
+                                                  .reference,
+                                              uploadedBy: currentUserReference,
+                                              createdAt: getCurrentTimestamp,
+                                              fileType: 'audio',
+                                              audioUrl: _model
+                                                  .uploadedFileUrl_audioUpload,
+                                              displayName: columnRoutinesRecord
+                                                  .displayName,
+                                              filePath: _model.tempAudioURL,
+                                            ),
+                                            filesRecordReference,
+                                          );
                                       await Future.wait([
                                         Future(() async {
                                           context.pushNamed(
@@ -559,7 +568,8 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                                 ParamType.DocumentReference,
                                               ),
                                               'audioURL': serializeParam(
-                                                _model.uploadedFileUrl_audioUpload,
+                                                _model
+                                                    .uploadedFileUrl_audioUpload,
                                                 ParamType.String,
                                               ),
                                               'audioName': serializeParam(
@@ -574,29 +584,33 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                           );
                                         }),
                                         Future(() async {
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
                                             SnackBar(
                                               content: Text(
                                                 'File uploaded!',
                                                 style: TextStyle(
                                                   color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
+                                                    context,
+                                                  ).secondaryBackground,
                                                 ),
                                               ),
-                                              duration:
-                                                  Duration(milliseconds: 4000),
+                                              duration: Duration(
+                                                milliseconds: 4000,
+                                              ),
                                               backgroundColor:
-                                                  FlutterFlowTheme.of(context)
-                                                      .success,
+                                                  FlutterFlowTheme.of(
+                                                    context,
+                                                  ).success,
                                             ),
                                           );
                                         }),
                                       ]);
                                       if (valueOrDefault<bool>(
-                                          currentUserDocument?.isIndependent,
-                                          false)) {
+                                        currentUserDocument?.isIndependent,
+                                        false,
+                                      )) {
                                         triggerPushNotification(
                                           notificationTitle:
                                               '📂📂NEW FILE UPLOAD',
@@ -647,12 +661,21 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                       width: 50.0,
                                       height: 30.0,
                                       padding: EdgeInsetsDirectional.fromSTEB(
-                                          16.0, 0.0, 16.0, 0.0),
+                                        16.0,
+                                        0.0,
+                                        16.0,
+                                        0.0,
+                                      ),
                                       iconPadding:
                                           EdgeInsetsDirectional.fromSTEB(
-                                              0.0, 0.0, 0.0, 0.0),
-                                      color:
-                                          FlutterFlowTheme.of(context).primary,
+                                            0.0,
+                                            0.0,
+                                            0.0,
+                                            0.0,
+                                          ),
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).primary,
                                       textStyle: FlutterFlowTheme.of(context)
                                           .titleSmall
                                           .override(
@@ -671,55 +694,65 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                     columnRoutinesRecord.musicName == '')
                                   Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 10.0, 0.0, 0.0),
+                                      0.0,
+                                      10.0,
+                                      0.0,
+                                      0.0,
+                                    ),
                                     child: FFButtonWidget(
                                       onPressed: () async {
-                                        var filesRecordReference =
-                                            FilesRecord.collection.doc();
-                                        await filesRecordReference
-                                            .set(createFilesRecordData(
-                                          routineRef:
-                                              columnRoutinesRecord.reference,
-                                          uploadedBy: currentUserReference,
-                                          createdAt: getCurrentTimestamp,
-                                          fileName: _model.textController.text,
-                                          fileType: '',
-                                          displayName:
-                                              columnRoutinesRecord.displayName,
-                                        ));
+                                        var filesRecordReference = FilesRecord
+                                            .collection
+                                            .doc();
+                                        await filesRecordReference.set(
+                                          createFilesRecordData(
+                                            routineRef:
+                                                columnRoutinesRecord.reference,
+                                            uploadedBy: currentUserReference,
+                                            createdAt: getCurrentTimestamp,
+                                            fileName:
+                                                _model.textController.text,
+                                            fileType: '',
+                                            displayName: columnRoutinesRecord
+                                                .displayName,
+                                          ),
+                                        );
                                         _model.filesRef6 =
                                             FilesRecord.getDocumentFromData(
-                                                createFilesRecordData(
-                                                  routineRef:
-                                                      columnRoutinesRecord
-                                                          .reference,
-                                                  uploadedBy:
-                                                      currentUserReference,
-                                                  createdAt:
-                                                      getCurrentTimestamp,
-                                                  fileName: _model
-                                                      .textController.text,
-                                                  fileType: '',
-                                                  displayName:
-                                                      columnRoutinesRecord
-                                                          .displayName,
-                                                ),
-                                                filesRecordReference);
+                                              createFilesRecordData(
+                                                routineRef: columnRoutinesRecord
+                                                    .reference,
+                                                uploadedBy:
+                                                    currentUserReference,
+                                                createdAt: getCurrentTimestamp,
+                                                fileName:
+                                                    _model.textController.text,
+                                                fileType: '',
+                                                displayName:
+                                                    columnRoutinesRecord
+                                                        .displayName,
+                                              ),
+                                              filesRecordReference,
+                                            );
 
-                                        await _model.filesRef6!.reference
-                                            .update(createFilesRecordData(
-                                          audioUrl: _model
-                                              .uploadedFileUrl_audioUpload,
-                                        ));
+                                        await _model.filesRef6!.reference.update(
+                                          createFilesRecordData(
+                                            audioUrl: _model
+                                                .uploadedFileUrl_audioUpload,
+                                          ),
+                                        );
 
                                         await columnRoutinesRecord.reference
-                                            .update(createRoutinesRecordData(
-                                          musicName: _model.textController.text,
-                                          musicPath: _model
-                                              .uploadedFileUrl_audioUpload,
-                                          musicAudio: _model
-                                              .uploadedFileUrl_audioUpload,
-                                        ));
+                                            .update(
+                                              createRoutinesRecordData(
+                                                musicName:
+                                                    _model.textController.text,
+                                                musicPath: _model
+                                                    .uploadedFileUrl_audioUpload,
+                                                musicAudio: _model
+                                                    .uploadedFileUrl_audioUpload,
+                                              ),
+                                            );
                                         await Future.wait([
                                           Future(() async {
                                             context.pushNamed(
@@ -733,29 +766,33 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                             );
                                           }),
                                           Future(() async {
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
                                               SnackBar(
                                                 content: Text(
                                                   'Routine music uploaded!',
                                                   style: TextStyle(
                                                     color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryBackground,
+                                                      context,
+                                                    ).secondaryBackground,
                                                   ),
                                                 ),
                                                 duration: Duration(
-                                                    milliseconds: 4000),
+                                                  milliseconds: 4000,
+                                                ),
                                                 backgroundColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .success,
+                                                    FlutterFlowTheme.of(
+                                                      context,
+                                                    ).success,
                                               ),
                                             );
                                           }),
                                         ]);
                                         if (valueOrDefault<bool>(
-                                            currentUserDocument?.isIndependent,
-                                            false)) {
+                                          currentUserDocument?.isIndependent,
+                                          false,
+                                        )) {
                                           triggerPushNotification(
                                             notificationTitle:
                                                 '📂📂NEW FILE UPLOAD',
@@ -806,12 +843,21 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                         width: 50.0,
                                         height: 30.0,
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                            16.0, 0.0, 16.0, 0.0),
+                                          16.0,
+                                          0.0,
+                                          16.0,
+                                          0.0,
+                                        ),
                                         iconPadding:
                                             EdgeInsetsDirectional.fromSTEB(
-                                                0.0, 0.0, 0.0, 0.0),
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondary,
+                                              0.0,
+                                              0.0,
+                                              0.0,
+                                              0.0,
+                                            ),
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).secondary,
                                         textStyle: FlutterFlowTheme.of(context)
                                             .titleSmall
                                             .override(
@@ -821,8 +867,9 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                               letterSpacing: 0.0,
                                             ),
                                         elevation: 0.0,
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
+                                        borderRadius: BorderRadius.circular(
+                                          8.0,
+                                        ),
                                       ),
                                     ),
                                   ),

@@ -4,9 +4,12 @@ import 'widget_preview_test_support.dart';
 
 void main() {
   testWidgets('Preview ClassFilesPageWidget', (tester) async {
+    await initializeWidgetPreviewFirebase();
     await pumpWidgetPreview(
       tester,
-      ClassFilesPageWidget(routineRef: PreviewDocumentReference()),
+      ClassFilesPageWidget(
+        routineRef: previewFirestoreReference('routines', 'preview-routine'),
+      ),
     );
 
     expect(find.byType(ClassFilesPageWidget), findsOneWidget);

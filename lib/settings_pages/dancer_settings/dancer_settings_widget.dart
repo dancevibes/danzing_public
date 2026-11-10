@@ -52,8 +52,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      _model.userDetails2 =
-          await UsersRecord.getDocumentOnce(currentUserReference!);
+      _model.userDetails2 = await UsersRecord.getDocumentOnce(
+        currentUserReference!,
+      );
       _model.logoUrl = _model.userDetails2!.photoUrl;
       _model.bugOpen = false;
       _model.featureOpen = false;
@@ -68,12 +69,14 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
     _model.newPasswordTextController ??= TextEditingController();
     _model.newPasswordFocusNode ??= FocusNode();
 
-    _model.emailAddressTextController1 ??=
-        TextEditingController(text: currentUserEmail);
+    _model.emailAddressTextController1 ??= TextEditingController(
+      text: currentUserEmail,
+    );
     _model.emailAddressFocusNode1 ??= FocusNode();
 
-    _model.emailAddressTextController2 ??=
-        TextEditingController(text: currentUserDisplayName);
+    _model.emailAddressTextController2 ??= TextEditingController(
+      text: currentUserDisplayName,
+    );
     _model.emailAddressFocusNode2 ??= FocusNode();
 
     animationsMap.addAll({
@@ -144,7 +147,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
             gradient: LinearGradient(
               colors: [
                 FlutterFlowTheme.of(context).gradientPurple,
-                FlutterFlowTheme.of(context).gradientBase
+                FlutterFlowTheme.of(context).gradientBase,
               ],
               stops: [0.03, 0.97],
               begin: AlignmentDirectional(-0.34, 1.0),
@@ -186,25 +189,28 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                               ),
                             ),
                             AuthUserStreamWidget(
-                              builder: (context) => GradientText(
-                                currentUserDisplayName,
-                                style: FlutterFlowTheme.of(context)
-                                    .displaySmall
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      fontSize: 24.0,
-                                      letterSpacing: 0.0,
-                                    ),
-                                colors: [
-                                  FlutterFlowTheme.of(context).primary,
-                                  FlutterFlowTheme.of(context).secondary
-                                ],
-                                gradientDirection: GradientDirection.ltr,
-                                gradientType: GradientType.linear,
-                              ).animateOnPageLoad(
-                                  animationsMap['textOnPageLoadAnimation']!),
+                              builder: (context) =>
+                                  GradientText(
+                                    currentUserDisplayName,
+                                    style: FlutterFlowTheme.of(context)
+                                        .displaySmall
+                                        .override(
+                                          fontFamily: 'Garet',
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).primaryText,
+                                          fontSize: 24.0,
+                                          letterSpacing: 0.0,
+                                        ),
+                                    colors: [
+                                      FlutterFlowTheme.of(context).primary,
+                                      FlutterFlowTheme.of(context).secondary,
+                                    ],
+                                    gradientDirection: GradientDirection.ltr,
+                                    gradientType: GradientType.linear,
+                                  ).animateOnPageLoad(
+                                    animationsMap['textOnPageLoadAnimation']!,
+                                  ),
                             ),
                           ],
                         ),
@@ -217,7 +223,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                         gradient: LinearGradient(
                           colors: [
                             FlutterFlowTheme.of(context).gradientPurple,
-                            FlutterFlowTheme.of(context).gradientBase
+                            FlutterFlowTheme.of(context).gradientBase,
                           ],
                           stops: [0.03, 0.97],
                           begin: AlignmentDirectional(-0.34, 1.0),
@@ -248,20 +254,26 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                   width: 115.0,
                                   height: 100.0,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).brightness ==
+                                    color:
+                                        Theme.of(context).brightness ==
                                             Brightness.light
-                                        ? FlutterFlowTheme.of(context)
-                                            .secondaryBackground
-                                        : FlutterFlowTheme.of(context)
-                                            .primaryBackground,
+                                        ? FlutterFlowTheme.of(
+                                            context,
+                                          ).secondaryBackground
+                                        : FlutterFlowTheme.of(
+                                            context,
+                                          ).primaryBackground,
                                     borderRadius: BorderRadius.circular(12.0),
                                     border: Border.all(
-                                      color: Theme.of(context).brightness ==
+                                      color:
+                                          Theme.of(context).brightness ==
                                               Brightness.light
-                                          ? FlutterFlowTheme.of(context)
-                                              .secondaryText
-                                          : FlutterFlowTheme.of(context)
-                                              .primaryBackground,
+                                          ? FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryText
+                                          : FlutterFlowTheme.of(
+                                              context,
+                                            ).primaryBackground,
                                       width: 1.0,
                                     ),
                                   ),
@@ -271,32 +283,41 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                     children: [
                                       Icon(
                                         Icons.wb_sunny_rounded,
-                                        color: Theme.of(context).brightness ==
+                                        color:
+                                            Theme.of(context).brightness ==
                                                 Brightness.light
-                                            ? FlutterFlowTheme.of(context)
-                                                .primaryText
-                                            : FlutterFlowTheme.of(context)
-                                                .secondaryText,
+                                            ? FlutterFlowTheme.of(
+                                                context,
+                                              ).primaryText
+                                            : FlutterFlowTheme.of(
+                                                context,
+                                              ).secondaryText,
                                         size: 16.0,
                                       ),
                                       Padding(
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                            4.0, 0.0, 0.0, 0.0),
+                                          4.0,
+                                          0.0,
+                                          0.0,
+                                          0.0,
+                                        ),
                                         child: Text(
                                           'Light ',
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
                                                 fontFamily: 'Garet',
-                                                color: Theme.of(context)
-                                                            .brightness ==
+                                                color:
+                                                    Theme.of(
+                                                          context,
+                                                        ).brightness ==
                                                         Brightness.light
                                                     ? FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText
+                                                        context,
+                                                      ).primaryText
                                                     : FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryText,
+                                                        context,
+                                                      ).secondaryText,
                                                 letterSpacing: 0.0,
                                               ),
                                         ),
@@ -319,20 +340,26 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                   width: 115.0,
                                   height: 100.0,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).brightness ==
+                                    color:
+                                        Theme.of(context).brightness ==
                                             Brightness.dark
-                                        ? FlutterFlowTheme.of(context)
-                                            .secondaryBackground
-                                        : FlutterFlowTheme.of(context)
-                                            .primaryBackground,
+                                        ? FlutterFlowTheme.of(
+                                            context,
+                                          ).secondaryBackground
+                                        : FlutterFlowTheme.of(
+                                            context,
+                                          ).primaryBackground,
                                     borderRadius: BorderRadius.circular(12.0),
                                     border: Border.all(
-                                      color: Theme.of(context).brightness ==
+                                      color:
+                                          Theme.of(context).brightness ==
                                               Brightness.dark
-                                          ? FlutterFlowTheme.of(context)
-                                              .lineColor
-                                          : FlutterFlowTheme.of(context)
-                                              .primaryBackground,
+                                          ? FlutterFlowTheme.of(
+                                              context,
+                                            ).lineColor
+                                          : FlutterFlowTheme.of(
+                                              context,
+                                            ).primaryBackground,
                                       width: 1.0,
                                     ),
                                   ),
@@ -342,32 +369,41 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                     children: [
                                       Icon(
                                         Icons.nightlight_round,
-                                        color: Theme.of(context).brightness ==
+                                        color:
+                                            Theme.of(context).brightness ==
                                                 Brightness.dark
-                                            ? FlutterFlowTheme.of(context)
-                                                .primaryText
-                                            : FlutterFlowTheme.of(context)
-                                                .secondaryText,
+                                            ? FlutterFlowTheme.of(
+                                                context,
+                                              ).primaryText
+                                            : FlutterFlowTheme.of(
+                                                context,
+                                              ).secondaryText,
                                         size: 16.0,
                                       ),
                                       Padding(
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                            4.0, 0.0, 0.0, 0.0),
+                                          4.0,
+                                          0.0,
+                                          0.0,
+                                          0.0,
+                                        ),
                                         child: Text(
                                           'Dark',
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
                                                 fontFamily: 'Garet',
-                                                color: Theme.of(context)
-                                                            .brightness ==
+                                                color:
+                                                    Theme.of(
+                                                          context,
+                                                        ).brightness ==
                                                         Brightness.dark
                                                     ? FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText
+                                                        context,
+                                                      ).primaryText
                                                     : FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryText,
+                                                        context,
+                                                      ).secondaryText,
                                                 letterSpacing: 0.0,
                                               ),
                                         ),
@@ -390,12 +426,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                           BoxShadow(
                             blurRadius: 2.0,
                             color: Color(0xFF1A1A1A),
-                            offset: Offset(
-                              0.0,
-                              1.0,
-                            ),
+                            offset: Offset(0.0, 1.0),
                             spreadRadius: 0.0,
-                          )
+                          ),
                         ],
                         borderRadius: BorderRadius.circular(12.0),
                         border: Border.all(
@@ -405,7 +438,11 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                       ),
                       child: Padding(
                         padding: EdgeInsetsDirectional.fromSTEB(
-                            12.0, 12.0, 12.0, 0.0),
+                          12.0,
+                          12.0,
+                          12.0,
+                          0.0,
+                        ),
                         child: Column(
                           mainAxisSize: MainAxisSize.max,
                           children: [
@@ -419,19 +456,20 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                   fillColor: Color(0xFF26215C),
                                   icon: Icon(
                                     Icons.archive_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                     size: 15.0,
                                   ),
                                   onPressed: () async {
-                                    context
-                                        .pushNamed(ArchiveHomeWidget.routeName);
+                                    context.pushNamed(
+                                      ArchiveHomeWidget.routeName,
+                                    );
                                   },
                                 ),
                                 Text(
                                   'danZING Archive',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
+                                  style: FlutterFlowTheme.of(context).bodyMedium
                                       .override(
                                         fontFamily: 'Garet',
                                         fontSize: 16.0,
@@ -442,7 +480,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                               ],
                             ),
                             if (valueOrDefault<bool>(
-                                    currentUserDocument?.dzf, false) !=
+                                  currentUserDocument?.dzf,
+                                  false,
+                                ) !=
                                 true)
                               AuthUserStreamWidget(
                                 builder: (context) => Row(
@@ -453,46 +493,58 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                     Builder(
                                       builder: (context) =>
                                           FlutterFlowIconButton(
-                                        borderRadius: 8.0,
-                                        buttonSize: 30.0,
-                                        fillColor: FlutterFlowTheme.of(context)
-                                            .secondary,
-                                        icon: Icon(
-                                          Icons.star_purple500,
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryBackground,
-                                          size: 15.0,
-                                        ),
-                                        onPressed: () async {
-                                          await showDialog(
-                                            context: context,
-                                            builder: (dialogContext) {
-                                              return Dialog(
-                                                elevation: 0,
-                                                insetPadding: EdgeInsets.zero,
-                                                backgroundColor:
-                                                    Colors.transparent,
-                                                alignment: AlignmentDirectional(
-                                                        0.0, 0.0)
-                                                    .resolve(Directionality.of(
-                                                        context)),
-                                                child: GetDZFbadgeWidget(),
+                                            borderRadius: 8.0,
+                                            buttonSize: 30.0,
+                                            fillColor: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondary,
+                                            icon: Icon(
+                                              Icons.star_purple500,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).secondaryBackground,
+                                              size: 15.0,
+                                            ),
+                                            onPressed: () async {
+                                              await showDialog(
+                                                context: context,
+                                                builder: (dialogContext) {
+                                                  return Dialog(
+                                                    elevation: 0,
+                                                    insetPadding:
+                                                        EdgeInsets.zero,
+                                                    backgroundColor:
+                                                        Colors.transparent,
+                                                    alignment:
+                                                        AlignmentDirectional(
+                                                          0.0,
+                                                          0.0,
+                                                        ).resolve(
+                                                          Directionality.of(
+                                                            context,
+                                                          ),
+                                                        ),
+                                                    child: GetDZFbadgeWidget(),
+                                                  );
+                                                },
                                               );
                                             },
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    Text(
-                                      'Get a danZING Feature',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            fontFamily: 'Garet',
-                                            fontSize: 16.0,
-                                            letterSpacing: 0.0,
-                                            fontWeight: FontWeight.w500,
                                           ),
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        'Get a danZING Feature',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              fontFamily: 'Garet',
+                                              fontSize: 16.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -507,25 +559,31 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                   fillColor: FlutterFlowTheme.of(context).cTAs,
                                   icon: Icon(
                                     Icons.privacy_tip_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                     size: 15.0,
                                   ),
                                   onPressed: () async {
                                     await launchURL(
-                                        'https://www.growithdancevibes.com/privacy-policy');
+                                      'https://www.growithdancevibes.com/privacy-policy',
+                                    );
                                   },
                                 ),
-                                Text(
-                                  'danZING Privacy Policy',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        fontFamily: 'Garet',
-                                        fontSize: 16.0,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                Expanded(
+                                  child: Text(
+                                    'danZING Privacy Policy',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          fontFamily: 'Garet',
+                                          fontSize: 16.0,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                  ),
                                 ),
                               ],
                             ),
@@ -539,34 +597,46 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                   fillColor: FlutterFlowTheme.of(context).error,
                                   icon: Icon(
                                     Icons.support_agent_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                     size: 15.0,
                                   ),
                                   onPressed: () async {
                                     await launchURL(
-                                        'https://www.growithdancevibes.com/privacy-policy');
+                                      'https://www.growithdancevibes.com/privacy-policy',
+                                    );
                                   },
                                 ),
-                                Text(
-                                  'Contact danZING Support',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        fontFamily: 'Garet',
-                                        fontSize: 16.0,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                Expanded(
+                                  child: Text(
+                                    'Contact danZING Support',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          fontFamily: 'Garet',
+                                          fontSize: 16.0,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                  ),
                                 ),
                               ],
                             ),
                             if (valueOrDefault<bool>(
-                                    currentUserDocument?.dzo, false) ||
+                                  currentUserDocument?.dzo,
+                                  false,
+                                ) ||
                                 valueOrDefault<bool>(
-                                    currentUserDocument?.dzf, false) ||
+                                  currentUserDocument?.dzf,
+                                  false,
+                                ) ||
                                 valueOrDefault<bool>(
-                                    currentUserDocument?.tdc, false))
+                                  currentUserDocument?.tdc,
+                                  false,
+                                ))
                               AuthUserStreamWidget(
                                 builder: (context) => Row(
                                   mainAxisSize: MainAxisSize.max,
@@ -574,114 +644,135 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                       MainAxisAlignment.spaceAround,
                                   children: [
                                     if (valueOrDefault<bool>(
-                                        currentUserDocument?.dzo, false))
+                                      currentUserDocument?.dzo,
+                                      false,
+                                    ))
                                       Builder(
                                         builder: (context) =>
                                             FlutterFlowIconButton(
-                                          borderRadius: 8.0,
-                                          buttonSize: 35.0,
-                                          fillColor: Color(0xFF064C82),
-                                          icon: Icon(
-                                            Icons.auto_awesome_outlined,
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                            size: 17.0,
-                                          ),
-                                          onPressed: () async {
-                                            await showDialog(
-                                              context: context,
-                                              builder: (dialogContext) {
-                                                return Dialog(
-                                                  elevation: 0,
-                                                  insetPadding: EdgeInsets.zero,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                              0.0, 0.0)
-                                                          .resolve(
-                                                              Directionality.of(
-                                                                  context)),
-                                                  child: DzoWidget(),
+                                              borderRadius: 8.0,
+                                              buttonSize: 35.0,
+                                              fillColor: Color(0xFF064C82),
+                                              icon: Icon(
+                                                Icons.auto_awesome_outlined,
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).secondaryBackground,
+                                                size: 17.0,
+                                              ),
+                                              onPressed: () async {
+                                                await showDialog(
+                                                  context: context,
+                                                  builder: (dialogContext) {
+                                                    return Dialog(
+                                                      elevation: 0,
+                                                      insetPadding:
+                                                          EdgeInsets.zero,
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                            0.0,
+                                                            0.0,
+                                                          ).resolve(
+                                                            Directionality.of(
+                                                              context,
+                                                            ),
+                                                          ),
+                                                      child: DzoWidget(),
+                                                    );
+                                                  },
                                                 );
                                               },
-                                            );
-                                          },
-                                        ),
+                                            ),
                                       ),
                                     if (valueOrDefault<bool>(
-                                        currentUserDocument?.dzf, false))
+                                      currentUserDocument?.dzf,
+                                      false,
+                                    ))
                                       Builder(
                                         builder: (context) =>
                                             FlutterFlowIconButton(
-                                          borderRadius: 8.0,
-                                          buttonSize: 35.0,
-                                          fillColor: Color(0xFFFF0095),
-                                          icon: Icon(
-                                            Icons.auto_awesome_outlined,
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                            size: 17.0,
-                                          ),
-                                          onPressed: () async {
-                                            await showDialog(
-                                              context: context,
-                                              builder: (dialogContext) {
-                                                return Dialog(
-                                                  elevation: 0,
-                                                  insetPadding: EdgeInsets.zero,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                              0.0, 0.0)
-                                                          .resolve(
-                                                              Directionality.of(
-                                                                  context)),
-                                                  child: DzfWidget(),
+                                              borderRadius: 8.0,
+                                              buttonSize: 35.0,
+                                              fillColor: Color(0xFFFF0095),
+                                              icon: Icon(
+                                                Icons.auto_awesome_outlined,
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).secondaryBackground,
+                                                size: 17.0,
+                                              ),
+                                              onPressed: () async {
+                                                await showDialog(
+                                                  context: context,
+                                                  builder: (dialogContext) {
+                                                    return Dialog(
+                                                      elevation: 0,
+                                                      insetPadding:
+                                                          EdgeInsets.zero,
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                            0.0,
+                                                            0.0,
+                                                          ).resolve(
+                                                            Directionality.of(
+                                                              context,
+                                                            ),
+                                                          ),
+                                                      child: DzfWidget(),
+                                                    );
+                                                  },
                                                 );
                                               },
-                                            );
-                                          },
-                                        ),
+                                            ),
                                       ),
                                     if (valueOrDefault<bool>(
-                                        currentUserDocument?.tdc, false))
+                                      currentUserDocument?.tdc,
+                                      false,
+                                    ))
                                       Builder(
                                         builder: (context) =>
                                             FlutterFlowIconButton(
-                                          borderRadius: 8.0,
-                                          buttonSize: 35.0,
-                                          fillColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .badge,
-                                          icon: Icon(
-                                            Icons.auto_awesome_outlined,
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                            size: 17.0,
-                                          ),
-                                          onPressed: () async {
-                                            await showDialog(
-                                              context: context,
-                                              builder: (dialogContext) {
-                                                return Dialog(
-                                                  elevation: 0,
-                                                  insetPadding: EdgeInsets.zero,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                              0.0, 0.0)
-                                                          .resolve(
-                                                              Directionality.of(
-                                                                  context)),
-                                                  child: TdcWidget(),
+                                              borderRadius: 8.0,
+                                              buttonSize: 35.0,
+                                              fillColor: FlutterFlowTheme.of(
+                                                context,
+                                              ).badge,
+                                              icon: Icon(
+                                                Icons.auto_awesome_outlined,
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).secondaryBackground,
+                                                size: 17.0,
+                                              ),
+                                              onPressed: () async {
+                                                await showDialog(
+                                                  context: context,
+                                                  builder: (dialogContext) {
+                                                    return Dialog(
+                                                      elevation: 0,
+                                                      insetPadding:
+                                                          EdgeInsets.zero,
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                            0.0,
+                                                            0.0,
+                                                          ).resolve(
+                                                            Directionality.of(
+                                                              context,
+                                                            ),
+                                                          ),
+                                                      child: TdcWidget(),
+                                                    );
+                                                  },
                                                 );
                                               },
-                                            );
-                                          },
-                                        ),
+                                            ),
                                       ),
                                   ],
                                 ),
@@ -700,23 +791,22 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                               width: MediaQuery.sizeOf(context).width * 3.25,
                               height: 300.0,
                               decoration: BoxDecoration(
-                                color: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
+                                color: FlutterFlowTheme.of(
+                                  context,
+                                ).secondaryBackground,
                                 boxShadow: [
                                   BoxShadow(
                                     blurRadius: 2.0,
                                     color: Color(0xFF1A1A1A),
-                                    offset: Offset(
-                                      0.0,
-                                      1.0,
-                                    ),
+                                    offset: Offset(0.0, 1.0),
                                     spreadRadius: 0.0,
-                                  )
+                                  ),
                                 ],
                                 borderRadius: BorderRadius.circular(12.0),
                                 border: Border.all(
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
+                                  color: FlutterFlowTheme.of(
+                                    context,
+                                  ).primaryText,
                                   width: 3.0,
                                 ),
                               ),
@@ -730,11 +820,16 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                     children: [
                                       Padding(
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                            0.0, 0.0, 13.0, 0.0),
+                                          0.0,
+                                          0.0,
+                                          13.0,
+                                          0.0,
+                                        ),
                                         child: Icon(
                                           Icons.people_alt,
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondary,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).secondary,
                                           size: 24.0,
                                         ),
                                       ),
@@ -744,9 +839,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             .bodyLarge
                                             .override(
                                               fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondary,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).secondary,
                                               fontSize: 20.0,
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w600,
@@ -754,8 +849,10 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                       ),
                                       Expanded(
                                         child: Align(
-                                          alignment:
-                                              AlignmentDirectional(1.0, 0.0),
+                                          alignment: AlignmentDirectional(
+                                            1.0,
+                                            0.0,
+                                          ),
                                           child: InkWell(
                                             splashColor: Colors.transparent,
                                             focusColor: Colors.transparent,
@@ -768,9 +865,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             },
                                             child: Icon(
                                               Icons.keyboard_arrow_down_rounded,
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).primaryText,
                                               size: 40.0,
                                             ),
                                           ),
@@ -804,7 +901,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             );
                                           }
                                           List<UsersRecord>
-                                              listViewUsersRecordList =
+                                          listViewUsersRecordList =
                                               snapshot.data!;
 
                                           return ListView.separated(
@@ -815,11 +912,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                 listViewUsersRecordList.length,
                                             separatorBuilder: (_, __) =>
                                                 SizedBox(height: 16.0),
-                                            itemBuilder:
-                                                (context, listViewIndex) {
+                                            itemBuilder: (context, listViewIndex) {
                                               final listViewUsersRecord =
-                                                  listViewUsersRecordList[
-                                                      listViewIndex];
+                                                  listViewUsersRecordList[listViewIndex];
                                               return Row(
                                                 mainAxisSize: MainAxisSize.max,
                                                 mainAxisAlignment:
@@ -832,51 +927,53 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                     decoration: BoxDecoration(
                                                       borderRadius:
                                                           BorderRadius.circular(
-                                                              12.0),
+                                                            12.0,
+                                                          ),
                                                       border: Border.all(
-                                                        color: valueOrDefault<
-                                                            Color>(
+                                                        color: valueOrDefault<Color>(
                                                           () {
                                                             if (listViewUsersRecord
                                                                     .userRole ==
                                                                 'parent') {
-                                                              return FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .parentChip;
+                                                              return FlutterFlowTheme.of(
+                                                                context,
+                                                              ).parentChip;
                                                             } else if (listViewUsersRecord
                                                                     .userRole ==
                                                                 'teacher') {
-                                                              return FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .teacherChip;
+                                                              return FlutterFlowTheme.of(
+                                                                context,
+                                                              ).teacherChip;
                                                             } else if (listViewUsersRecord
                                                                 .isAdmin) {
-                                                              return FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .adminChip;
+                                                              return FlutterFlowTheme.of(
+                                                                context,
+                                                              ).adminChip;
                                                             } else {
-                                                              return FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .dancerIndepChip;
+                                                              return FlutterFlowTheme.of(
+                                                                context,
+                                                              ).dancerIndepChip;
                                                             }
                                                           }(),
                                                           FlutterFlowTheme.of(
-                                                                  context)
-                                                              .dancerIndepChip,
+                                                            context,
+                                                          ).dancerIndepChip,
                                                         ),
                                                       ),
                                                     ),
                                                     child: Align(
                                                       alignment:
                                                           AlignmentDirectional(
-                                                              0.0, 0.0),
+                                                            0.0,
+                                                            0.0,
+                                                          ),
                                                       child: Text(
                                                         listViewUsersRecord
                                                             .displayName,
                                                         style:
                                                             FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
+                                                                  context,
+                                                                ).bodyMedium
                                                                 .override(
                                                                   fontFamily:
                                                                       'Garet',
@@ -887,8 +984,7 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                     ),
                                                   ),
                                                   Builder(
-                                                    builder: (context) =>
-                                                        InkWell(
+                                                    builder: (context) => InkWell(
                                                       splashColor:
                                                           Colors.transparent,
                                                       focusColor:
@@ -900,39 +996,45 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                       onLongPress: () async {
                                                         var confirmDialogResponse =
                                                             await showDialog<
-                                                                    bool>(
-                                                                  context:
-                                                                      context,
-                                                                  builder:
-                                                                      (alertDialogContext) {
+                                                              bool
+                                                            >(
+                                                              context: context,
+                                                              builder:
+                                                                  (
+                                                                    alertDialogContext,
+                                                                  ) {
                                                                     return AlertDialog(
                                                                       content: Text(
-                                                                          'Do you want to change ${listViewUsersRecord.displayName}\'s team role?'),
+                                                                        'Do you want to change ${listViewUsersRecord.displayName}\'s team role?',
+                                                                      ),
                                                                       actions: [
                                                                         TextButton(
                                                                           onPressed: () => Navigator.pop(
-                                                                              alertDialogContext,
-                                                                              false),
-                                                                          child:
-                                                                              Text('No'),
+                                                                            alertDialogContext,
+                                                                            false,
+                                                                          ),
+                                                                          child: Text(
+                                                                            'No',
+                                                                          ),
                                                                         ),
                                                                         TextButton(
                                                                           onPressed: () => Navigator.pop(
-                                                                              alertDialogContext,
-                                                                              true),
-                                                                          child:
-                                                                              Text('Yes'),
+                                                                            alertDialogContext,
+                                                                            true,
+                                                                          ),
+                                                                          child: Text(
+                                                                            'Yes',
+                                                                          ),
                                                                         ),
                                                                       ],
                                                                     );
                                                                   },
-                                                                ) ??
-                                                                false;
+                                                            ) ??
+                                                            false;
                                                         if (confirmDialogResponse) {
                                                           await showDialog(
                                                             context: context,
-                                                            builder:
-                                                                (dialogContext) {
+                                                            builder: (dialogContext) {
                                                               return Dialog(
                                                                 elevation: 0,
                                                                 insetPadding:
@@ -941,14 +1043,16 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                                 backgroundColor:
                                                                     Colors
                                                                         .transparent,
-                                                                alignment: AlignmentDirectional(
-                                                                        0.0,
-                                                                        0.0)
-                                                                    .resolve(
-                                                                        Directionality.of(
-                                                                            context)),
-                                                                child:
-                                                                    UserRoleWidget(
+                                                                alignment:
+                                                                    AlignmentDirectional(
+                                                                      0.0,
+                                                                      0.0,
+                                                                    ).resolve(
+                                                                      Directionality.of(
+                                                                        context,
+                                                                      ),
+                                                                    ),
+                                                                child: UserRoleWidget(
                                                                   userRole:
                                                                       listViewUsersRecord
                                                                           .userRole,
@@ -961,25 +1065,25 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                           );
                                                         } else {
                                                           ScaffoldMessenger.of(
-                                                                  context)
-                                                              .showSnackBar(
+                                                            context,
+                                                          ).showSnackBar(
                                                             SnackBar(
                                                               content: Text(
                                                                 'This action has been canceled.',
-                                                                style:
-                                                                    TextStyle(
+                                                                style: TextStyle(
                                                                   color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .secondaryBackground,
+                                                                    context,
+                                                                  ).secondaryBackground,
                                                                 ),
                                                               ),
                                                               duration: Duration(
-                                                                  milliseconds:
-                                                                      4000),
+                                                                milliseconds:
+                                                                    4000,
+                                                              ),
                                                               backgroundColor:
-                                                                  FlutterFlowTheme
-                                                                          .of(context)
-                                                                      .success,
+                                                                  FlutterFlowTheme.of(
+                                                                    context,
+                                                                  ).success,
                                                             ),
                                                           );
                                                         }
@@ -987,50 +1091,49 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                       child: Container(
                                                         width: 80.0,
                                                         height: 25.0,
-                                                        decoration:
-                                                            BoxDecoration(
+                                                        decoration: BoxDecoration(
                                                           borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      12.0),
+                                                              BorderRadius.circular(
+                                                                12.0,
+                                                              ),
                                                           border: Border.all(
-                                                            color:
-                                                                valueOrDefault<
-                                                                    Color>(
+                                                            color: valueOrDefault<Color>(
                                                               () {
                                                                 if (listViewUsersRecord
                                                                         .userRole ==
                                                                     'parent') {
                                                                   return FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .parentChip;
+                                                                    context,
+                                                                  ).parentChip;
                                                                 } else if (listViewUsersRecord
                                                                         .userRole ==
                                                                     'teacher') {
                                                                   return FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .teacherChip;
+                                                                    context,
+                                                                  ).teacherChip;
                                                                 } else if (listViewUsersRecord
                                                                     .isAdmin) {
                                                                   return FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .adminChip;
+                                                                    context,
+                                                                  ).adminChip;
                                                                 } else {
                                                                   return FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .dancerIndepChip;
+                                                                    context,
+                                                                  ).dancerIndepChip;
                                                                 }
                                                               }(),
                                                               FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .dancerIndepChip,
+                                                                context,
+                                                              ).dancerIndepChip,
                                                             ),
                                                           ),
                                                         ),
                                                         child: Align(
                                                           alignment:
                                                               AlignmentDirectional(
-                                                                  0.0, 0.0),
+                                                                0.0,
+                                                                0.0,
+                                                              ),
                                                           child: Text(
                                                             listViewUsersRecord
                                                                             .userRole !=
@@ -1039,12 +1142,12 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                                             .userRole !=
                                                                         ''
                                                                 ? listViewUsersRecord
-                                                                    .userRole
+                                                                      .userRole
                                                                 : 'admin',
-                                                            style: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .bodyMedium
-                                                                .override(
+                                                            style:
+                                                                FlutterFlowTheme.of(
+                                                                  context,
+                                                                ).bodyMedium.override(
                                                                   fontFamily:
                                                                       'Garet',
                                                                   letterSpacing:
@@ -1061,22 +1164,25 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                   ClipRRect(
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                            12.0),
+                                                          12.0,
+                                                        ),
                                                     child: Image.network(
                                                       listViewUsersRecord
                                                           .photoUrl,
                                                       width: 40.0,
                                                       height: 40.0,
                                                       fit: BoxFit.cover,
-                                                      errorBuilder: (context,
-                                                              error,
-                                                              stackTrace) =>
-                                                          Image.asset(
-                                                        'assets/images/error_image.png',
-                                                        width: 40.0,
-                                                        height: 40.0,
-                                                        fit: BoxFit.cover,
-                                                      ),
+                                                      errorBuilder:
+                                                          (
+                                                            context,
+                                                            error,
+                                                            stackTrace,
+                                                          ) => Image.asset(
+                                                            'assets/images/error_image.png',
+                                                            width: 40.0,
+                                                            height: 40.0,
+                                                            fit: BoxFit.cover,
+                                                          ),
                                                     ),
                                                   ),
                                                 ],
@@ -1089,27 +1195,33 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                   ),
                                   Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
-                                        12.0, 0.0, 12.0, 0.0),
+                                      12.0,
+                                      0.0,
+                                      12.0,
+                                      0.0,
+                                    ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.max,
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         FlutterFlowIconButton(
-                                          borderColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .tertiary,
+                                          borderColor: FlutterFlowTheme.of(
+                                            context,
+                                          ).tertiary,
                                           borderRadius: 8.0,
                                           buttonSize: 30.0,
                                           icon: Icon(
                                             Icons.add_rounded,
-                                            color: FlutterFlowTheme.of(context)
-                                                .tertiary,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).tertiary,
                                             size: 15.0,
                                           ),
                                           onPressed: () async {
                                             context.pushNamed(
-                                                AddTeamMembersPage2Widget
-                                                    .routeName);
+                                              AddTeamMembersPage2Widget
+                                                  .routeName,
+                                            );
                                           },
                                         ),
                                       ],
@@ -1122,26 +1234,26 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                         ),
                       ),
                     Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 1.0),
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0,
+                      ),
                       child: Container(
                         width: 330.0,
-                        constraints: BoxConstraints(
-                          minHeight: 70.0,
-                        ),
+                        constraints: BoxConstraints(minHeight: 70.0),
                         decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
+                          color: FlutterFlowTheme.of(
+                            context,
+                          ).secondaryBackground,
                           boxShadow: [
                             BoxShadow(
                               blurRadius: 2.0,
                               color: Color(0xFF1A1A1A),
-                              offset: Offset(
-                                0.0,
-                                1.0,
-                              ),
+                              offset: Offset(0.0, 1.0),
                               spreadRadius: 0.0,
-                            )
+                            ),
                           ],
                           borderRadius: BorderRadius.circular(12.0),
                           shape: BoxShape.rectangle,
@@ -1156,7 +1268,11 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                           children: [
                             Padding(
                               padding: EdgeInsetsDirectional.fromSTEB(
-                                  16.0, 16.0, 16.0, 0.0),
+                                16.0,
+                                16.0,
+                                16.0,
+                                0.0,
+                              ),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -1168,32 +1284,43 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                     children: [
                                       Padding(
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                            0.0, 0.0, 13.0, 0.0),
+                                          0.0,
+                                          0.0,
+                                          13.0,
+                                          0.0,
+                                        ),
                                         child: Icon(
                                           Icons.password_rounded,
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondary,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).secondary,
                                           size: 24.0,
                                         ),
                                       ),
-                                      Text(
-                                        'Change Password',
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyLarge
-                                            .override(
-                                              fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondary,
-                                              fontSize: 20.0,
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.w600,
-                                            ),
+                                      Expanded(
+                                        child: Text(
+                                          'Change Password',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyLarge
+                                              .override(
+                                                fontFamily: 'Garet',
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).secondary,
+                                                fontSize: 20.0,
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                        ),
                                       ),
                                       Expanded(
                                         child: Align(
-                                          alignment:
-                                              AlignmentDirectional(1.0, 0.0),
+                                          alignment: AlignmentDirectional(
+                                            1.0,
+                                            0.0,
+                                          ),
                                           child: InkWell(
                                             splashColor: Colors.transparent,
                                             focusColor: Colors.transparent,
@@ -1206,9 +1333,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             },
                                             child: Icon(
                                               Icons.keyboard_arrow_down_rounded,
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).primaryText,
                                               size: 40.0,
                                             ),
                                           ),
@@ -1225,7 +1352,11 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                 autovalidateMode: AutovalidateMode.disabled,
                                 child: Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(
-                                      30.0, 10.0, 30.0, 10.0),
+                                    30.0,
+                                    10.0,
+                                    30.0,
+                                    10.0,
+                                  ),
                                   child: Column(
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
@@ -1238,34 +1369,35 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                               _model.currentPasswordFocusNode,
                                           autofocus: true,
                                           autofillHints: [
-                                            AutofillHints.password
+                                            AutofillHints.password,
                                           ],
                                           obscureText:
                                               !_model.currentPasswordVisibility,
                                           decoration: InputDecoration(
                                             labelText: 'Current password',
-                                            labelStyle: FlutterFlowTheme.of(
-                                                    context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts
-                                                      .plusJakartaSans(
-                                                    fontWeight: FontWeight.w500,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
+                                            labelStyle:
+                                                FlutterFlowTheme.of(
+                                                  context,
+                                                ).labelMedium.override(
+                                                  font:
+                                                      GoogleFonts.plusJakartaSans(
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                  context,
+                                                                )
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
                                                   color: Color(0xFF57636C),
                                                   fontSize: 14.0,
                                                   letterSpacing: 0.0,
                                                   fontWeight: FontWeight.w500,
                                                   fontStyle:
                                                       FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
+                                                        context,
+                                                      ).labelMedium.fontStyle,
                                                 ),
                                             enabledBorder: OutlineInputBorder(
                                               borderSide: BorderSide(
@@ -1277,9 +1409,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             ),
                                             focusedBorder: OutlineInputBorder(
                                               borderSide: BorderSide(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primary,
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).primary,
                                                 width: 2.0,
                                               ),
                                               borderRadius:
@@ -1295,29 +1427,35 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             ),
                                             focusedErrorBorder:
                                                 OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                color: Color(0xFFFF5963),
-                                                width: 2.0,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(12.0),
-                                            ),
+                                                  borderSide: BorderSide(
+                                                    color: Color(0xFFFF5963),
+                                                    width: 2.0,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        12.0,
+                                                      ),
+                                                ),
                                             filled: true,
-                                            fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+                                            fillColor: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
                                             suffixIcon: InkWell(
                                               onTap: () async {
-                                                safeSetState(() => _model
-                                                        .currentPasswordVisibility =
-                                                    !_model
-                                                        .currentPasswordVisibility);
+                                                safeSetState(
+                                                  () => _model.currentPasswordVisibility =
+                                                      !_model
+                                                          .currentPasswordVisibility,
+                                                );
                                               },
                                               focusNode: FocusNode(
-                                                  skipTraversal: true),
+                                                skipTraversal: true,
+                                              ),
                                               child: Icon(
                                                 _model.currentPasswordVisibility
                                                     ? Icons.visibility_outlined
                                                     : Icons
-                                                        .visibility_off_outlined,
+                                                          .visibility_off_outlined,
                                                 color: Color(0xFF57636C),
                                                 size: 24.0,
                                               ),
@@ -1346,34 +1484,35 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                               _model.newPasswordFocusNode,
                                           autofocus: true,
                                           autofillHints: [
-                                            AutofillHints.password
+                                            AutofillHints.password,
                                           ],
                                           obscureText:
                                               !_model.newPasswordVisibility,
                                           decoration: InputDecoration(
                                             labelText: 'New Password',
-                                            labelStyle: FlutterFlowTheme.of(
-                                                    context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts
-                                                      .plusJakartaSans(
-                                                    fontWeight: FontWeight.w500,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
+                                            labelStyle:
+                                                FlutterFlowTheme.of(
+                                                  context,
+                                                ).labelMedium.override(
+                                                  font:
+                                                      GoogleFonts.plusJakartaSans(
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                  context,
+                                                                )
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
                                                   color: Color(0xFF57636C),
                                                   fontSize: 14.0,
                                                   letterSpacing: 0.0,
                                                   fontWeight: FontWeight.w500,
                                                   fontStyle:
                                                       FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
+                                                        context,
+                                                      ).labelMedium.fontStyle,
                                                 ),
                                             enabledBorder: OutlineInputBorder(
                                               borderSide: BorderSide(
@@ -1385,9 +1524,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             ),
                                             focusedBorder: OutlineInputBorder(
                                               borderSide: BorderSide(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primary,
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).primary,
                                                 width: 2.0,
                                               ),
                                               borderRadius:
@@ -1403,29 +1542,35 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             ),
                                             focusedErrorBorder:
                                                 OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                color: Color(0xFFFF5963),
-                                                width: 2.0,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(12.0),
-                                            ),
+                                                  borderSide: BorderSide(
+                                                    color: Color(0xFFFF5963),
+                                                    width: 2.0,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        12.0,
+                                                      ),
+                                                ),
                                             filled: true,
-                                            fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+                                            fillColor: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
                                             suffixIcon: InkWell(
                                               onTap: () async {
-                                                safeSetState(() => _model
-                                                        .newPasswordVisibility =
-                                                    !_model
-                                                        .newPasswordVisibility);
+                                                safeSetState(
+                                                  () => _model.newPasswordVisibility =
+                                                      !_model
+                                                          .newPasswordVisibility,
+                                                );
                                               },
                                               focusNode: FocusNode(
-                                                  skipTraversal: true),
+                                                skipTraversal: true,
+                                              ),
                                               child: Icon(
                                                 _model.newPasswordVisibility
                                                     ? Icons.visibility_outlined
                                                     : Icons
-                                                        .visibility_off_outlined,
+                                                          .visibility_off_outlined,
                                                 color: Color(0xFF57636C),
                                                 size: 24.0,
                                               ),
@@ -1452,67 +1597,75 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Align(
-                                            alignment:
-                                                AlignmentDirectional(0.0, 0.0),
+                                            alignment: AlignmentDirectional(
+                                              0.0,
+                                              0.0,
+                                            ),
                                             child: Container(
                                               decoration: BoxDecoration(
                                                 boxShadow: [
                                                   BoxShadow(
                                                     blurRadius: 8.0,
                                                     color: Color(0xFF3B1245),
-                                                    offset: Offset(
-                                                      0.0,
-                                                      4.0,
-                                                    ),
+                                                    offset: Offset(0.0, 4.0),
                                                     spreadRadius: 0.0,
-                                                  )
+                                                  ),
                                                 ],
                                               ),
                                               child: FFButtonWidget(
                                                 onPressed: () async {
                                                   context.pushNamed(
-                                                      PasswordResetWidget
-                                                          .routeName);
+                                                    PasswordResetWidget
+                                                        .routeName,
+                                                  );
                                                 },
                                                 text: 'Forgot?',
                                                 options: FFButtonOptions(
                                                   width: 130.0,
                                                   height: 30.0,
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          32.0, 0.0, 32.0, 0.0),
+                                                  padding:
+                                                      EdgeInsetsDirectional.fromSTEB(
+                                                        32.0,
+                                                        0.0,
+                                                        32.0,
+                                                        0.0,
+                                                      ),
                                                   iconPadding:
-                                                      EdgeInsetsDirectional
-                                                          .fromSTEB(0.0, 0.0,
-                                                              0.0, 0.0),
+                                                      EdgeInsetsDirectional.fromSTEB(
+                                                        0.0,
+                                                        0.0,
+                                                        0.0,
+                                                        0.0,
+                                                      ),
                                                   color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .tertiary,
+                                                    context,
+                                                  ).tertiary,
                                                   textStyle:
                                                       FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily: 'Garet',
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .primaryBackground,
-                                                            fontSize: 14.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                          ),
+                                                        context,
+                                                      ).bodyMedium.override(
+                                                        fontFamily: 'Garet',
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                              context,
+                                                            ).primaryBackground,
+                                                        fontSize: 14.0,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
                                                   elevation: 0.0,
                                                   borderSide: BorderSide(
                                                     width: 2.0,
                                                   ),
                                                   borderRadius:
                                                       BorderRadius.circular(
-                                                          12.0),
+                                                        12.0,
+                                                      ),
                                                   hoverColor:
                                                       FlutterFlowTheme.of(
-                                                              context)
-                                                          .secondaryText,
+                                                        context,
+                                                      ).secondaryText,
                                                 ),
                                               ),
                                             ),
@@ -1523,29 +1676,28 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                 BoxShadow(
                                                   blurRadius: 8.0,
                                                   color: Color(0xFF0B005A),
-                                                  offset: Offset(
-                                                    0.0,
-                                                    4.0,
-                                                  ),
+                                                  offset: Offset(0.0, 4.0),
                                                   spreadRadius: 0.0,
-                                                )
+                                                ),
                                               ],
                                             ),
                                             child: FFButtonWidget(
                                               onPressed: () async {
                                                 _model.form1 = true;
-                                                if (_model.formKey2
+                                                if (_model
+                                                            .formKey2
                                                             .currentState ==
                                                         null ||
                                                     !_model
-                                                        .formKey2.currentState!
+                                                        .formKey2
+                                                        .currentState!
                                                         .validate()) {
-                                                  safeSetState(() =>
-                                                      _model.form1 = false);
+                                                  safeSetState(
+                                                    () => _model.form1 = false,
+                                                  );
                                                   return;
                                                 }
-                                                await authManager
-                                                    .updatePassword(
+                                                await authManager.updatePassword(
                                                   newPassword: _model
                                                       .newPasswordTextController
                                                       .text,
@@ -1555,24 +1707,26 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
 
                                                 _model.passwordOpen = false;
                                                 safeSetState(() {});
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
+                                                ScaffoldMessenger.of(
+                                                  context,
+                                                ).showSnackBar(
                                                   SnackBar(
                                                     content: Text(
                                                       'Password updated successfully!',
                                                       style: GoogleFonts.roboto(
                                                         color:
                                                             FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primaryText,
+                                                              context,
+                                                            ).primaryText,
                                                       ),
                                                     ),
                                                     duration: Duration(
-                                                        milliseconds: 4000),
+                                                      milliseconds: 4000,
+                                                    ),
                                                     backgroundColor:
                                                         FlutterFlowTheme.of(
-                                                                context)
-                                                            .secondary,
+                                                          context,
+                                                        ).secondary,
                                                   ),
                                                 );
 
@@ -1582,25 +1736,32 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                               options: FFButtonOptions(
                                                 width: 90.0,
                                                 height: 30.0,
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
-                                                        16.0, 0.0, 16.0, 0.0),
+                                                padding:
+                                                    EdgeInsetsDirectional.fromSTEB(
+                                                      16.0,
+                                                      0.0,
+                                                      16.0,
+                                                      0.0,
+                                                    ),
                                                 iconPadding:
-                                                    EdgeInsetsDirectional
-                                                        .fromSTEB(
-                                                            0.0, 0.0, 0.0, 0.0),
+                                                    EdgeInsetsDirectional.fromSTEB(
+                                                      0.0,
+                                                      0.0,
+                                                      0.0,
+                                                      0.0,
+                                                    ),
                                                 color: Color(0xFF1800AD),
                                                 textStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .override(
-                                                          fontFamily: 'Garet',
-                                                          color: Colors.white,
-                                                          fontSize: 14.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                        ),
+                                                    FlutterFlowTheme.of(
+                                                      context,
+                                                    ).titleSmall.override(
+                                                      fontFamily: 'Garet',
+                                                      color: Colors.white,
+                                                      fontSize: 14.0,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
                                                 elevation: 0.0,
                                                 borderRadius:
                                                     BorderRadius.circular(12.0),
@@ -1618,26 +1779,26 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                       ),
                     ),
                     Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 1.0),
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0,
+                      ),
                       child: Container(
                         width: 330.0,
-                        constraints: BoxConstraints(
-                          minHeight: 70.0,
-                        ),
+                        constraints: BoxConstraints(minHeight: 70.0),
                         decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
+                          color: FlutterFlowTheme.of(
+                            context,
+                          ).secondaryBackground,
                           boxShadow: [
                             BoxShadow(
                               blurRadius: 2.0,
                               color: Color(0xFF1A1A1A),
-                              offset: Offset(
-                                0.0,
-                                1.0,
-                              ),
+                              offset: Offset(0.0, 1.0),
                               spreadRadius: 0.0,
-                            )
+                            ),
                           ],
                           borderRadius: BorderRadius.circular(12.0),
                           shape: BoxShape.rectangle,
@@ -1652,7 +1813,11 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                           children: [
                             Padding(
                               padding: EdgeInsetsDirectional.fromSTEB(
-                                  16.0, 16.0, 16.0, 0.0),
+                                16.0,
+                                16.0,
+                                16.0,
+                                0.0,
+                              ),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -1662,11 +1827,16 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                     children: [
                                       Padding(
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                            0.0, 0.0, 13.0, 0.0),
+                                          0.0,
+                                          0.0,
+                                          13.0,
+                                          0.0,
+                                        ),
                                         child: Icon(
                                           Icons.person,
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondary,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).secondary,
                                           size: 24.0,
                                         ),
                                       ),
@@ -1676,9 +1846,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             .bodyLarge
                                             .override(
                                               fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondary,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).secondary,
                                               fontSize: 20.0,
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w600,
@@ -1686,8 +1856,10 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                       ),
                                       Expanded(
                                         child: Align(
-                                          alignment:
-                                              AlignmentDirectional(1.0, 0.0),
+                                          alignment: AlignmentDirectional(
+                                            1.0,
+                                            0.0,
+                                          ),
                                           child: InkWell(
                                             splashColor: Colors.transparent,
                                             focusColor: Colors.transparent,
@@ -1700,9 +1872,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             },
                                             child: Icon(
                                               Icons.keyboard_arrow_down_rounded,
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).primaryText,
                                               size: 40.0,
                                             ),
                                           ),
@@ -1719,7 +1891,11 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                 autovalidateMode: AutovalidateMode.disabled,
                                 child: Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(
-                                      30.0, 10.0, 30.0, 10.0),
+                                    30.0,
+                                    10.0,
+                                    30.0,
+                                    10.0,
+                                  ),
                                   child: Column(
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
@@ -1737,15 +1913,17 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                 !_model.formKey1.currentState!
                                                     .validate()) {
                                               safeSetState(
-                                                  () => _model.form2 = false);
+                                                () => _model.form2 = false,
+                                              );
                                               return;
                                             }
                                             if (_model
                                                 .emailAddressTextController1
                                                 .text
                                                 .isEmpty) {
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
                                                 SnackBar(
                                                   content: Text(
                                                     'Email required!',
@@ -1763,28 +1941,32 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             );
                                             safeSetState(() {});
 
-                                            await currentUserReference!
-                                                .update(createUsersRecordData(
-                                              email: _model
-                                                  .emailAddressTextController1
-                                                  .text,
-                                            ));
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(
+                                            await currentUserReference!.update(
+                                              createUsersRecordData(
+                                                email: _model
+                                                    .emailAddressTextController1
+                                                    .text,
+                                              ),
+                                            );
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
                                               SnackBar(
                                                 content: Text(
                                                   'Profile updated successfully!',
                                                   style: GoogleFonts.roboto(
                                                     color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText,
+                                                      context,
+                                                    ).primaryText,
                                                   ),
                                                 ),
                                                 duration: Duration(
-                                                    milliseconds: 4000),
+                                                  milliseconds: 4000,
+                                                ),
                                                 backgroundColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondary,
+                                                    FlutterFlowTheme.of(
+                                                      context,
+                                                    ).secondary,
                                               ),
                                             );
 
@@ -1794,28 +1976,29 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                           autofillHints: [AutofillHints.email],
                                           obscureText: false,
                                           decoration: InputDecoration(
-                                            labelStyle: FlutterFlowTheme.of(
-                                                    context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts
-                                                      .plusJakartaSans(
-                                                    fontWeight: FontWeight.w500,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
-                                                  ),
+                                            labelStyle:
+                                                FlutterFlowTheme.of(
+                                                  context,
+                                                ).labelMedium.override(
+                                                  font:
+                                                      GoogleFonts.plusJakartaSans(
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                  context,
+                                                                )
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
                                                   color: Color(0xFF57636C),
                                                   fontSize: 14.0,
                                                   letterSpacing: 0.0,
                                                   fontWeight: FontWeight.w500,
                                                   fontStyle:
                                                       FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
+                                                        context,
+                                                      ).labelMedium.fontStyle,
                                                 ),
                                             enabledBorder: OutlineInputBorder(
                                               borderSide: BorderSide(
@@ -1843,15 +2026,19 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             ),
                                             focusedErrorBorder:
                                                 OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                color: Color(0xFFFF5963),
-                                                width: 2.0,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(12.0),
-                                            ),
+                                                  borderSide: BorderSide(
+                                                    color: Color(0xFFFF5963),
+                                                    width: 2.0,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        12.0,
+                                                      ),
+                                                ),
                                             filled: true,
-                                            fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+                                            fillColor: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
                                           ),
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
@@ -1879,40 +2066,45 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                 _model.emailAddressFocusNode2,
                                             onFieldSubmitted: (_) async {
                                               _model.form3 = true;
-                                              if (_model.formKey1
+                                              if (_model
+                                                          .formKey1
                                                           .currentState ==
                                                       null ||
                                                   !_model.formKey1.currentState!
                                                       .validate()) {
                                                 safeSetState(
-                                                    () => _model.form3 = false);
+                                                  () => _model.form3 = false,
+                                                );
                                                 return;
                                               }
 
-                                              await currentUserReference!
-                                                  .update(createUsersRecordData(
-                                                displayName: _model
-                                                    .emailAddressTextController2
-                                                    .text,
-                                              ));
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
+                                              await currentUserReference!.update(
+                                                createUsersRecordData(
+                                                  displayName: _model
+                                                      .emailAddressTextController2
+                                                      .text,
+                                                ),
+                                              );
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
                                                 SnackBar(
                                                   content: Text(
                                                     'Profile updated successfully!',
                                                     style: GoogleFonts.roboto(
                                                       color:
                                                           FlutterFlowTheme.of(
-                                                                  context)
-                                                              .primaryText,
+                                                            context,
+                                                          ).primaryText,
                                                     ),
                                                   ),
                                                   duration: Duration(
-                                                      milliseconds: 4000),
+                                                    milliseconds: 4000,
+                                                  ),
                                                   backgroundColor:
                                                       FlutterFlowTheme.of(
-                                                              context)
-                                                          .secondary,
+                                                        context,
+                                                      ).secondary,
                                                 ),
                                               );
 
@@ -1920,21 +2112,21 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                             },
                                             autofocus: true,
                                             autofillHints: [
-                                              AutofillHints.email
+                                              AutofillHints.email,
                                             ],
                                             obscureText: false,
                                             decoration: InputDecoration(
-                                              labelStyle: FlutterFlowTheme.of(
-                                                      context)
-                                                  .labelMedium
-                                                  .override(
-                                                    font: GoogleFonts
-                                                        .plusJakartaSans(
+                                              labelStyle:
+                                                  FlutterFlowTheme.of(
+                                                    context,
+                                                  ).labelMedium.override(
+                                                    font: GoogleFonts.plusJakartaSans(
                                                       fontWeight:
                                                           FontWeight.w500,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
-                                                                  context)
+                                                                context,
+                                                              )
                                                               .labelMedium
                                                               .fontStyle,
                                                     ),
@@ -1944,9 +2136,8 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                     fontWeight: FontWeight.w500,
                                                     fontStyle:
                                                         FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
+                                                          context,
+                                                        ).labelMedium.fontStyle,
                                                   ),
                                               enabledBorder: OutlineInputBorder(
                                                 borderSide: BorderSide(
@@ -1974,15 +2165,19 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                               ),
                                               focusedErrorBorder:
                                                   OutlineInputBorder(
-                                                borderSide: BorderSide(
-                                                  color: Color(0xFFFF5963),
-                                                  width: 2.0,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(12.0),
-                                              ),
+                                                    borderSide: BorderSide(
+                                                      color: Color(0xFFFF5963),
+                                                      width: 2.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          12.0,
+                                                        ),
+                                                  ),
                                               filled: true,
-                                              fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+                                              fillColor: FlutterFlowTheme.of(
+                                                context,
+                                              ).secondaryBackground,
                                             ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
@@ -2014,17 +2209,21 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                               onTap: () async {
                                                 final selectedMedia =
                                                     await selectMediaWithSourceBottomSheet(
-                                                  context: context,
-                                                  allowPhoto: true,
-                                                );
+                                                      context: context,
+                                                      allowPhoto: true,
+                                                    );
                                                 if (selectedMedia != null &&
-                                                    selectedMedia.every((m) =>
-                                                        validateFileFormat(
-                                                            m.storagePath,
-                                                            context))) {
-                                                  safeSetState(() => _model
-                                                          .isDataUploading_uploadData1ai65 =
-                                                      true);
+                                                    selectedMedia.every(
+                                                      (m) => validateFileFormat(
+                                                        m.storagePath,
+                                                        context,
+                                                      ),
+                                                    )) {
+                                                  safeSetState(
+                                                    () =>
+                                                        _model.isDataUploading_uploadData1ai65 =
+                                                            true,
+                                                  );
                                                   var selectedUploadedFiles =
                                                       <FFUploadedFile>[];
 
@@ -2037,44 +2236,48 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                     );
                                                     selectedUploadedFiles =
                                                         selectedMedia
-                                                            .map((m) =>
-                                                                FFUploadedFile(
-                                                                  name: m
-                                                                      .storagePath
-                                                                      .split(
-                                                                          '/')
-                                                                      .last,
-                                                                  bytes:
-                                                                      m.bytes,
-                                                                  height: m
-                                                                      .dimensions
-                                                                      ?.height,
-                                                                  width: m
-                                                                      .dimensions
-                                                                      ?.width,
-                                                                  blurHash: m
-                                                                      .blurHash,
-                                                                  originalFilename:
-                                                                      m.originalFilename,
-                                                                ))
+                                                            .map(
+                                                              (
+                                                                m,
+                                                              ) => FFUploadedFile(
+                                                                name: m
+                                                                    .storagePath
+                                                                    .split('/')
+                                                                    .last,
+                                                                bytes: m.bytes,
+                                                                height: m
+                                                                    .dimensions
+                                                                    ?.height,
+                                                                width: m
+                                                                    .dimensions
+                                                                    ?.width,
+                                                                blurHash:
+                                                                    m.blurHash,
+                                                                originalFilename:
+                                                                    m.originalFilename,
+                                                              ),
+                                                            )
                                                             .toList();
 
-                                                    downloadUrls = (await Future
-                                                            .wait(
-                                                      selectedMedia.map(
-                                                        (m) async =>
-                                                            await uploadData(
-                                                                m.storagePath,
-                                                                m.bytes),
-                                                      ),
-                                                    ))
-                                                        .where((u) => u != null)
-                                                        .map((u) => u!)
-                                                        .toList();
+                                                    downloadUrls =
+                                                        (await Future.wait(
+                                                              selectedMedia.map(
+                                                                (m) async =>
+                                                                    await uploadData(
+                                                                      m.storagePath,
+                                                                      m.bytes,
+                                                                    ),
+                                                              ),
+                                                            ))
+                                                            .where(
+                                                              (u) => u != null,
+                                                            )
+                                                            .map((u) => u!)
+                                                            .toList();
                                                   } finally {
                                                     ScaffoldMessenger.of(
-                                                            context)
-                                                        .hideCurrentSnackBar();
+                                                      context,
+                                                    ).hideCurrentSnackBar();
                                                     _model.isDataUploading_uploadData1ai65 =
                                                         false;
                                                   }
@@ -2093,11 +2296,15 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                           downloadUrls.first;
                                                     });
                                                     showUploadMessage(
-                                                        context, 'Success!');
+                                                      context,
+                                                      'Success!',
+                                                    );
                                                   } else {
                                                     safeSetState(() {});
-                                                    showUploadMessage(context,
-                                                        'Failed to upload data');
+                                                    showUploadMessage(
+                                                      context,
+                                                      'Failed to upload data',
+                                                    );
                                                     return;
                                                   }
                                                 }
@@ -2106,29 +2313,32 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                     .uploadedFileUrl_uploadData1ai65;
                                                 safeSetState(() {});
 
-                                                await currentUserReference!
-                                                    .update(
-                                                        createUsersRecordData(
-                                                  photoUrl: _model
-                                                      .uploadedFileUrl_uploadData1ai65,
-                                                ));
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
+                                                await currentUserReference!.update(
+                                                  createUsersRecordData(
+                                                    photoUrl: _model
+                                                        .uploadedFileUrl_uploadData1ai65,
+                                                  ),
+                                                );
+                                                ScaffoldMessenger.of(
+                                                  context,
+                                                ).showSnackBar(
                                                   SnackBar(
                                                     content: Text(
                                                       'Profile photo updated!',
                                                       style: TextStyle(
-                                                        color: FlutterFlowTheme
-                                                                .of(context)
-                                                            .secondaryBackground,
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                              context,
+                                                            ).secondaryBackground,
                                                       ),
                                                     ),
                                                     duration: Duration(
-                                                        milliseconds: 4000),
+                                                      milliseconds: 4000,
+                                                    ),
                                                     backgroundColor:
                                                         FlutterFlowTheme.of(
-                                                                context)
-                                                            .success,
+                                                          context,
+                                                        ).success,
                                                   ),
                                                 );
                                               },
@@ -2143,14 +2353,17 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                                   width: 60.0,
                                                   height: 60.0,
                                                   fit: BoxFit.cover,
-                                                  errorBuilder: (context, error,
-                                                          stackTrace) =>
-                                                      Image.asset(
-                                                    'assets/images/error_image.png',
-                                                    width: 60.0,
-                                                    height: 60.0,
-                                                    fit: BoxFit.cover,
-                                                  ),
+                                                  errorBuilder:
+                                                      (
+                                                        context,
+                                                        error,
+                                                        stackTrace,
+                                                      ) => Image.asset(
+                                                        'assets/images/error_image.png',
+                                                        width: 60.0,
+                                                        height: 60.0,
+                                                        fit: BoxFit.cover,
+                                                      ),
                                                 ),
                                               ),
                                             ),
@@ -2175,48 +2388,47 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                               BoxShadow(
                                 blurRadius: 8.0,
                                 color: Color(0xFF660012),
-                                offset: Offset(
-                                  0.0,
-                                  4.0,
-                                ),
+                                offset: Offset(0.0, 4.0),
                                 spreadRadius: 0.0,
-                              )
+                              ),
                             ],
                           ),
                           child: Builder(
                             builder: (context) => FFButtonWidget(
                               onPressed: () async {
                                 if (valueOrDefault<bool>(
-                                    currentUserDocument?.isIndependent,
-                                    false)) {
+                                  currentUserDocument?.isIndependent,
+                                  false,
+                                )) {
                                   var confirmDialogResponse =
                                       await showDialog<bool>(
-                                            context: context,
-                                            builder: (alertDialogContext) {
-                                              return AlertDialog(
-                                                title: Text('Delete Account'),
-                                                content: Text(
-                                                    'This action will delete your account permanently, are you sure you want to delete your account? '),
-                                                actions: [
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            false),
-                                                    child: Text('Cancel'),
-                                                  ),
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            true),
-                                                    child: Text('Confirm'),
-                                                  ),
-                                                ],
-                                              );
-                                            },
-                                          ) ??
-                                          false;
+                                        context: context,
+                                        builder: (alertDialogContext) {
+                                          return AlertDialog(
+                                            title: Text('Delete Account'),
+                                            content: Text(
+                                              'This action will delete your account permanently, are you sure you want to delete your account? ',
+                                            ),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(
+                                                  alertDialogContext,
+                                                  false,
+                                                ),
+                                                child: Text('Cancel'),
+                                              ),
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(
+                                                  alertDialogContext,
+                                                  true,
+                                                ),
+                                                child: Text('Confirm'),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      ) ??
+                                      false;
                                   if (confirmDialogResponse) {
                                     await showDialog(
                                       context: context,
@@ -2226,9 +2438,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                           insetPadding: EdgeInsets.zero,
                                           backgroundColor: Colors.transparent,
                                           alignment: AlignmentDirectional(
-                                                  0.0, 0.0)
-                                              .resolve(
-                                                  Directionality.of(context)),
+                                            0.0,
+                                            0.0,
+                                          ).resolve(Directionality.of(context)),
                                           child: DeletionFeedbackWidget(),
                                         );
                                       },
@@ -2239,20 +2451,22 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                         content: Text(
                                           'Your account has been deleted!',
                                           style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
                                           ),
                                         ),
                                         duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .success,
+                                        backgroundColor: FlutterFlowTheme.of(
+                                          context,
+                                        ).success,
                                       ),
                                     );
                                     await authManager.deleteUser(context);
 
                                     context.pushNamed(
-                                        OnboardingChoiceWidget.routeName);
+                                      OnboardingChoiceWidget.routeName,
+                                    );
 
                                     return;
                                   } else {
@@ -2261,14 +2475,15 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                         content: Text(
                                           'This action has been canceled!',
                                           style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryText,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).primaryText,
                                           ),
                                         ),
                                         duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .success,
+                                        backgroundColor: FlutterFlowTheme.of(
+                                          context,
+                                        ).success,
                                       ),
                                     );
                                     return;
@@ -2276,32 +2491,33 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                 } else {
                                   var confirmDialogResponse =
                                       await showDialog<bool>(
-                                            context: context,
-                                            builder: (alertDialogContext) {
-                                              return AlertDialog(
-                                                title: Text('Delete Account'),
-                                                content: Text(
-                                                    'This action will delete your team account permanently, are you sure you want to delete your account? '),
-                                                actions: [
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            false),
-                                                    child: Text('Cancel'),
-                                                  ),
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            true),
-                                                    child: Text('Confirm'),
-                                                  ),
-                                                ],
-                                              );
-                                            },
-                                          ) ??
-                                          false;
+                                        context: context,
+                                        builder: (alertDialogContext) {
+                                          return AlertDialog(
+                                            title: Text('Delete Account'),
+                                            content: Text(
+                                              'This action will delete your team account permanently, are you sure you want to delete your account? ',
+                                            ),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(
+                                                  alertDialogContext,
+                                                  false,
+                                                ),
+                                                child: Text('Cancel'),
+                                              ),
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(
+                                                  alertDialogContext,
+                                                  true,
+                                                ),
+                                                child: Text('Confirm'),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      ) ??
+                                      false;
                                   if (confirmDialogResponse) {
                                     await showDialog(
                                       context: context,
@@ -2311,9 +2527,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                           insetPadding: EdgeInsets.zero,
                                           backgroundColor: Colors.transparent,
                                           alignment: AlignmentDirectional(
-                                                  0.0, 0.0)
-                                              .resolve(
-                                                  Directionality.of(context)),
+                                            0.0,
+                                            0.0,
+                                          ).resolve(Directionality.of(context)),
                                           child: DeletionFeedbackWidget(),
                                         );
                                       },
@@ -2324,20 +2540,22 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                         content: Text(
                                           'Your account has been deleted!',
                                           style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
                                           ),
                                         ),
                                         duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .success,
+                                        backgroundColor: FlutterFlowTheme.of(
+                                          context,
+                                        ).success,
                                       ),
                                     );
                                     await authManager.deleteUser(context);
 
                                     context.pushNamed(
-                                        OnboardingChoiceWidget.routeName);
+                                      OnboardingChoiceWidget.routeName,
+                                    );
 
                                     return;
                                   } else {
@@ -2346,14 +2564,15 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                         content: Text(
                                           'This action has been canceled!',
                                           style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryText,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).primaryText,
                                           ),
                                         ),
                                         duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .success,
+                                        backgroundColor: FlutterFlowTheme.of(
+                                          context,
+                                        ).success,
                                       ),
                                     );
                                     return;
@@ -2364,16 +2583,25 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                               options: FFButtonOptions(
                                 height: 30.0,
                                 padding: EdgeInsetsDirectional.fromSTEB(
-                                    16.0, 0.0, 16.0, 0.0),
+                                  16.0,
+                                  0.0,
+                                  16.0,
+                                  0.0,
+                                ),
                                 iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                ),
                                 color: FlutterFlowTheme.of(context).error,
                                 textStyle: FlutterFlowTheme.of(context)
                                     .titleSmall
                                     .override(
                                       fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryBackground,
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).primaryBackground,
                                       fontSize: 14.0,
                                       letterSpacing: 0.0,
                                     ),
@@ -2386,8 +2614,12 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                       ],
                     ),
                     Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 36.0, 0.0, 0.0),
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        0.0,
+                        36.0,
+                        0.0,
+                        0.0,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -2398,12 +2630,9 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                 BoxShadow(
                                   blurRadius: 8.0,
                                   color: Color(0xFF1A1A1A),
-                                  offset: Offset(
-                                    0.0,
-                                    4.0,
-                                  ),
+                                  offset: Offset(0.0, 4.0),
                                   spreadRadius: 0.0,
-                                )
+                                ),
                               ],
                             ),
                             child: FFButtonWidget(
@@ -2413,32 +2642,40 @@ class _DancerSettingsWidgetState extends State<DancerSettingsWidget>
                                 GoRouter.of(context).clearRedirectLocation();
 
                                 context.goNamedAuth(
-                                    OnboardingChoiceWidget.routeName,
-                                    context.mounted);
+                                  OnboardingChoiceWidget.routeName,
+                                  context.mounted,
+                                );
                               },
                               text: 'Log Out',
                               options: FFButtonOptions(
                                 width: 130.0,
                                 height: 40.0,
                                 padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                ),
                                 iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                ),
                                 color: FlutterFlowTheme.of(context).primaryText,
                                 textStyle: FlutterFlowTheme.of(context)
                                     .titleSmall
                                     .override(
                                       fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).secondaryBackground,
                                       fontSize: 14.0,
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.w600,
                                     ),
                                 elevation: 0.0,
-                                borderSide: BorderSide(
-                                  width: 2.0,
-                                ),
+                                borderSide: BorderSide(width: 2.0),
                                 borderRadius: BorderRadius.circular(12.0),
                               ),
                             ),

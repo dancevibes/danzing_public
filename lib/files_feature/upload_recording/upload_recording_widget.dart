@@ -198,12 +198,12 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                     ],
                   ),
                   Column(
-                    mainAxisSize: MainAxisSize.max,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Align(
                         alignment: AlignmentDirectional(0.0, 0.0),
                         child: Column(
-                          mainAxisSize: MainAxisSize.max,
+                          mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Align(
@@ -221,7 +221,7 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                                     ),
                                   if (_model.isRecording == false)
                                     Column(
-                                      mainAxisSize: MainAxisSize.max,
+                                      mainAxisSize: MainAxisSize.min,
                                       children: [
                                         FlutterFlowIconButton(
                                           borderRadius: 8.0,
@@ -404,7 +404,7 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                               ),
                             ),
                             Column(
-                              mainAxisSize: MainAxisSize.max,
+                              mainAxisSize: MainAxisSize.min,
                               children: [
                                 Align(
                                   alignment: AlignmentDirectional(0.0, 0.0),
@@ -423,7 +423,8 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                                         ),
                                   ),
                                 ),
-                                Expanded(
+                                Flexible(
+                                  fit: FlexFit.loose,
                                   child: Align(
                                     alignment: AlignmentDirectional(0.0, 0.0),
                                     child: FlutterFlowChoiceChips(

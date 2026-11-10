@@ -55,6 +55,7 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
 
   @override
   Widget build(BuildContext context) {
+    final cardHeight = max(0.0, (widget!.height?.toDouble() ?? 200.0) - 10.0);
     return Container(
       width: widget!.width?.toDouble(),
       height: widget!.height?.toDouble(),
@@ -64,10 +65,8 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
             padding: EdgeInsetsDirectional.fromSTEB(5.0, 5.0, 5.0, 5.0),
             child: Container(
               width: 500.0,
-              height: 100.0,
-              constraints: BoxConstraints(
-                maxWidth: 1270.0,
-              ),
+              height: min(100.0, cardHeight),
+              constraints: BoxConstraints(maxWidth: 1270.0),
               decoration: BoxDecoration(
                 color: FlutterFlowTheme.of(context).secondaryBackground,
                 borderRadius: BorderRadius.circular(12.0),
@@ -107,12 +106,12 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                               Expanded(
                                 child: Text(
                                   'Julia',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
+                                  style: FlutterFlowTheme.of(context).bodyMedium
                                       .override(
                                         fontFamily: 'Garet',
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).primary,
                                         fontSize: 18.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.w600,
@@ -121,17 +120,21 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                               ),
                             ],
                           ),
-                          Text(
-                            'I love the corrections feature, it is so helpful to read them before performing!',
-                            style: FlutterFlowTheme.of(context)
-                                .labelMedium
-                                .override(
-                                  fontFamily: 'Garet',
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Text(
+                                'I love the corrections feature, it is so helpful to read them before performing!',
+                                style: FlutterFlowTheme.of(context).labelMedium
+                                    .override(
+                                      fontFamily: 'Garet',
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).primaryText,
+                                      letterSpacing: 0.0,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -145,10 +148,8 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
             padding: EdgeInsetsDirectional.fromSTEB(5.0, 5.0, 5.0, 5.0),
             child: Container(
               width: 300.0,
-              height: 95.0,
-              constraints: BoxConstraints(
-                maxWidth: 1270.0,
-              ),
+              height: min(95.0, cardHeight),
+              constraints: BoxConstraints(maxWidth: 1270.0),
               decoration: BoxDecoration(
                 color: FlutterFlowTheme.of(context).secondaryBackground,
                 borderRadius: BorderRadius.circular(12.0),
@@ -188,12 +189,12 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                               Expanded(
                                 child: Text(
                                   'Becky',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
+                                  style: FlutterFlowTheme.of(context).bodyMedium
                                       .override(
                                         fontFamily: 'Garet',
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).primary,
                                         fontSize: 18.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.w600,
@@ -202,17 +203,21 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                               ),
                             ],
                           ),
-                          Text(
-                            'I love everything about danZING!',
-                            style: FlutterFlowTheme.of(context)
-                                .labelMedium
-                                .override(
-                                  fontFamily: 'Garet',
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Text(
+                                'I love everything about danZING!',
+                                style: FlutterFlowTheme.of(context).labelMedium
+                                    .override(
+                                      fontFamily: 'Garet',
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).primaryText,
+                                      letterSpacing: 0.0,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -226,10 +231,8 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
             padding: EdgeInsetsDirectional.fromSTEB(5.0, 5.0, 5.0, 5.0),
             child: Container(
               width: 500.0,
-              height: 153.3,
-              constraints: BoxConstraints(
-                maxWidth: 1270.0,
-              ),
+              height: min(153.3, cardHeight),
+              constraints: BoxConstraints(maxWidth: 1270.0),
               decoration: BoxDecoration(
                 color: FlutterFlowTheme.of(context).secondaryBackground,
                 borderRadius: BorderRadius.circular(12.0),
@@ -269,12 +272,12 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                               Expanded(
                                 child: Text(
                                   'Evie',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
+                                  style: FlutterFlowTheme.of(context).bodyMedium
                                       .override(
                                         fontFamily: 'Garet',
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).primary,
                                         fontSize: 18.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.w600,
@@ -283,17 +286,21 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                               ),
                             ],
                           ),
-                          Text(
-                            'It’s helpful to check my danZING corrections throughout the week.  And helpful to read them before performing!',
-                            style: FlutterFlowTheme.of(context)
-                                .labelMedium
-                                .override(
-                                  fontFamily: 'Garet',
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Text(
+                                'It’s helpful to check my danZING corrections throughout the week.  And helpful to read them before performing!',
+                                style: FlutterFlowTheme.of(context).labelMedium
+                                    .override(
+                                      fontFamily: 'Garet',
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).primaryText,
+                                      letterSpacing: 0.0,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -310,10 +317,8 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                 padding: EdgeInsetsDirectional.fromSTEB(5.0, 5.0, 5.0, 5.0),
                 child: Container(
                   width: 500.0,
-                  height: 170.0,
-                  constraints: BoxConstraints(
-                    maxWidth: 1270.0,
-                  ),
+                  height: min(170.0, cardHeight),
+                  constraints: BoxConstraints(maxWidth: 1270.0),
                   decoration: BoxDecoration(
                     color: FlutterFlowTheme.of(context).secondaryBackground,
                     borderRadius: BorderRadius.circular(12.0),
@@ -323,8 +328,12 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                     ),
                   ),
                   child: Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      16.0,
+                      0.0,
+                      16.0,
+                      0.0,
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -337,7 +346,11 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                             children: [
                               Padding(
                                 padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 8.0),
+                                  0.0,
+                                  0.0,
+                                  0.0,
+                                  8.0,
+                                ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.max,
                                   mainAxisAlignment:
@@ -346,8 +359,9 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                                     Padding(
                                       padding: EdgeInsets.all(2.0),
                                       child: ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(8.0),
+                                        borderRadius: BorderRadius.circular(
+                                          8.0,
+                                        ),
                                         child: Image.asset(
                                           'assets/images/527259A0-D313-4DFD-A70C-D375C3D89ED9.jpg',
                                           width: 40.0,
@@ -363,9 +377,9 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primary,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).primary,
                                               fontSize: 18.0,
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w600,
@@ -375,17 +389,22 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                                   ],
                                 ),
                               ),
-                              Text(
-                                'It’s kind of a breakthrough for dancers, we’ve never had an app like this',
-                                style: FlutterFlowTheme.of(context)
-                                    .labelMedium
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  child: Text(
+                                    'It’s kind of a breakthrough for dancers, we’ve never had an app like this',
+                                    style: FlutterFlowTheme.of(context)
+                                        .labelMedium
+                                        .override(
+                                          fontFamily: 'Garet',
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).primaryText,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                  ),
+                                ),
                               ),
                             ],
                           ),
@@ -404,10 +423,8 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                 padding: EdgeInsetsDirectional.fromSTEB(5.0, 5.0, 5.0, 5.0),
                 child: Container(
                   width: 500.0,
-                  height: 153.3,
-                  constraints: BoxConstraints(
-                    maxWidth: 1270.0,
-                  ),
+                  height: min(153.3, cardHeight),
+                  constraints: BoxConstraints(maxWidth: 1270.0),
                   decoration: BoxDecoration(
                     color: FlutterFlowTheme.of(context).secondaryBackground,
                     borderRadius: BorderRadius.circular(12.0),
@@ -417,8 +434,12 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                     ),
                   ),
                   child: Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      16.0,
+                      0.0,
+                      16.0,
+                      0.0,
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -453,8 +474,9 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Garet',
-                                            color: FlutterFlowTheme.of(context)
-                                                .primary,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).primary,
                                             fontSize: 18.0,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.w600,
@@ -463,17 +485,22 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                                   ),
                                 ],
                               ),
-                              Text(
-                                'I love how easily and organized all of my corrections and files are!',
-                                style: FlutterFlowTheme.of(context)
-                                    .labelMedium
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  child: Text(
+                                    'I love how easily and organized all of my corrections and files are!',
+                                    style: FlutterFlowTheme.of(context)
+                                        .labelMedium
+                                        .override(
+                                          fontFamily: 'Garet',
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).primaryText,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                  ),
+                                ),
                               ),
                             ],
                           ),
@@ -492,10 +519,8 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                 padding: EdgeInsetsDirectional.fromSTEB(5.0, 5.0, 5.0, 5.0),
                 child: Container(
                   width: 500.0,
-                  height: 200.0,
-                  constraints: BoxConstraints(
-                    maxWidth: 1270.0,
-                  ),
+                  height: min(200.0, cardHeight),
+                  constraints: BoxConstraints(maxWidth: 1270.0),
                   decoration: BoxDecoration(
                     color: FlutterFlowTheme.of(context).secondaryBackground,
                     borderRadius: BorderRadius.circular(12.0),
@@ -537,8 +562,9 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                                         .bodyMedium
                                         .override(
                                           fontFamily: 'Garet',
-                                          color: FlutterFlowTheme.of(context)
-                                              .primary,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).primary,
                                           fontSize: 18.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w600,
@@ -547,17 +573,22 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
                                 ),
                               ],
                             ),
-                            Text(
-                              'danZING genuinely helps you improve ',
-                              style: FlutterFlowTheme.of(context)
-                                  .labelMedium
-                                  .override(
-                                    fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryText,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                            Expanded(
+                              child: SingleChildScrollView(
+                                child: Text(
+                                  'danZING genuinely helps you improve ',
+                                  style: FlutterFlowTheme.of(context)
+                                      .labelMedium
+                                      .override(
+                                        fontFamily: 'Garet',
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).primaryText,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -573,13 +604,9 @@ class _ReviewSlideWidgetState extends State<ReviewSlideWidget>
             CarouselSliderController(),
         options: CarouselOptions(
           initialPage: max(
-              0,
-              min(
-                  valueOrDefault<int>(
-                    random_data.randomInteger(1, 6),
-                    0,
-                  ),
-                  5)),
+            0,
+            min(valueOrDefault<int>(random_data.randomInteger(1, 6), 0), 5),
+          ),
           viewportFraction: 1.0,
           disableCenter: true,
           enlargeCenterPage: false,

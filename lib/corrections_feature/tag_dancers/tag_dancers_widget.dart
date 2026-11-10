@@ -77,12 +77,9 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
               BoxShadow(
                 blurRadius: 24.0,
                 color: Color(0xFF450061),
-                offset: Offset(
-                  0.0,
-                  8.0,
-                ),
+                offset: Offset(0.0, 8.0),
                 spreadRadius: 0.0,
-              )
+              ),
             ],
             borderRadius: BorderRadius.circular(12.0),
             border: Border.all(
@@ -98,15 +95,23 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                   mainAxisSize: MainAxisSize.max,
                   children: [
                     Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(15.0, 15.0, 15.0, 5.0),
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        15.0,
+                        15.0,
+                        15.0,
+                        5.0,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
-                                12.0, 0.0, 0.0, 0.0),
+                              12.0,
+                              0.0,
+                              0.0,
+                              0.0,
+                            ),
                             child: FlutterFlowIconButton(
                               borderColor: Colors.transparent,
                               borderRadius: 12.0,
@@ -134,59 +139,40 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                       ),
                     ),
                     Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(60.0, 0.0, 60.0, 5.0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
-                          Align(
-                            alignment: AlignmentDirectional(0.0, 0.0),
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 15.0, 0.0, 5.0),
-                              child: Text(
-                                'Tag dancers',
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      color:
-                                          FlutterFlowTheme.of(context).primary,
-                                      fontSize: 24.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                              ),
-                            ),
-                          ),
-                        ],
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        15.0,
+                        15.0,
+                        15.0,
+                        5.0,
+                      ),
+                      child: Text(
+                        'Tag dancers',
+                        textAlign: TextAlign.center,
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                          fontFamily: 'Garet',
+                          color: FlutterFlowTheme.of(context).primary,
+                          fontSize: 24.0,
+                          letterSpacing: 0.0,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                    Align(
-                      alignment: AlignmentDirectional(0.0, 0.0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
-                          Align(
-                            alignment: AlignmentDirectional(0.0, 0.0),
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  15.0, 0.0, 15.0, 0.0),
-                              child: Text(
-                                'They’ll be notified of this correction.',
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      fontSize: 16.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ),
-                        ],
+                    Padding(
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        15.0,
+                        0.0,
+                        15.0,
+                        0.0,
+                      ),
+                      child: Text(
+                        'They’ll be notified of this correction.',
+                        textAlign: TextAlign.center,
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                          fontFamily: 'Garet',
+                          fontSize: 16.0,
+                          letterSpacing: 0.0,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],
@@ -195,16 +181,11 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                   alignment: AlignmentDirectional(0.0, 0.0),
                   child: Builder(
                     builder: (context) {
-                      final dancers =
-                          containerRoutinesRecord.invitedUsers.toList();
+                      final dancers = containerRoutinesRecord.invitedUsers
+                          .toList();
 
                       return ListView.separated(
-                        padding: EdgeInsets.fromLTRB(
-                          0,
-                          5.0,
-                          0,
-                          0,
-                        ),
+                        padding: EdgeInsets.fromLTRB(0, 5.0, 0, 0),
                         shrinkWrap: true,
                         scrollDirection: Axis.vertical,
                         itemCount: dancers.length,
@@ -214,14 +195,8 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                           return StreamBuilder<List<UsersRecord>>(
                             stream: queryUsersRecord(
                               queryBuilder: (usersRecord) => usersRecord
-                                  .where(
-                                    'uid',
-                                    isEqualTo: dancersItem.id,
-                                  )
-                                  .where(
-                                    'userRole',
-                                    isEqualTo: 'dancer',
-                                  ),
+                                  .where('uid', isEqualTo: dancersItem.id)
+                                  .where('userRole', isEqualTo: 'dancer'),
                               singleRecord: true,
                             ),
                             builder: (context, snapshot) {
@@ -241,8 +216,8 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                               }
                               final rowUsersRecord =
                                   rowUsersRecordList.isNotEmpty
-                                      ? rowUsersRecordList.first
-                                      : null;
+                                  ? rowUsersRecordList.first
+                                  : null;
 
                               return Row(
                                 mainAxisSize: MainAxisSize.max,
@@ -257,51 +232,64 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                                         materialTapTargetSize:
                                             MaterialTapTargetSize.shrinkWrap,
                                         shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(4.0),
+                                          borderRadius: BorderRadius.circular(
+                                            4.0,
+                                          ),
                                         ),
                                       ),
                                       unselectedWidgetColor:
                                           FlutterFlowTheme.of(context).success,
                                     ),
                                     child: Checkbox(
-                                      value: _model
-                                              .checkboxValueMap[dancersItem] ??=
-                                          FFAppState().targetUserRefAS.contains(
-                                              rowUsersRecord?.reference),
+                                      value:
+                                          _model.checkboxValueMap[dancersItem] ??=
+                                              FFAppState().targetUserRefAS
+                                                  .contains(
+                                                    rowUsersRecord?.reference,
+                                                  ),
                                       onChanged: (newValue) async {
-                                        safeSetState(() => _model
-                                                .checkboxValueMap[dancersItem] =
-                                            newValue!);
+                                        safeSetState(
+                                          () =>
+                                              _model.checkboxValueMap[dancersItem] =
+                                                  newValue!,
+                                        );
                                         if (newValue!) {
                                           FFAppState().addToTaggedNameAS(
-                                              rowUsersRecord!.displayName);
+                                            rowUsersRecord!.displayName,
+                                          );
                                           FFAppState().addToTargetUserRefAS(
-                                              rowUsersRecord!.reference);
+                                            rowUsersRecord!.reference,
+                                          );
                                           safeSetState(() {});
                                         } else {
                                           FFAppState()
                                               .removeFromTargetUserRefAS(
-                                                  rowUsersRecord!.reference);
+                                                rowUsersRecord!.reference,
+                                              );
                                           FFAppState().removeFromTaggedNameAS(
-                                              rowUsersRecord!.displayName);
+                                            rowUsersRecord!.displayName,
+                                          );
                                           safeSetState(() {});
                                         }
                                       },
-                                      side: (FlutterFlowTheme.of(context)
-                                                  .success !=
+                                      side:
+                                          (FlutterFlowTheme.of(
+                                                context,
+                                              ).success !=
                                               null)
                                           ? BorderSide(
                                               width: 2,
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .success!,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).success!,
                                             )
                                           : null,
-                                      activeColor:
-                                          FlutterFlowTheme.of(context).success,
-                                      checkColor: FlutterFlowTheme.of(context)
-                                          .primaryBackground,
+                                      activeColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).success,
+                                      checkColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).primaryBackground,
                                     ),
                                   ),
                                   Container(
@@ -310,14 +298,19 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(12.0),
                                       border: Border.all(
-                                        color: FlutterFlowTheme.of(context)
-                                            .dancerIndepChip,
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).dancerIndepChip,
                                         width: 2.0,
                                       ),
                                     ),
                                     child: Padding(
                                       padding: EdgeInsetsDirectional.fromSTEB(
-                                          10.0, 5.0, 10.0, 5.0),
+                                        10.0,
+                                        5.0,
+                                        10.0,
+                                        5.0,
+                                      ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.max,
                                         mainAxisAlignment:
@@ -339,8 +332,9 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                                                 ),
                                           ),
                                           ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(4.0),
+                                            borderRadius: BorderRadius.circular(
+                                              4.0,
+                                            ),
                                             child: Image.network(
                                               rowUsersRecord!.photoUrl,
                                               width: 30.0,
@@ -367,24 +361,19 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                       BoxShadow(
                         blurRadius: 8.0,
                         color: Color(0xFF0B005A),
-                        offset: Offset(
-                          0.0,
-                          4.0,
-                        ),
+                        offset: Offset(0.0, 4.0),
                         spreadRadius: 0.0,
-                      )
+                      ),
                     ],
                   ),
                   child: FFButtonWidget(
                     onPressed: () async {
                       if (widget!.correctionItemRef != null) {
                         await widget!.correctionItemRef!.update({
-                          ...mapToFirestore(
-                            {
-                              'targetUserRef': FFAppState().targetUserRefAS,
-                              'taggedNames': FFAppState().taggedNameAS,
-                            },
-                          ),
+                          ...mapToFirestore({
+                            'targetUserRef': FFAppState().targetUserRefAS,
+                            'taggedNames': FFAppState().taggedNameAS,
+                          }),
                         });
                         Navigator.pop(context);
                         FFAppState().deleteTargetUserRefAS();
@@ -401,18 +390,26 @@ class _TagDancersWidgetState extends State<TagDancersWidget> {
                     text: 'Tag dancers',
                     options: FFButtonOptions(
                       height: 40.0,
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
-                      iconPadding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        16.0,
+                        0.0,
+                        16.0,
+                        0.0,
+                      ),
+                      iconPadding: EdgeInsetsDirectional.fromSTEB(
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                      ),
                       color: FlutterFlowTheme.of(context).primary,
-                      textStyle:
-                          FlutterFlowTheme.of(context).titleSmall.override(
-                                fontFamily: 'Garet',
-                                color: Colors.white,
-                                fontSize: 14.0,
-                                letterSpacing: 0.0,
-                              ),
+                      textStyle: FlutterFlowTheme.of(context).titleSmall
+                          .override(
+                            fontFamily: 'Garet',
+                            color: Colors.white,
+                            fontSize: 14.0,
+                            letterSpacing: 0.0,
+                          ),
                       elevation: 0.0,
                       borderRadius: BorderRadius.circular(8.0),
                     ),

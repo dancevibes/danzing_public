@@ -73,140 +73,147 @@ class _NotePickerWidgetState extends State<NotePickerWidget> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    Expanded(
-                      flex: 1,
-                      child: Align(
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Builder(
-                          builder: (context) => InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              await showDialog(
-                                context: context,
-                                builder: (dialogContext) {
-                                  return Dialog(
-                                    elevation: 0,
-                                    insetPadding: EdgeInsets.zero,
-                                    backgroundColor: Colors.transparent,
-                                    alignment: AlignmentDirectional(0.0, 0.0)
-                                        .resolve(Directionality.of(context)),
-                                    child: WriteNotesWidget(),
-                                  );
-                                },
-                              );
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Align(
+                          alignment: AlignmentDirectional(0.0, 0.0),
+                          child: Builder(
+                            builder: (context) => InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                await showDialog(
+                                  context: context,
+                                  builder: (dialogContext) {
+                                    return Dialog(
+                                      elevation: 0,
+                                      insetPadding: EdgeInsets.zero,
+                                      backgroundColor: Colors.transparent,
+                                      alignment: AlignmentDirectional(
+                                        0.0,
+                                        0.0,
+                                      ).resolve(Directionality.of(context)),
+                                      child: WriteNotesWidget(),
+                                    );
+                                  },
+                                );
 
-                              Navigator.pop(context);
-                            },
-                            child: Container(
-                              width: 180.0,
-                              height: 65.0,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.0),
-                                shape: BoxShape.rectangle,
-                                border: Border.all(
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  width: 2.0,
-                                ),
-                              ),
-                              child: Padding(
-                                padding: EdgeInsets.all(16.0),
-                                child: Container(
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.keyboard_rounded,
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        size: 24.0,
-                                      ),
-                                      Text(
-                                        'Type',
-                                        style: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .override(
-                                              fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                      ),
-                                    ].divide(SizedBox(width: 8.0)),
+                                Navigator.pop(context);
+                              },
+                              child: Container(
+                                width: 180.0,
+                                height: 65.0,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16.0),
+                                  shape: BoxShape.rectangle,
+                                  border: Border.all(
+                                    color: FlutterFlowTheme.of(context).primary,
+                                    width: 2.0,
                                   ),
                                 ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: InkWell(
-                        splashColor: Colors.transparent,
-                        focusColor: Colors.transparent,
-                        hoverColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        onTap: () async {
-                          context.pushNamed(RecordNotesWidget.routeName);
-
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          width: 180.0,
-                          height: 65.0,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16.0),
-                            shape: BoxShape.rectangle,
-                            border: Border.all(
-                              color: Color(0xFFB84CD2),
-                              width: 2.0,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.all(16.0),
-                            child: Container(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.mic_rounded,
-                                    color: Color(0xFFB84CD2),
-                                    size: 24.0,
-                                  ),
-                                  Text(
-                                    'Record',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .override(
-                                          fontFamily: 'Garet',
-                                          color: FlutterFlowTheme.of(context)
-                                              .primaryText,
-                                          letterSpacing: 0.0,
-                                          fontWeight: FontWeight.w600,
+                                child: Padding(
+                                  padding: EdgeInsets.all(16.0),
+                                  child: Container(
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.keyboard_rounded,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).primary,
+                                          size: 24.0,
                                         ),
+                                        Text(
+                                          'Type',
+                                          style: FlutterFlowTheme.of(context)
+                                              .titleSmall
+                                              .override(
+                                                fontFamily: 'Garet',
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).primaryText,
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                        ),
+                                      ].divide(SizedBox(width: 8.0)),
+                                    ),
                                   ),
-                                ].divide(SizedBox(width: 8.0)),
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ].divide(SizedBox(height: 5.0)),
+                      Expanded(
+                        flex: 1,
+                        child: InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            context.pushNamed(RecordNotesWidget.routeName);
+
+                            Navigator.pop(context);
+                          },
+                          child: Container(
+                            width: 180.0,
+                            height: 65.0,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16.0),
+                              shape: BoxShape.rectangle,
+                              border: Border.all(
+                                color: Color(0xFFB84CD2),
+                                width: 2.0,
+                              ),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.all(16.0),
+                              child: Container(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.mic_rounded,
+                                      color: Color(0xFFB84CD2),
+                                      size: 24.0,
+                                    ),
+                                    Text(
+                                      'Record',
+                                      style: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .override(
+                                            fontFamily: 'Garet',
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).primaryText,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                  ].divide(SizedBox(width: 8.0)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ].divide(SizedBox(height: 5.0)),
+                  ),
                 ),
                 Row(
                   mainAxisSize: MainAxisSize.max,
@@ -218,12 +225,9 @@ class _NotePickerWidgetState extends State<NotePickerWidget> {
                           BoxShadow(
                             blurRadius: 8.0,
                             color: Color(0xFF660012),
-                            offset: Offset(
-                              0.0,
-                              4.0,
-                            ),
+                            offset: Offset(0.0, 4.0),
                             spreadRadius: 0.0,
-                          )
+                          ),
                         ],
                       ),
                       child: FFButtonWidget(
@@ -234,17 +238,25 @@ class _NotePickerWidgetState extends State<NotePickerWidget> {
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              16.0, 0.0, 16.0, 0.0),
+                            16.0,
+                            0.0,
+                            16.0,
+                            0.0,
+                          ),
                           iconPadding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                          ),
                           color: FlutterFlowTheme.of(context).error,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Garet',
-                                    color: Colors.white,
-                                    fontSize: 14.0,
-                                    letterSpacing: 0.0,
-                                  ),
+                          textStyle: FlutterFlowTheme.of(context).titleSmall
+                              .override(
+                                fontFamily: 'Garet',
+                                color: Colors.white,
+                                fontSize: 14.0,
+                                letterSpacing: 0.0,
+                              ),
                           borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),

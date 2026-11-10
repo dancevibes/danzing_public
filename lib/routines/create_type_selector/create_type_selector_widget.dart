@@ -76,14 +76,16 @@ class _CreateTypeSelectorWidgetState extends State<CreateTypeSelectorWidget> {
                       context.pushNamed(CreateRoutinePageWidget.routeName);
                     },
                   ),
-                  Text(
-                    'Add Routine',
-                    style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Garet',
-                          fontSize: 16.0,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w500,
-                        ),
+                  Expanded(
+                    child: Text(
+                      'Add Routine',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                        fontFamily: 'Garet',
+                        fontSize: 16.0,
+                        letterSpacing: 0.0,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -104,22 +106,21 @@ class _CreateTypeSelectorWidgetState extends State<CreateTypeSelectorWidget> {
                       context.pushNamed(
                         CreateRoutinePageWidget.routeName,
                         queryParameters: {
-                          'isClass': serializeParam(
-                            true,
-                            ParamType.bool,
-                          ),
+                          'isClass': serializeParam(true, ParamType.bool),
                         }.withoutNulls,
                       );
                     },
                   ),
-                  Text(
-                    'Add Class',
-                    style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Garet',
-                          fontSize: 16.0,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w500,
-                        ),
+                  Expanded(
+                    child: Text(
+                      'Add Class',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                        fontFamily: 'Garet',
+                        fontSize: 16.0,
+                        letterSpacing: 0.0,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
                 ],
               ),

@@ -4,7 +4,7 @@ import 'widget_preview_test_support.dart';
 
 void main() {
   testWidgets('Preview ReviewSlideWidget', (tester) async {
-    await pumpWidgetPreview(tester, ReviewSlideWidget(height: 10, width: 10));
+    await pumpWidgetPreview(tester, ReviewSlideWidget(height: 200, width: 500));
 
     expect(find.byType(ReviewSlideWidget), findsOneWidget);
   });

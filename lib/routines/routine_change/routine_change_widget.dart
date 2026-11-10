@@ -93,10 +93,7 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                         widget!.routineName,
                         ParamType.String,
                       ),
-                      'color': serializeParam(
-                        widget!.color,
-                        ParamType.Color,
-                      ),
+                      'color': serializeParam(widget!.color, ParamType.Color),
                     }.withoutNulls,
                   );
                 },
@@ -118,14 +115,19 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                         color: FlutterFlowTheme.of(context).primary,
                         size: 30.0,
                       ),
-                      Text(
-                        'Edit Routine',
-                        style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Garet',
-                              fontSize: 16.0,
-                              letterSpacing: 0.0,
-                              fontWeight: FontWeight.w600,
-                            ),
+                      Expanded(
+                        child: Text(
+                          'Edit Routine',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: FlutterFlowTheme.of(context).bodyMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                fontSize: 16.0,
+                                letterSpacing: 0.0,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
                       ),
                     ],
                   ),
@@ -137,13 +139,15 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  var confirmDialogResponse = await showDialog<bool>(
+                  var confirmDialogResponse =
+                      await showDialog<bool>(
                         context: context,
                         builder: (alertDialogContext) {
                           return AlertDialog(
                             title: Text('Archive Routine'),
                             content: Text(
-                                'This routine will move to your Archive and won\'t appear in active routines.'),
+                              'This routine will move to your Archive and won\'t appear in active routines.',
+                            ),
                             actions: [
                               TextButton(
                                 onPressed: () =>
@@ -161,17 +165,18 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                       ) ??
                       false;
                   if (confirmDialogResponse) {
-                    await widget!.routineRef!.update(createRoutinesRecordData(
-                      isArchive: true,
-                    ));
+                    await widget!.routineRef!.update(
+                      createRoutinesRecordData(isArchive: true),
+                    );
                     Navigator.pop(context);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
                           'Routine archived!',
                           style: TextStyle(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: FlutterFlowTheme.of(
+                              context,
+                            ).secondaryBackground,
                           ),
                         ),
                         duration: Duration(milliseconds: 4000),
@@ -184,8 +189,9 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                         content: Text(
                           'This action has been canceled.',
                           style: TextStyle(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: FlutterFlowTheme.of(
+                              context,
+                            ).secondaryBackground,
                           ),
                         ),
                         duration: Duration(milliseconds: 4000),
@@ -214,14 +220,19 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                         color: FlutterFlowTheme.of(context).tertiary,
                         size: 30.0,
                       ),
-                      Text(
-                        'Archive Routine',
-                        style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Garet',
-                              fontSize: 16.0,
-                              letterSpacing: 0.0,
-                              fontWeight: FontWeight.w600,
-                            ),
+                      Expanded(
+                        child: Text(
+                          'Archive Routine',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: FlutterFlowTheme.of(context).bodyMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                fontSize: 16.0,
+                                letterSpacing: 0.0,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
                       ),
                     ],
                   ),
@@ -233,13 +244,15 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  var confirmDialogResponse = await showDialog<bool>(
+                  var confirmDialogResponse =
+                      await showDialog<bool>(
                         context: context,
                         builder: (alertDialogContext) {
                           return AlertDialog(
                             title: Text('Delete  Routine'),
                             content: Text(
-                                'Are you sure you want to delete this routine and all files/corrections associated with it?'),
+                              'Are you sure you want to delete this routine and all files/corrections associated with it?',
+                            ),
                             actions: [
                               TextButton(
                                 onPressed: () =>
@@ -277,8 +290,9 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                         content: Text(
                           'Action cancelled.',
                           style: TextStyle(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: FlutterFlowTheme.of(
+                              context,
+                            ).secondaryBackground,
                           ),
                         ),
                         duration: Duration(milliseconds: 4000),
@@ -299,7 +313,7 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                     ),
                   ),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -308,14 +322,19 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                         color: FlutterFlowTheme.of(context).error,
                         size: 30.0,
                       ),
-                      Text(
-                        'Delete Routine',
-                        style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Garet',
-                              fontSize: 16.0,
-                              letterSpacing: 0.0,
-                              fontWeight: FontWeight.w600,
-                            ),
+                      Expanded(
+                        child: Text(
+                          'Delete Routine',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: FlutterFlowTheme.of(context).bodyMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                fontSize: 16.0,
+                                letterSpacing: 0.0,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
                       ),
                     ],
                   ),
@@ -333,12 +352,9 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                           BoxShadow(
                             blurRadius: 8.0,
                             color: Color(0xFF660012),
-                            offset: Offset(
-                              0.0,
-                              4.0,
-                            ),
+                            offset: Offset(0.0, 4.0),
                             spreadRadius: 0.0,
-                          )
+                          ),
                         ],
                       ),
                       child: FFButtonWidget(
@@ -349,17 +365,25 @@ class _RoutineChangeWidgetState extends State<RoutineChangeWidget> {
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              16.0, 0.0, 16.0, 0.0),
+                            16.0,
+                            0.0,
+                            16.0,
+                            0.0,
+                          ),
                           iconPadding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                          ),
                           color: FlutterFlowTheme.of(context).error,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Garet',
-                                    color: Colors.white,
-                                    fontSize: 14.0,
-                                    letterSpacing: 0.0,
-                                  ),
+                          textStyle: FlutterFlowTheme.of(context).titleSmall
+                              .override(
+                                fontFamily: 'Garet',
+                                color: Colors.white,
+                                fontSize: 14.0,
+                                letterSpacing: 0.0,
+                              ),
                           borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),

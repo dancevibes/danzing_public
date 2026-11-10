@@ -110,17 +110,11 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                     obscureText: false,
                     decoration: InputDecoration(
                       isDense: true,
-                      labelStyle:
-                          FlutterFlowTheme.of(context).labelMedium.override(
-                                fontFamily: 'Garet',
-                                letterSpacing: 0.0,
-                              ),
+                      labelStyle: FlutterFlowTheme.of(context).labelMedium
+                          .override(fontFamily: 'Garet', letterSpacing: 0.0),
                       hintText: 'TextField',
-                      hintStyle:
-                          FlutterFlowTheme.of(context).labelMedium.override(
-                                fontFamily: 'Garet',
-                                letterSpacing: 0.0,
-                              ),
+                      hintStyle: FlutterFlowTheme.of(context).labelMedium
+                          .override(fontFamily: 'Garet', letterSpacing: 0.0),
                       enabledBorder: OutlineInputBorder(
                         borderSide: BorderSide(
                           color: FlutterFlowTheme.of(context).secondary,
@@ -150,17 +144,19 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                         borderRadius: BorderRadius.circular(8.0),
                       ),
                       filled: true,
-                      fillColor:
-                          FlutterFlowTheme.of(context).secondaryBackground,
+                      fillColor: FlutterFlowTheme.of(
+                        context,
+                      ).secondaryBackground,
                     ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Garet',
-                          letterSpacing: 0.0,
-                        ),
+                      fontFamily: 'Garet',
+                      letterSpacing: 0.0,
+                    ),
                     cursorColor: FlutterFlowTheme.of(context).primaryText,
                     enableInteractiveSelection: true,
-                    validator:
-                        _model.textControllerValidator.asValidator(context),
+                    validator: _model.textControllerValidator.asValidator(
+                      context,
+                    ),
                   ),
                 ),
               ),
@@ -175,74 +171,87 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (widget!.isClass != true)
-                          Expanded(
-                            child: FlutterFlowChoiceChips(
-                              options: [
-                                ChipData('choreography'),
-                                ChipData('rehearsal'),
-                                ChipData('performance')
-                              ],
-                              onChanged: (val) async {
-                                safeSetState(() => _model.choiceChipsValue1 =
-                                    val?.firstOrNull);
-                                _model.selectedSubFolder =
-                                    _model.choiceChipsValue1;
-                                safeSetState(() {});
+                          FlutterFlowChoiceChips(
+                            options: [
+                              ChipData('choreography'),
+                              ChipData('rehearsal'),
+                              ChipData('performance'),
+                            ],
+                            onChanged: (val) async {
+                              safeSetState(
+                                () =>
+                                    _model.choiceChipsValue1 = val?.firstOrNull,
+                              );
+                              _model.selectedSubFolder =
+                                  _model.choiceChipsValue1;
+                              safeSetState(() {});
 
-                                await widget!.filesRef!
-                                    .update(createFilesRecordData(
+                              await widget!.filesRef!.update(
+                                createFilesRecordData(
                                   subFolder: _model.selectedSubFolder,
-                                ));
-                              },
-                              selectedChipStyle: ChipStyle(
-                                backgroundColor:
-                                    FlutterFlowTheme.of(context).cTAs,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
-                                      letterSpacing: 0.0,
-                                    ),
-                                iconColor: FlutterFlowTheme.of(context)
-                                    .primaryBackground,
-                                iconSize: 16.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 4.0, 12.0, 4.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(8.0),
+                                ),
+                              );
+                            },
+                            selectedChipStyle: ChipStyle(
+                              backgroundColor: FlutterFlowTheme.of(
+                                context,
+                              ).cTAs,
+                              textStyle: FlutterFlowTheme.of(context).bodyMedium
+                                  .override(
+                                    fontFamily: 'Garet',
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
+                                    letterSpacing: 0.0,
+                                  ),
+                              iconColor: FlutterFlowTheme.of(
+                                context,
+                              ).primaryBackground,
+                              iconSize: 16.0,
+                              labelPadding: EdgeInsetsDirectional.fromSTEB(
+                                12.0,
+                                4.0,
+                                12.0,
+                                4.0,
                               ),
-                              unselectedChipStyle: ChipStyle(
-                                backgroundColor: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryText,
-                                      letterSpacing: 0.0,
-                                    ),
-                                iconColor:
-                                    FlutterFlowTheme.of(context).secondaryText,
-                                iconSize: 16.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 4.0, 12.0, 4.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                              chipSpacing: 8.0,
-                              rowSpacing: 8.0,
-                              multiselect: false,
-                              initialized: _model.choiceChipsValue1 != null,
-                              alignment: WrapAlignment.start,
-                              controller: _model.choiceChipsValueController1 ??=
-                                  FormFieldController<List<String>>(
-                                [_model.file!.subFolder],
-                              ),
-                              wrapped: false,
+                              elevation: 0.0,
+                              borderRadius: BorderRadius.circular(8.0),
                             ),
+                            unselectedChipStyle: ChipStyle(
+                              backgroundColor: FlutterFlowTheme.of(
+                                context,
+                              ).secondaryBackground,
+                              textStyle: FlutterFlowTheme.of(context).bodyMedium
+                                  .override(
+                                    fontFamily: 'Garet',
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryText,
+                                    letterSpacing: 0.0,
+                                  ),
+                              iconColor: FlutterFlowTheme.of(
+                                context,
+                              ).secondaryText,
+                              iconSize: 16.0,
+                              labelPadding: EdgeInsetsDirectional.fromSTEB(
+                                12.0,
+                                4.0,
+                                12.0,
+                                4.0,
+                              ),
+                              elevation: 0.0,
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
+                            chipSpacing: 8.0,
+                            rowSpacing: 8.0,
+                            multiselect: false,
+                            initialized: _model.choiceChipsValue1 != null,
+                            alignment: WrapAlignment.start,
+                            controller: _model.choiceChipsValueController1 ??=
+                                FormFieldController<List<String>>([
+                                  _model.file!.subFolder,
+                                ]),
+                            wrapped: false,
                           ),
                       ].divide(SizedBox(width: 10.0)),
                     ),
@@ -262,55 +271,71 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                             options: [
                               ChipData('mark', Icons.draw_rounded),
                               ChipData('walkthrough', Icons.spoke_outlined),
-                              ChipData('full out', Icons.bolt_rounded)
+                              ChipData('full out', Icons.bolt_rounded),
                             ],
                             onChanged: (val) async {
-                              safeSetState(() =>
-                                  _model.choiceChipsValue2 = val?.firstOrNull);
-                              await widget!.filesRef!
-                                  .update(createFilesRecordData(
-                                vidClassify: _model.choiceChipsValue2,
-                              ));
+                              safeSetState(
+                                () =>
+                                    _model.choiceChipsValue2 = val?.firstOrNull,
+                              );
+                              await widget!.filesRef!.update(
+                                createFilesRecordData(
+                                  vidClassify: _model.choiceChipsValue2,
+                                ),
+                              );
                             },
                             selectedChipStyle: ChipStyle(
-                              backgroundColor:
-                                  FlutterFlowTheme.of(context).tertiary,
-                              textStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
+                              backgroundColor: FlutterFlowTheme.of(
+                                context,
+                              ).tertiary,
+                              textStyle: FlutterFlowTheme.of(context).bodyMedium
                                   .override(
                                     fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).primaryBackground,
                                     letterSpacing: 0.0,
                                   ),
                               iconColor: FlutterFlowTheme.of(context).secondary,
                               iconSize: 16.0,
                               labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 4.0, 12.0, 4.0),
+                                12.0,
+                                4.0,
+                                12.0,
+                                4.0,
+                              ),
                               elevation: 0.0,
-                              borderColor: FlutterFlowTheme.of(context)
-                                  .primaryBackground,
+                              borderColor: FlutterFlowTheme.of(
+                                context,
+                              ).primaryBackground,
                               borderRadius: BorderRadius.circular(12.0),
                             ),
                             unselectedChipStyle: ChipStyle(
-                              backgroundColor: FlutterFlowTheme.of(context)
-                                  .secondaryBackground,
-                              textStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
+                              backgroundColor: FlutterFlowTheme.of(
+                                context,
+                              ).secondaryBackground,
+                              textStyle: FlutterFlowTheme.of(context).bodyMedium
                                   .override(
                                     fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryText,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryText,
                                     letterSpacing: 0.0,
                                   ),
-                              iconColor: FlutterFlowTheme.of(context)
-                                  .secondaryBackground,
+                              iconColor: FlutterFlowTheme.of(
+                                context,
+                              ).secondaryBackground,
                               iconSize: 16.0,
                               labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 4.0, 12.0, 4.0),
+                                12.0,
+                                4.0,
+                                12.0,
+                                4.0,
+                              ),
                               elevation: 0.0,
-                              borderColor: FlutterFlowTheme.of(context)
-                                  .secondaryBackground,
+                              borderColor: FlutterFlowTheme.of(
+                                context,
+                              ).secondaryBackground,
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             chipSpacing: 8.0,
@@ -318,9 +343,7 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                             multiselect: false,
                             alignment: WrapAlignment.start,
                             controller: _model.choiceChipsValueController2 ??=
-                                FormFieldController<List<String>>(
-                              [],
-                            ),
+                                FormFieldController<List<String>>([]),
                             wrapped: false,
                           ),
                         ),
@@ -339,12 +362,9 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                           BoxShadow(
                             blurRadius: 8.0,
                             color: Color(0xFF660012),
-                            offset: Offset(
-                              0.0,
-                              4.0,
-                            ),
+                            offset: Offset(0.0, 4.0),
                             spreadRadius: 0.0,
-                          )
+                          ),
                         ],
                       ),
                       child: FFButtonWidget(
@@ -355,16 +375,24 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              16.0, 0.0, 16.0, 0.0),
+                            16.0,
+                            0.0,
+                            16.0,
+                            0.0,
+                          ),
                           iconPadding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                          ),
                           color: FlutterFlowTheme.of(context).error,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Garet',
-                                    color: Colors.white,
-                                    letterSpacing: 0.0,
-                                  ),
+                          textStyle: FlutterFlowTheme.of(context).titleSmall
+                              .override(
+                                fontFamily: 'Garet',
+                                color: Colors.white,
+                                letterSpacing: 0.0,
+                              ),
                           elevation: 0.0,
                           borderRadius: BorderRadius.circular(8.0),
                         ),
@@ -376,12 +404,9 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                           BoxShadow(
                             blurRadius: 8.0,
                             color: Color(0xFF0B005A),
-                            offset: Offset(
-                              0.0,
-                              4.0,
-                            ),
+                            offset: Offset(0.0, 4.0),
                             spreadRadius: 0.0,
-                          )
+                          ),
                         ],
                       ),
                       child: FFButtonWidget(
@@ -393,33 +418,38 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                                 content: Text(
                                   'Please enter the new file name.',
                                   style: TextStyle(
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                   ),
                                 ),
                                 duration: Duration(milliseconds: 4000),
-                                backgroundColor:
-                                    FlutterFlowTheme.of(context).error,
+                                backgroundColor: FlutterFlowTheme.of(
+                                  context,
+                                ).error,
                               ),
                             );
                           } else {
-                            await widget!.filesRef!
-                                .update(createFilesRecordData(
-                              fileName: _model.textController.text,
-                            ));
+                            await widget!.filesRef!.update(
+                              createFilesRecordData(
+                                fileName: _model.textController.text,
+                              ),
+                            );
                             context.safePop();
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
                                   'File updated!',
                                   style: TextStyle(
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryText,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).primaryText,
                                   ),
                                 ),
                                 duration: Duration(milliseconds: 4000),
-                                backgroundColor:
-                                    FlutterFlowTheme.of(context).success,
+                                backgroundColor: FlutterFlowTheme.of(
+                                  context,
+                                ).success,
                               ),
                             );
                           }
@@ -430,16 +460,24 @@ class _EditVidNameWidgetState extends State<EditVidNameWidget> {
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              16.0, 0.0, 16.0, 0.0),
+                            16.0,
+                            0.0,
+                            16.0,
+                            0.0,
+                          ),
                           iconPadding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                          ),
                           color: FlutterFlowTheme.of(context).primary,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Garet',
-                                    color: Colors.white,
-                                    letterSpacing: 0.0,
-                                  ),
+                          textStyle: FlutterFlowTheme.of(context).titleSmall
+                              .override(
+                                fontFamily: 'Garet',
+                                color: Colors.white,
+                                letterSpacing: 0.0,
+                              ),
                           elevation: 0.0,
                           borderRadius: BorderRadius.circular(8.0),
                         ),

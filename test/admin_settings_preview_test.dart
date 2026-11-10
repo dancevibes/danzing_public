@@ -4,6 +4,7 @@ import 'widget_preview_test_support.dart';
 
 void main() {
   testWidgets('Preview AdminSettingsWidget', (tester) async {
+    setPreviewAuthenticatedUser();
     await pumpWidgetPreview(tester, AdminSettingsWidget());
 
     expect(find.byType(AdminSettingsWidget), findsOneWidget);

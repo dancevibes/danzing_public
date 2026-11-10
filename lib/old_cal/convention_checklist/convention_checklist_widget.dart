@@ -53,12 +53,9 @@ class _ConventionChecklistWidgetState extends State<ConventionChecklistWidget> {
           BoxShadow(
             blurRadius: 12.0,
             color: Color(0xFFA64708),
-            offset: Offset(
-              0.0,
-              3.0,
-            ),
+            offset: Offset(0.0, 3.0),
             spreadRadius: 0.0,
-          )
+          ),
         ],
         borderRadius: BorderRadius.circular(12.0),
         border: Border.all(
@@ -80,12 +77,12 @@ class _ConventionChecklistWidgetState extends State<ConventionChecklistWidget> {
                     'Conventions',
                     textAlign: TextAlign.center,
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Garet',
-                          color: FlutterFlowTheme.of(context).conventions,
-                          fontSize: 20.0,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      fontFamily: 'Garet',
+                      color: FlutterFlowTheme.of(context).conventions,
+                      fontSize: 20.0,
+                      letterSpacing: 0.0,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 Builder(
@@ -105,43 +102,47 @@ class _ConventionChecklistWidgetState extends State<ConventionChecklistWidget> {
                           mainAxisSize: MainAxisSize.max,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onDoubleTap: () async {
-                                await Clipboard.setData(
-                                    ClipboardData(text: danceItem));
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Checklist item copied!',
-                                      style: TextStyle(
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondaryBackground,
+                            Expanded(
+                              child: InkWell(
+                                splashColor: Colors.transparent,
+                                focusColor: Colors.transparent,
+                                hoverColor: Colors.transparent,
+                                highlightColor: Colors.transparent,
+                                onDoubleTap: () async {
+                                  await Clipboard.setData(
+                                    ClipboardData(text: danceItem),
+                                  );
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        'Checklist item copied!',
+                                        style: TextStyle(
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).secondaryBackground,
+                                        ),
                                       ),
+                                      duration: Duration(milliseconds: 4000),
+                                      backgroundColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).success,
                                     ),
-                                    duration: Duration(milliseconds: 4000),
-                                    backgroundColor:
-                                        FlutterFlowTheme.of(context).success,
+                                  );
+                                },
+                                child: Text(
+                                  valueOrDefault<String>(
+                                    functions
+                                        .getChecklist('Convention')
+                                        ?.elementAtOrNull(danceIndex),
+                                    'dance',
                                   ),
-                                );
-                              },
-                              child: Text(
-                                valueOrDefault<String>(
-                                  functions
-                                      .getChecklist('Convention')
-                                      ?.elementAtOrNull(danceIndex),
-                                  'dance',
+                                  style: FlutterFlowTheme.of(context).bodyMedium
+                                      .override(
+                                        fontFamily: 'Garet',
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                 ),
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w500,
-                                    ),
                               ),
                             ),
                           ],

@@ -697,9 +697,8 @@ class _HomePageWidgetState extends State<HomePageWidget>
                   ),
                 ),
               ),
-              if (valueOrDefault<bool>(
-                      currentUserDocument?.onboarding, false) ==
-                  false)
+              if (currentUserDocument?.onboarding == false &&
+                  currentUserDocument?.teamRef != null)
                 Align(
                   alignment: AlignmentDirectional(0.0, 0.0),
                   child: AuthUserStreamWidget(

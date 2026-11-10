@@ -14,10 +14,7 @@ import 'event_countdown_model.dart';
 export 'event_countdown_model.dart';
 
 class EventCountdownWidget extends StatefulWidget {
-  const EventCountdownWidget({
-    super.key,
-    required this.eventR,
-  });
+  const EventCountdownWidget({super.key, required this.eventR});
 
   final TimelineEventsRecord? eventR;
 
@@ -66,9 +63,9 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
   }
 
   Color get _eventColor => eventTypeColor(
-        widget.eventR?.eventType,
-        legacyPriority: widget.eventR?.priority,
-      );
+    widget.eventR?.eventType,
+    legacyPriority: widget.eventR?.priority,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -87,182 +84,174 @@ class _EventCountdownWidgetState extends State<EventCountdownWidget> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
-            valueOrDefault<String>(
-              widget!.eventR?.title,
-              'title',
-            ),
+            valueOrDefault<String>(widget!.eventR?.title, 'title'),
             style: FlutterFlowTheme.of(context).labelMedium.override(
-                  fontFamily: 'Garet',
-                  color: FlutterFlowTheme.of(context).primaryText,
-                  fontSize: 18.0,
-                  letterSpacing: 0.0,
-                  fontWeight: FontWeight.w600,
-                  lineHeight: 1.4,
-                ),
+              fontFamily: 'Garet',
+              color: FlutterFlowTheme.of(context).primaryText,
+              fontSize: 18.0,
+              letterSpacing: 0.0,
+              fontWeight: FontWeight.w600,
+              lineHeight: 1.4,
+            ),
           ),
           if (widget!.eventR?.eventType.isNotEmpty == true)
             Text(
               widget!.eventR!.eventType,
               style: FlutterFlowTheme.of(context).labelSmall.override(
+                fontFamily: 'Garet',
+                color: _eventColor,
+                fontSize: 10.0,
+                letterSpacing: 0.3,
+              ),
+            ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      valueOrDefault<String>(_model.days?.toString(), '0'),
+                      style: FlutterFlowTheme.of(context).headlineLarge
+                          .override(
+                            fontFamily: 'Garet',
+                            color: _eventColor,
+                            letterSpacing: 0.0,
+                            fontWeight: FontWeight.bold,
+                            lineHeight: 1.4,
+                          ),
+                    ),
+                    Text(
+                      'days',
+                      style: FlutterFlowTheme.of(context).labelSmall.override(
+                        fontFamily: 'Garet',
+                        color: FlutterFlowTheme.of(context).secondaryText,
+                        letterSpacing: 0.0,
+                        fontWeight: FontWeight.w500,
+                        lineHeight: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  ':',
+                  style: FlutterFlowTheme.of(context).headlineLarge.override(
                     fontFamily: 'Garet',
                     color: _eventColor,
-                    fontSize: 10.0,
-                    letterSpacing: 0.3,
+                    letterSpacing: 0.0,
+                    lineHeight: 1.4,
                   ),
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      valueOrDefault<String>(_model.hours?.toString(), '0'),
+                      style: FlutterFlowTheme.of(context).headlineLarge
+                          .override(
+                            fontFamily: 'Garet',
+                            color: _eventColor,
+                            letterSpacing: 0.0,
+                            fontWeight: FontWeight.bold,
+                            lineHeight: 1.4,
+                          ),
+                    ),
+                    Text(
+                      'hours',
+                      style: FlutterFlowTheme.of(context).labelSmall.override(
+                        fontFamily: 'Garet',
+                        color: FlutterFlowTheme.of(context).secondaryText,
+                        letterSpacing: 0.0,
+                        fontWeight: FontWeight.w500,
+                        lineHeight: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  ':',
+                  style: FlutterFlowTheme.of(context).headlineLarge.override(
+                    fontFamily: 'Garet',
+                    color: _eventColor,
+                    letterSpacing: 0.0,
+                    lineHeight: 1.4,
+                  ),
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      valueOrDefault<String>(_model.mins?.toString(), '0'),
+                      style: FlutterFlowTheme.of(context).headlineLarge
+                          .override(
+                            fontFamily: 'Garet',
+                            color: _eventColor,
+                            letterSpacing: 0.0,
+                            fontWeight: FontWeight.bold,
+                            lineHeight: 1.4,
+                          ),
+                    ),
+                    Text(
+                      'mins',
+                      style: FlutterFlowTheme.of(context).labelSmall.override(
+                        fontFamily: 'Garet',
+                        color: FlutterFlowTheme.of(context).secondaryText,
+                        letterSpacing: 0.0,
+                        fontWeight: FontWeight.w500,
+                        lineHeight: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  ':',
+                  style: FlutterFlowTheme.of(context).headlineLarge.override(
+                    fontFamily: 'Garet',
+                    color: _eventColor,
+                    letterSpacing: 0.0,
+                    lineHeight: 1.4,
+                  ),
+                ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      valueOrDefault<String>(_model.secs?.toString(), '0'),
+                      style: FlutterFlowTheme.of(context).headlineLarge
+                          .override(
+                            fontFamily: 'Garet',
+                            color: _eventColor,
+                            letterSpacing: 0.0,
+                            fontWeight: FontWeight.bold,
+                            lineHeight: 1.4,
+                          ),
+                    ),
+                    Text(
+                      'secs',
+                      style: FlutterFlowTheme.of(context).labelSmall.override(
+                        fontFamily: 'Garet',
+                        color: FlutterFlowTheme.of(context).secondaryText,
+                        letterSpacing: 0.0,
+                        fontWeight: FontWeight.w500,
+                        lineHeight: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ].divide(SizedBox(width: 16.0)),
             ),
-          Row(
-            mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    valueOrDefault<String>(
-                      _model.days?.toString(),
-                      '0',
-                    ),
-                    style: FlutterFlowTheme.of(context).headlineLarge.override(
-                          fontFamily: 'Garet',
-                          color: _eventColor,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.bold,
-                          lineHeight: 1.4,
-                        ),
-                  ),
-                  Text(
-                    'days',
-                    style: FlutterFlowTheme.of(context).labelSmall.override(
-                          fontFamily: 'Garet',
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w500,
-                          lineHeight: 1.4,
-                        ),
-                  ),
-                ],
-              ),
-              Text(
-                ':',
-                style: FlutterFlowTheme.of(context).headlineLarge.override(
-                      fontFamily: 'Garet',
-                      color: _eventColor,
-                      letterSpacing: 0.0,
-                      lineHeight: 1.4,
-                    ),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    valueOrDefault<String>(
-                      _model.hours?.toString(),
-                      '0',
-                    ),
-                    style: FlutterFlowTheme.of(context).headlineLarge.override(
-                          fontFamily: 'Garet',
-                          color: _eventColor,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.bold,
-                          lineHeight: 1.4,
-                        ),
-                  ),
-                  Text(
-                    'hours',
-                    style: FlutterFlowTheme.of(context).labelSmall.override(
-                          fontFamily: 'Garet',
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w500,
-                          lineHeight: 1.4,
-                        ),
-                  ),
-                ],
-              ),
-              Text(
-                ':',
-                style: FlutterFlowTheme.of(context).headlineLarge.override(
-                      fontFamily: 'Garet',
-                      color: _eventColor,
-                      letterSpacing: 0.0,
-                      lineHeight: 1.4,
-                    ),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    valueOrDefault<String>(
-                      _model.mins?.toString(),
-                      '0',
-                    ),
-                    style: FlutterFlowTheme.of(context).headlineLarge.override(
-                          fontFamily: 'Garet',
-                          color: _eventColor,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.bold,
-                          lineHeight: 1.4,
-                        ),
-                  ),
-                  Text(
-                    'mins',
-                    style: FlutterFlowTheme.of(context).labelSmall.override(
-                          fontFamily: 'Garet',
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w500,
-                          lineHeight: 1.4,
-                        ),
-                  ),
-                ],
-              ),
-              Text(
-                ':',
-                style: FlutterFlowTheme.of(context).headlineLarge.override(
-                      fontFamily: 'Garet',
-                      color: _eventColor,
-                      letterSpacing: 0.0,
-                      lineHeight: 1.4,
-                    ),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    valueOrDefault<String>(
-                      _model.secs?.toString(),
-                      '0',
-                    ),
-                    style: FlutterFlowTheme.of(context).headlineLarge.override(
-                          fontFamily: 'Garet',
-                          color: _eventColor,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.bold,
-                          lineHeight: 1.4,
-                        ),
-                  ),
-                  Text(
-                    'secs',
-                    style: FlutterFlowTheme.of(context).labelSmall.override(
-                          fontFamily: 'Garet',
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w500,
-                          lineHeight: 1.4,
-                        ),
-                  ),
-                ],
-              ),
-            ].divide(SizedBox(width: 16.0)),
           ),
         ].divide(SizedBox(height: 16.0)),
       ),

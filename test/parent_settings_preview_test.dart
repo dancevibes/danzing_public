@@ -4,6 +4,7 @@ import 'widget_preview_test_support.dart';
 
 void main() {
   testWidgets('Preview ParentSettingsWidget', (tester) async {
+    setPreviewAuthenticatedUser();
     await pumpWidgetPreview(tester, ParentSettingsWidget());
 
     expect(find.byType(ParentSettingsWidget), findsOneWidget);

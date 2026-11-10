@@ -122,195 +122,182 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
         ),
         body: SafeArea(
           top: true,
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              StreamBuilder<RoutinesRecord>(
-                stream: RoutinesRecord.getDocument(widget!.routineRef!),
-                builder: (context, snapshot) {
-                  // Customize what your widget looks like when it's loading.
-                  if (!snapshot.hasData) {
-                    return Center(
-                      child: LinearProgressIndicator(
-                        color: FlutterFlowTheme.of(context).primary,
-                      ),
-                    );
-                  }
+          child: StreamBuilder<RoutinesRecord>(
+            stream: RoutinesRecord.getDocument(widget!.routineRef!),
+            builder: (context, snapshot) {
+              // Customize what your widget looks like when it's loading.
+              if (!snapshot.hasData) {
+                return Center(
+                  child: LinearProgressIndicator(
+                    color: FlutterFlowTheme.of(context).primary,
+                  ),
+                );
+              }
 
-                  final containerRoutinesRecord = snapshot.data!;
+              final containerRoutinesRecord = snapshot.data!;
 
-                  return Container(
-                    width: MediaQuery.sizeOf(context).width,
-                    height: MediaQuery.sizeOf(context).height,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          FlutterFlowTheme.of(context).fileGradientBase,
-                          FlutterFlowTheme.of(context).fileGradientStop
-                        ],
-                        stops: [0.0, 0.75],
-                        begin: AlignmentDirectional(-0.34, 1.0),
-                        end: AlignmentDirectional(0.34, -1.0),
-                      ),
-                      borderRadius: BorderRadius.circular(12.0),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsetsDirectional.fromSTEB(
-                          30.0, 10.0, 30.0, 10.0),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
-                          RichText(
-                            textScaler: MediaQuery.of(context).textScaler,
-                            text: TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: containerRoutinesRecord.routineName,
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        fontFamily: 'Garet',
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        fontSize: 24.0,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w600,
-                                        fontStyle: FontStyle.italic,
-                                      ),
-                                ),
-                                TextSpan(
-                                  text: '  Files',
-                                  style: TextStyle(
-                                    color: FlutterFlowTheme.of(context).primary,
-                                  ),
-                                )
-                              ],
-                              style: FlutterFlowTheme.of(context)
-                                  .bodyMedium
+              return Container(
+                width: MediaQuery.sizeOf(context).width,
+                height: MediaQuery.sizeOf(context).height,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      FlutterFlowTheme.of(context).fileGradientBase,
+                      FlutterFlowTheme.of(context).fileGradientStop,
+                    ],
+                    stops: [0.0, 0.75],
+                    begin: AlignmentDirectional(-0.34, 1.0),
+                    end: AlignmentDirectional(0.34, -1.0),
+                  ),
+                  borderRadius: BorderRadius.circular(12.0),
+                ),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    30.0,
+                    10.0,
+                    30.0,
+                    10.0,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      RichText(
+                        textScaler: MediaQuery.of(context).textScaler,
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: containerRoutinesRecord.routineName,
+                              style: FlutterFlowTheme.of(context).bodyMedium
                                   .override(
                                     fontFamily: 'Garet',
+                                    color: FlutterFlowTheme.of(context).primary,
                                     fontSize: 24.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.w600,
+                                    fontStyle: FontStyle.italic,
                                   ),
                             ),
-                            textAlign: TextAlign.center,
-                          ).animateOnPageLoad(
-                              animationsMap['richTextOnPageLoadAnimation']!),
-                          Row(
-                            mainAxisSize: MainAxisSize.max,
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  boxShadow: [
-                                    BoxShadow(
-                                      blurRadius: 8.0,
-                                      color: Color(0xFF0B005A),
-                                      offset: Offset(
-                                        0.0,
-                                        4.0,
-                                      ),
-                                      spreadRadius: 0.0,
-                                    )
-                                  ],
+                            TextSpan(
+                              text: '  Files',
+                              style: TextStyle(
+                                color: FlutterFlowTheme.of(context).primary,
+                              ),
+                            ),
+                          ],
+                          style: FlutterFlowTheme.of(context).bodyMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                fontSize: 24.0,
+                                letterSpacing: 0.0,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                        textAlign: TextAlign.center,
+                      ).animateOnPageLoad(
+                        animationsMap['richTextOnPageLoadAnimation']!,
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  blurRadius: 8.0,
+                                  color: Color(0xFF0B005A),
+                                  offset: Offset(0.0, 4.0),
+                                  spreadRadius: 0.0,
                                 ),
-                                child: Builder(
-                                  builder: (context) => FlutterFlowIconButton(
-                                    borderRadius: 12.0,
-                                    borderWidth: 40.0,
-                                    buttonSize: 40.0,
-                                    fillColor:
-                                        FlutterFlowTheme.of(context).primary,
-                                    icon: Icon(
-                                      Icons.upload,
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryBackground,
-                                      size: 27.0,
-                                    ),
-                                    onPressed: () async {
-                                      await showDialog(
-                                        context: context,
-                                        builder: (dialogContext) {
-                                          return Dialog(
-                                            elevation: 0,
-                                            insetPadding: EdgeInsets.zero,
-                                            backgroundColor: Colors.transparent,
-                                            alignment: AlignmentDirectional(
-                                                    0.0, 0.0)
-                                                .resolve(
-                                                    Directionality.of(context)),
-                                            child: GestureDetector(
-                                              onTap: () {
-                                                FocusScope.of(dialogContext)
-                                                    .unfocus();
-                                                FocusManager
-                                                    .instance.primaryFocus
-                                                    ?.unfocus();
-                                              },
-                                              child: UploadPickerWidget(
-                                                routineRef:
-                                                    containerRoutinesRecord
-                                                        .reference,
-                                              ),
-                                            ),
-                                          );
-                                        },
+                              ],
+                            ),
+                            child: Builder(
+                              builder: (context) => FlutterFlowIconButton(
+                                borderRadius: 12.0,
+                                borderWidth: 40.0,
+                                buttonSize: 40.0,
+                                fillColor: FlutterFlowTheme.of(context).primary,
+                                icon: Icon(
+                                  Icons.upload,
+                                  color: FlutterFlowTheme.of(
+                                    context,
+                                  ).primaryBackground,
+                                  size: 27.0,
+                                ),
+                                onPressed: () async {
+                                  await showDialog(
+                                    context: context,
+                                    builder: (dialogContext) {
+                                      return Dialog(
+                                        elevation: 0,
+                                        insetPadding: EdgeInsets.zero,
+                                        backgroundColor: Colors.transparent,
+                                        alignment: AlignmentDirectional(
+                                          0.0,
+                                          0.0,
+                                        ).resolve(Directionality.of(context)),
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            FocusScope.of(
+                                              dialogContext,
+                                            ).unfocus();
+                                            FocusManager.instance.primaryFocus
+                                                ?.unfocus();
+                                          },
+                                          child: UploadPickerWidget(
+                                            routineRef: containerRoutinesRecord
+                                                .reference,
+                                          ),
+                                        ),
                                       );
                                     },
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          StreamBuilder<List<FilesRecord>>(
-                            stream: queryFilesRecord(
-                              queryBuilder: (filesRecord) => filesRecord
-                                  .where(
-                                    'routineRef',
-                                    isEqualTo: widget!.routineRef,
-                                  )
-                                  .where(
-                                    'fileType',
-                                    isEqualTo: 'video',
-                                  ),
-                            ),
-                            builder: (context, snapshot) {
-                              // Customize what your widget looks like when it's loading.
-                              if (!snapshot.hasData) {
-                                return Center(
-                                  child: LinearProgressIndicator(
-                                    color: FlutterFlowTheme.of(context).primary,
-                                  ),
-                                );
-                              }
-                              List<FilesRecord> listViewFilesRecordList =
-                                  filterAndSortList(
-                                    items: snapshot.data!,
-                                    query: _listSearchController.text,
-                                    searchableText: (file) =>
-                                        '${file.fileName} ${file.musicName}',
-                                    date: (file) => file.createdAt,
-                                    sort: _listSort,
                                   );
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      StreamBuilder<List<FilesRecord>>(
+                        stream: queryFilesRecord(
+                          queryBuilder: (filesRecord) => filesRecord
+                              .where(
+                                'routineRef',
+                                isEqualTo: widget!.routineRef,
+                              )
+                              .where('fileType', isEqualTo: 'video'),
+                        ),
+                        builder: (context, snapshot) {
+                          // Customize what your widget looks like when it's loading.
+                          if (!snapshot.hasData) {
+                            return Center(
+                              child: LinearProgressIndicator(
+                                color: FlutterFlowTheme.of(context).primary,
+                              ),
+                            );
+                          }
+                          List<FilesRecord> listViewFilesRecordList =
+                              filterAndSortList(
+                                items: snapshot.data!,
+                                query: _listSearchController.text,
+                                searchableText: (file) =>
+                                    '${file.fileName} ${file.musicName}',
+                                date: (file) => file.createdAt,
+                                sort: _listSort,
+                              );
 
-                              return Column(
-                                children: [
-                                  GlobalListControls(
-                                    controller: _listSearchController,
-                                    sort: _listSort,
-                                    hintText: 'Search files...',
-                                    onQueryChanged: (_) => safeSetState(() {}),
-                                    onSortChanged: (value) =>
-                                        safeSetState(() => _listSort = value),
-                                  ),
-                                  ListView.separated(
-                                padding: EdgeInsets.fromLTRB(
-                                  0,
-                                  5.0,
-                                  0,
-                                  0,
-                                ),
+                          return Column(
+                            children: [
+                              GlobalListControls(
+                                controller: _listSearchController,
+                                sort: _listSort,
+                                hintText: 'Search files...',
+                                onQueryChanged: (_) => safeSetState(() {}),
+                                onSortChanged: (value) =>
+                                    safeSetState(() => _listSort = value),
+                              ),
+                              ListView.separated(
+                                padding: EdgeInsets.fromLTRB(0, 5.0, 0, 0),
                                 shrinkWrap: true,
                                 scrollDirection: Axis.vertical,
                                 itemCount: listViewFilesRecordList.length,
@@ -352,8 +339,9 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                       },
                                       onLongPress: () async {
                                         if (valueOrDefault(
-                                                currentUserDocument?.userRole,
-                                                '') !=
+                                              currentUserDocument?.userRole,
+                                              '',
+                                            ) !=
                                             'parent') {
                                           if (listViewFilesRecord
                                               .hasVideoUrl()) {
@@ -367,17 +355,21 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                                       Colors.transparent,
                                                   alignment:
                                                       AlignmentDirectional(
-                                                              0.0, 0.0)
-                                                          .resolve(
-                                                              Directionality.of(
-                                                                  context)),
+                                                        0.0,
+                                                        0.0,
+                                                      ).resolve(
+                                                        Directionality.of(
+                                                          context,
+                                                        ),
+                                                      ),
                                                   child: GestureDetector(
                                                     onTap: () {
                                                       FocusScope.of(
-                                                              dialogContext)
-                                                          .unfocus();
+                                                        dialogContext,
+                                                      ).unfocus();
                                                       FocusManager
-                                                          .instance.primaryFocus
+                                                          .instance
+                                                          .primaryFocus
                                                           ?.unfocus();
                                                     },
                                                     child: EditVidNameWidget(
@@ -405,21 +397,24 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                         }
                                       },
                                       child: ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(12.0),
+                                        borderRadius: BorderRadius.circular(
+                                          12.0,
+                                        ),
                                         child: Container(
                                           width: 500.0,
                                           height: 90.0,
                                           decoration: BoxDecoration(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                            borderRadius:
-                                                BorderRadius.circular(12.0),
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
+                                            borderRadius: BorderRadius.circular(
+                                              12.0,
+                                            ),
                                             shape: BoxShape.rectangle,
                                             border: Border.all(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .video,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).video,
                                               width: 4.0,
                                             ),
                                           ),
@@ -442,38 +437,39 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                                                   Text(
                                                     listViewFilesRecord
                                                         .fileName,
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
+                                                    style:
+                                                        FlutterFlowTheme.of(
+                                                          context,
+                                                        ).bodyMedium.override(
                                                           fontFamily: 'Garet',
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryText,
+                                                          color:
+                                                              FlutterFlowTheme.of(
+                                                                context,
+                                                              ).primaryText,
                                                           fontSize: 18.0,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.w600,
                                                         ),
                                                   ),
-                                                ].addToEnd(
-                                                    SizedBox(width: 5.0)),
+                                                ].addToEnd(SizedBox(width: 5.0)),
                                               ),
                                               Text(
                                                 dateTimeFormat(
-                                                    "yMd",
-                                                    listViewFilesRecord
-                                                        .createdAt!),
+                                                  "yMd",
+                                                  listViewFilesRecord
+                                                      .createdAt!,
+                                                ),
                                                 style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          fontFamily: 'Garet',
-                                                          fontSize: 12.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.normal,
-                                                        ),
+                                                    FlutterFlowTheme.of(
+                                                      context,
+                                                    ).bodyMedium.override(
+                                                      fontFamily: 'Garet',
+                                                      fontSize: 12.0,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FontWeight.normal,
+                                                    ),
                                               ),
                                             ],
                                           ),
@@ -485,15 +481,13 @@ class _ClassFilesPageWidgetState extends State<ClassFilesPageWidget>
                               ),
                             ],
                           );
-                            },
-                          ),
-                        ].divide(SizedBox(height: 3.0)),
+                        },
                       ),
-                    ),
-                  );
-                },
-              ),
-            ],
+                    ].divide(SizedBox(height: 3.0)),
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ),

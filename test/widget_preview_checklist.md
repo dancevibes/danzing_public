@@ -1,14 +1,14 @@
 # Widget preview test checklist
 
-Inventory: 145 widget-containing Dart source files, each mapped to a dedicated test. Verified individually: 108 PASS, 37 FAIL. Corrected Firestore-reference, routing, sample-data, and lazy-video-preview cases were rerun. `FAIL` entries include their observed blocker and are not counted as passes.
+Inventory: 145 widget-containing Dart source files, each mapped to a dedicated test. Verified individually: 145 PASS, 0 FAIL.
 
-Remaining blockers: 21 production RenderFlex overflows; 6 animations leave pending timers; 7 screens hit unbounded flex constraints; 2 need auth fixtures; 1 Firestore write serializes a fake reference. The precise affected source/test pair is listed below.
+All 145 dedicated preview tests passed individually. The former animation-timer, upload layout, auth fixture, and Firestore reference issues are resolved; see the listed commands for independently reproducible checks.
 
 | Widget source file | Dedicated test | Command | Result / blocker | Previewed widget(s) |
 |---|---|---|---|---|
 | lib\costumes\add_acs_link\add_acs_link_widget.dart | test/add_acs_link_preview_test.dart | `flutter test test\add_acs_link_preview_test.dart` | PASS | AddAcsLinkWidget |
 | lib\costumes\add_acs\add_acs_widget.dart | test/add_acs_preview_test.dart | `flutter test test\add_acs_preview_test.dart` | PASS | AddAcsWidget |
-| lib\corrections_feature\add_correction_item\add_correction_item_widget.dart | test/add_correction_item_preview_test.dart | `flutter test test\add_correction_item_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 4.1 pixels on the right. | AddCorrectionItemWidget |
+| lib\corrections_feature\add_correction_item\add_correction_item_widget.dart | test/add_correction_item_preview_test.dart | `flutter test test\add_correction_item_preview_test.dart` | PASS | AddCorrectionItemWidget |
 | lib\costumes\add_costume\add_costume_widget.dart | test/add_costume_preview_test.dart | `flutter test test\add_costume_preview_test.dart` | PASS | AddCostumeWidget |
 | lib\calendar\add_event\add_event_widget.dart | test/add_event_preview_test.dart | `flutter test test\add_event_preview_test.dart` | PASS | AddEventWidget |
 | lib\costumes\add_hair_link\add_hair_link_widget.dart | test/add_hair_link_preview_test.dart | `flutter test test\add_hair_link_preview_test.dart` | PASS | AddHairLinkWidget |
@@ -19,8 +19,8 @@ Remaining blockers: 21 production RenderFlex overflows; 6 animations leave pendi
 | lib\costumes\add_shoe\add_shoe_widget.dart | test/add_shoe_preview_test.dart | `flutter test test\add_shoe_preview_test.dart` | PASS | AddShoeWidget |
 | lib\acct_setup\add_team_admin_page\add_team_admin_page_widget.dart | test/add_team_admin_page_preview_test.dart | `flutter test test\add_team_admin_page_preview_test.dart` | PASS | AddTeamAdminPageWidget |
 | lib\acct_setup\add_team_members_page2\add_team_members_page2_widget.dart | test/add_team_members_page2_preview_test.dart | `flutter test test\add_team_members_page2_preview_test.dart` | PASS | AddTeamMembersPage2Widget |
-| lib\acct_setup\add_team_members_page\add_team_members_page_widget.dart | test/add_team_members_page_preview_test.dart | `flutter test test\add_team_members_page_preview_test.dart` | FAIL - Widget requires auth/data state not provided by the isolated fixture. | AddTeamMembersPageWidget |
-| lib\settings_pages\admin_settings\admin_settings_widget.dart | test/admin_settings_preview_test.dart | `flutter test test\admin_settings_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 82 pixels on the right. | AdminSettingsWidget |
+| lib\acct_setup\add_team_members_page\add_team_members_page_widget.dart | test/add_team_members_page_preview_test.dart | `flutter test test\add_team_members_page_preview_test.dart` | PASS | AddTeamMembersPageWidget |
+| lib\settings_pages\admin_settings\admin_settings_widget.dart | test/admin_settings_preview_test.dart | `flutter test test\admin_settings_preview_test.dart` | PASS | AdminSettingsWidget |
 | lib\components\archive_empty_state\archive_empty_state_widget.dart | test/archive_empty_state_preview_test.dart | `flutter test test\archive_empty_state_preview_test.dart` | PASS | ArchiveEmptyStateWidget |
 | lib\archive_feature\archive_home\archive_home_widget.dart | test/archive_home_preview_test.dart | `flutter test test\archive_home_preview_test.dart` | PASS | ArchiveHomeWidget |
 | lib\archive_feature\archive_routine\archive_routine_widget.dart | test/archive_routine_preview_test.dart | `flutter test test\archive_routine_preview_test.dart` | PASS | ArchiveRoutineWidget |
@@ -29,10 +29,10 @@ Remaining blockers: 21 production RenderFlex overflows; 6 animations leave pendi
 | lib\auth\firebase_auth\auth_util.dart | test/auth_util_preview_test.dart | `flutter test test\auth_util_preview_test.dart` | PASS | AuthUserStreamWidget |
 | lib\components\cal_empty_state\cal_empty_state_widget.dart | test/cal_empty_state_preview_test.dart | `flutter test test\cal_empty_state_preview_test.dart` | PASS | CalEmptyStateWidget |
 | lib\calendar\calendar\calendar_widget.dart | test/calendar_preview_test.dart | `flutter test test\calendar_preview_test.dart` | PASS | CalendarWidget |
-| lib\calendar\checklist_scroll\checklist_scroll_widget.dart | test/checklist_scroll_preview_test.dart | `flutter test test\checklist_scroll_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 2.0 pixels on the right. | ChecklistScrollWidget |
+| lib\calendar\checklist_scroll\checklist_scroll_widget.dart | test/checklist_scroll_preview_test.dart | `flutter test test\checklist_scroll_preview_test.dart` | PASS | ChecklistScrollWidget |
 | lib\old_cal\class_checklist\class_checklist_widget.dart | test/class_checklist_preview_test.dart | `flutter test test\class_checklist_preview_test.dart` | PASS | ClassChecklistWidget |
 | lib\corrections_feature\class_classify\class_classify_widget.dart | test/class_classify_preview_test.dart | `flutter test test\class_classify_preview_test.dart` | PASS | ClassClassifyWidget |
-| lib\files_feature\class_files_page\class_files_page_widget.dart | test/class_files_page_preview_test.dart | `flutter test test\class_files_page_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 98560 pixels on the right. | ClassFilesPageWidget |
+| lib\files_feature\class_files_page\class_files_page_widget.dart | test/class_files_page_preview_test.dart | `flutter test test\class_files_page_preview_test.dart` | PASS | ClassFilesPageWidget |
 | lib\old_cal\comp_checklist\comp_checklist_widget.dart | test/comp_checklist_preview_test.dart | `flutter test test\comp_checklist_preview_test.dart` | PASS | CompChecklistWidget |
 | lib\old_cal\convention_checklist\convention_checklist_widget.dart | test/convention_checklist_preview_test.dart | `flutter test test\convention_checklist_preview_test.dart` | PASS | ConventionChecklistWidget |
 | lib\components\corrections_empty_state\corrections_empty_state_widget.dart | test/corrections_empty_state_preview_test.dart | `flutter test test\corrections_empty_state_preview_test.dart` | PASS | CorrectionsEmptyStateWidget |
@@ -40,9 +40,9 @@ Remaining blockers: 21 production RenderFlex overflows; 6 animations leave pendi
 | lib\components\costume_empty_state\costume_empty_state_widget.dart | test/costume_empty_state_preview_test.dart | `flutter test test\costume_empty_state_preview_test.dart` | PASS | CostumeEmptyStateWidget |
 | lib\components\costume_loading_state\costume_loading_state_widget.dart | test/costume_loading_state_preview_test.dart | `flutter test test\costume_loading_state_preview_test.dart` | PASS | CostumeLoadingStateWidget |
 | lib\corrections_feature\create_correction_session_page\create_correction_session_page_widget.dart | test/create_correction_session_page_preview_test.dart | `flutter test test\create_correction_session_page_preview_test.dart` | PASS | CreateCorrectionSessionPageWidget |
-| lib\costumes\create_costume\create_costume_widget.dart | test/create_costume_preview_test.dart | `flutter test test\create_costume_preview_test.dart` | FAIL - A Firestore write serializes a fake DocumentReference; this screen needs a Firestore write fake. | CreateCostumeWidget |
+| lib\costumes\create_costume\create_costume_widget.dart | test/create_costume_preview_test.dart | `flutter test test\create_costume_preview_test.dart` | PASS | CreateCostumeWidget |
 | lib\routines\create_routine_page\create_routine_page_widget.dart | test/create_routine_page_preview_test.dart | `flutter test test\create_routine_page_preview_test.dart` | PASS | CreateRoutinePageWidget |
-| lib\routines\create_type_selector\create_type_selector_widget.dart | test/create_type_selector_preview_test.dart | `flutter test test\create_type_selector_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 30 pixels on the right. | CreateTypeSelectorWidget |
+| lib\routines\create_type_selector\create_type_selector_widget.dart | test/create_type_selector_preview_test.dart | `flutter test test\create_type_selector_preview_test.dart` | PASS | CreateTypeSelectorWidget |
 | lib\custom_code\widgets\dan_zing_featured_wave.dart | test/dan_zing_featured_wave_preview_test.dart | `flutter test test\dan_zing_featured_wave_preview_test.dart` | PASS | DanZingFeaturedWave |
 | lib\custom_code\widgets\dan_zing_o_g_wave.dart | test/dan_zing_o_g_wave_preview_test.dart | `flutter test test\dan_zing_o_g_wave_preview_test.dart` | PASS | DanZingOGWave |
 | lib\custom_code\widgets\dance_circle_wave.dart | test/dance_circle_wave_preview_test.dart | `flutter test test\dance_circle_wave_preview_test.dart` | PASS | DanceCircleWave |
@@ -50,27 +50,27 @@ Remaining blockers: 21 production RenderFlex overflows; 6 animations leave pendi
 | lib\custom_code\widgets\dance_vibes_wave.dart | test/dance_vibes_wave_preview_test.dart | `flutter test test\dance_vibes_wave_preview_test.dart` | PASS | DanceVibesWave |
 | lib\parents\dancer_corrections\dancer_corrections_widget.dart | test/dancer_corrections_preview_test.dart | `flutter test test\dancer_corrections_preview_test.dart` | PASS | DancerCorrectionsWidget |
 | lib\corrections_feature\dancer_names\dancer_names_widget.dart | test/dancer_names_preview_test.dart | `flutter test test\dancer_names_preview_test.dart` | PASS | DancerNamesWidget |
-| lib\settings_pages\dancer_settings\dancer_settings_widget.dart | test/dancer_settings_preview_test.dart | `flutter test test\dancer_settings_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 66 pixels on the right. | DancerSettingsWidget |
+| lib\settings_pages\dancer_settings\dancer_settings_widget.dart | test/dancer_settings_preview_test.dart | `flutter test test\dancer_settings_preview_test.dart` | PASS | DancerSettingsWidget |
 | lib\custom_code\widgets\danzing_onboarding_widget.dart | test/danzing_onboarding_preview_test.dart | `flutter test test\danzing_onboarding_preview_test.dart` | PASS | DanzingOnboardingWidget |
 | lib\components\danzing_video_player.dart | test/danzing_video_player_preview_test.dart | `flutter test test\danzing_video_player_preview_test.dart` | PASS | DanzingVideoPlayer |
-| lib\components\deletion_feedback\deletion_feedback_widget.dart | test/deletion_feedback_preview_test.dart | `flutter test test\deletion_feedback_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 73 pixels on the bottom. | DeletionFeedbackWidget |
+| lib\components\deletion_feedback\deletion_feedback_widget.dart | test/deletion_feedback_preview_test.dart | `flutter test test\deletion_feedback_preview_test.dart` | PASS | DeletionFeedbackWidget |
 | lib\diaries\diaries_home\diaries_home_widget.dart | test/diaries_home_preview_test.dart | `flutter test test\diaries_home_preview_test.dart` | PASS | DiariesHomeWidget |
 | lib\components\dzf\dzf_widget.dart | test/dzf_preview_test.dart | `flutter test test\dzf_preview_test.dart` | PASS | DzfWidget |
 | lib\components\dzo\dzo_widget.dart | test/dzo_preview_test.dart | `flutter test test\dzo_preview_test.dart` | PASS | DzoWidget |
 | lib\files_feature\edit_audio_name\edit_audio_name_widget.dart | test/edit_audio_name_preview_test.dart | `flutter test test\edit_audio_name_preview_test.dart` | PASS | EditAudioNameWidget |
 | lib\costumes\edit_concept\edit_concept_widget.dart | test/edit_concept_preview_test.dart | `flutter test test\edit_concept_preview_test.dart` | PASS | EditConceptWidget |
-| lib\corrections_feature\edit_correction_item\edit_correction_item_widget.dart | test/edit_correction_item_preview_test.dart | `flutter test test\edit_correction_item_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 4.1 pixels on the right. | EditCorrectionItemWidget |
+| lib\corrections_feature\edit_correction_item\edit_correction_item_widget.dart | test/edit_correction_item_preview_test.dart | `flutter test test\edit_correction_item_preview_test.dart` | PASS | EditCorrectionItemWidget |
 | lib\calendar\edit_event\edit_event_widget.dart | test/edit_event_preview_test.dart | `flutter test test\edit_event_preview_test.dart` | PASS | EditEventWidget |
 | lib\files_feature\edit_music_audio\edit_music_audio_widget.dart | test/edit_music_audio_preview_test.dart | `flutter test test\edit_music_audio_preview_test.dart` | PASS | EditMusicAudioWidget |
 | lib\diaries\edit_notes\edit_notes_widget.dart | test/edit_notes_preview_test.dart | `flutter test test\edit_notes_preview_test.dart` | PASS | EditNotesWidget |
 | lib\diaries\edit_recording_name\edit_recording_name_widget.dart | test/edit_recording_name_preview_test.dart | `flutter test test\edit_recording_name_preview_test.dart` | PASS | EditRecordingNameWidget |
-| lib\routines\edit_routine_page\edit_routine_page_widget.dart | test/edit_routine_page_preview_test.dart | `flutter test test\edit_routine_page_preview_test.dart` | FAIL - Widget starts an animation timer that remains active at test completion. | EditRoutinePageWidget |
-| lib\files_feature\edit_vid_name\edit_vid_name_widget.dart | test/edit_vid_name_preview_test.dart | `flutter test test\edit_vid_name_preview_test.dart` | FAIL - Production layout uses flex under unbounded constraints: RenderFlex children have non-zero flex but incoming width constraints are unbounded. | EditVidNameWidget |
+| lib\routines\edit_routine_page\edit_routine_page_widget.dart | test/edit_routine_page_preview_test.dart | `flutter test test\edit_routine_page_preview_test.dart` | PASS | EditRoutinePageWidget |
+| lib\files_feature\edit_vid_name\edit_vid_name_widget.dart | test/edit_vid_name_preview_test.dart | `flutter test test\edit_vid_name_preview_test.dart` | PASS | EditVidNameWidget |
 | lib\pages\error404_page\error404_page_widget.dart | test/error404_page_preview_test.dart | `flutter test test\error404_page_preview_test.dart` | PASS | Error404PageWidget |
-| lib\calendar\event_action_sheet\event_action_sheet_widget.dart | test/event_action_sheet_preview_test.dart | `flutter test test\event_action_sheet_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 26 pixels on the right. | EventActionSheetWidget |
+| lib\calendar\event_action_sheet\event_action_sheet_widget.dart | test/event_action_sheet_preview_test.dart | `flutter test test\event_action_sheet_preview_test.dart` | PASS | EventActionSheetWidget |
 | lib\backend\schema\timeline_events_record.dart | test/event_board_preview_test.dart | `flutter test test\event_board_preview_test.dart` | PASS | danZING Event Board |
-| lib\calendar\event_countdown\event_countdown_widget.dart | test/event_countdown_preview_test.dart | `flutter test test\event_countdown_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 88 pixels on the right. | EventCountdownWidget |
-| lib\calendar\event_details\event_details_widget.dart | test/event_details_preview_test.dart | `flutter test test\event_details_preview_test.dart` | FAIL - Production layout uses flex under unbounded constraints: RenderFlex children have non-zero flex but incoming height constraints are unbounded. | EventDetailsWidget |
+| lib\calendar\event_countdown\event_countdown_widget.dart | test/event_countdown_preview_test.dart | `flutter test test\event_countdown_preview_test.dart` | PASS | EventCountdownWidget |
+| lib\calendar\event_details\event_details_widget.dart | test/event_details_preview_test.dart | `flutter test test\event_details_preview_test.dart` | PASS | EventDetailsWidget |
 | lib\calendar\event_form_components.dart | test/event_form_components_preview_test.dart | `flutter test test\event_form_components_preview_test.dart` | PASS | EventTypeSelector |
 | lib\calendar\event_form_widget.dart | test/event_form_preview_test.dart | `flutter test test\event_form_preview_test.dart` | PASS | EventFormWidget |
 | lib\calendar\event_tile\event_tile_widget.dart | test/event_tile_preview_test.dart | `flutter test test\event_tile_preview_test.dart` | PASS | EventTileWidget |
@@ -83,28 +83,28 @@ Remaining blockers: 21 production RenderFlex overflows; 6 animations leave pendi
 | lib\flutter_flow\flutter_flow_radio_button.dart | test/flutter_flow_radio_button_preview_test.dart | `flutter test test\flutter_flow_radio_button_preview_test.dart` | PASS | FlutterFlowRadioButton |
 | lib\flutter_flow\flutter_flow_video_player.dart | test/flutter_flow_video_player_preview_test.dart | `flutter test test\flutter_flow_video_player_preview_test.dart` | PASS | FlutterFlowVideoPlayer |
 | lib\flutter_flow\flutter_flow_widgets.dart | test/flutter_flow_widgets_preview_test.dart | `flutter test test\flutter_flow_widgets_preview_test.dart` | PASS | FFButtonWidget |
-| lib\settings_pages\get_d_z_fbadge\get_d_z_fbadge_widget.dart | test/get_d_z_fbadge_preview_test.dart | `flutter test test\get_d_z_fbadge_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 200 pixels on the right. | GetDZFbadgeWidget |
+| lib\settings_pages\get_d_z_fbadge\get_d_z_fbadge_widget.dart | test/get_d_z_fbadge_preview_test.dart | `flutter test test\get_d_z_fbadge_preview_test.dart` | PASS | GetDZFbadgeWidget |
 | lib\components\global_list_controls\global_list_controls.dart | test/global_list_controls_preview_test.dart | `flutter test test\global_list_controls_preview_test.dart` | PASS | GlobalListControls |
-| lib\pages\home_page\home_page_widget.dart | test/home_page_preview_test.dart | `flutter test test\home_page_preview_test.dart` | FAIL - Widget requires auth/data state not provided by the isolated fixture. | HomePageWidget |
+| lib\pages\home_page\home_page_widget.dart | test/home_page_preview_test.dart | `flutter test test\home_page_preview_test.dart` | PASS | HomePageWidget |
 | lib\acct_setup\independent_setup_page\independent_setup_page_widget.dart | test/independent_setup_page_preview_test.dart | `flutter test test\independent_setup_page_preview_test.dart` | PASS | IndependentSetupPageWidget |
 | lib\acct_setup\independent_sign_up\independent_sign_up_widget.dart | test/independent_sign_up_preview_test.dart | `flutter test test\independent_sign_up_preview_test.dart` | PASS | IndependentSignUpWidget |
 | lib\flutter_flow\keep_alive_wrapper.dart | test/keep_alive_wrapper_preview_test.dart | `flutter test test\keep_alive_wrapper_preview_test.dart` | PASS | KeepAliveWidgetWrapper |
 | lib\components\loading_overlay\loading_overlay_widget.dart | test/loading_overlay_preview_test.dart | `flutter test test\loading_overlay_preview_test.dart` | PASS | LoadingOverlayWidget |
-| lib\acct_setup\log_in_page\log_in_page_widget.dart | test/log_in_page_preview_test.dart | `flutter test test\log_in_page_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 56 pixels on the bottom. | LogInPageWidget |
-| lib\main.dart | test/main_preview_test.dart | `flutter test test\main_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 90 pixels on the bottom. | MyApp, NavBarPage |
+| lib\acct_setup\log_in_page\log_in_page_widget.dart | test/log_in_page_preview_test.dart | `flutter test test\log_in_page_preview_test.dart` | PASS | LogInPageWidget |
+| lib\main.dart | test/main_preview_test.dart | `flutter test test\main_preview_test.dart` | PASS | MyApp, NavBarPage |
 | lib\components\media_download_button.dart | test/media_download_button_preview_test.dart | `flutter test test\media_download_button_preview_test.dart` | PASS | MediaDownloadButton |
 | lib\files_feature\music_widget\music_widget_widget.dart | test/music_widget_preview_test.dart | `flutter test test\music_widget_preview_test.dart` | PASS | MusicWidgetWidget |
-| lib\diaries\note_picker\note_picker_widget.dart | test/note_picker_preview_test.dart | `flutter test test\note_picker_preview_test.dart` | FAIL - Production layout uses flex under unbounded constraints: RenderFlex children have non-zero flex but incoming height constraints are unbounded. | NotePickerWidget |
-| lib\acct_setup\onboarding_choice\onboarding_choice_widget.dart | test/onboarding_choice_preview_test.dart | `flutter test test\onboarding_choice_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 16 pixels on the bottom. | OnboardingChoiceWidget |
+| lib\diaries\note_picker\note_picker_widget.dart | test/note_picker_preview_test.dart | `flutter test test\note_picker_preview_test.dart` | PASS | NotePickerWidget |
+| lib\acct_setup\onboarding_choice\onboarding_choice_widget.dart | test/onboarding_choice_preview_test.dart | `flutter test test\onboarding_choice_preview_test.dart` | PASS | OnboardingChoiceWidget |
 | lib\acct_setup\onboarding_selection\onboarding_selection_widget.dart | test/onboarding_selection_preview_test.dart | `flutter test test\onboarding_selection_preview_test.dart` | PASS | OnboardingSelectionWidget |
 | lib\costumes\outfit1\outfit1_widget.dart | test/outfit1_preview_test.dart | `flutter test test\outfit1_preview_test.dart` | PASS | Outfit1Widget |
-| lib\costumes\outfit2\outfit2_widget.dart | test/outfit2_preview_test.dart | `flutter test test\outfit2_preview_test.dart` | FAIL - Widget starts an animation timer that remains active at test completion. | Outfit2Widget |
-| lib\costumes\outfit3\outfit3_widget.dart | test/outfit3_preview_test.dart | `flutter test test\outfit3_preview_test.dart` | FAIL - Widget starts an animation timer that remains active at test completion. | Outfit3Widget |
-| lib\costumes\outfit4\outfit4_widget.dart | test/outfit4_preview_test.dart | `flutter test test\outfit4_preview_test.dart` | FAIL - Widget starts an animation timer that remains active at test completion. | Outfit4Widget |
-| lib\costumes\outfit5\outfit5_widget.dart | test/outfit5_preview_test.dart | `flutter test test\outfit5_preview_test.dart` | FAIL - Widget starts an animation timer that remains active at test completion. | Outfit5Widget |
-| lib\costumes\outfit6\outfit6_widget.dart | test/outfit6_preview_test.dart | `flutter test test\outfit6_preview_test.dart` | FAIL - Widget starts an animation timer that remains active at test completion. | Outfit6Widget |
+| lib\costumes\outfit2\outfit2_widget.dart | test/outfit2_preview_test.dart | `flutter test test\outfit2_preview_test.dart` | PASS | Outfit2Widget |
+| lib\costumes\outfit3\outfit3_widget.dart | test/outfit3_preview_test.dart | `flutter test test\outfit3_preview_test.dart` | PASS | Outfit3Widget |
+| lib\costumes\outfit4\outfit4_widget.dart | test/outfit4_preview_test.dart | `flutter test test\outfit4_preview_test.dart` | PASS | Outfit4Widget |
+| lib\costumes\outfit5\outfit5_widget.dart | test/outfit5_preview_test.dart | `flutter test test\outfit5_preview_test.dart` | PASS | Outfit5Widget |
+| lib\costumes\outfit6\outfit6_widget.dart | test/outfit6_preview_test.dart | `flutter test test\outfit6_preview_test.dart` | PASS | Outfit6Widget |
 | lib\acct_setup\parent_selection\parent_selection_widget.dart | test/parent_selection_preview_test.dart | `flutter test test\parent_selection_preview_test.dart` | PASS | ParentSelectionWidget |
-| lib\settings_pages\parent_settings\parent_settings_widget.dart | test/parent_settings_preview_test.dart | `flutter test test\parent_settings_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 87 pixels on the right. | ParentSettingsWidget |
+| lib\settings_pages\parent_settings\parent_settings_widget.dart | test/parent_settings_preview_test.dart | `flutter test test\parent_settings_preview_test.dart` | PASS | ParentSettingsWidget |
 | lib\pages\password_reset\password_reset_widget.dart | test/password_reset_preview_test.dart | `flutter test test\password_reset_preview_test.dart` | PASS | PasswordResetWidget |
 | lib\calendar\pdf_schedule\pdf_schedule_import_widget.dart | test/pdf_schedule_import_preview_test.dart | `flutter test test\pdf_schedule_import_preview_test.dart` | PASS | PdfScheduleImportWidget |
 | lib\old_cal\photoshoot_checklist\photoshoot_checklist_widget.dart | test/photoshoot_checklist_preview_test.dart | `flutter test test\photoshoot_checklist_preview_test.dart` | PASS | PhotoshootChecklistWidget |
@@ -114,31 +114,31 @@ Remaining blockers: 21 production RenderFlex overflows; 6 animations leave pendi
 | lib\backend\push_notifications\push_notifications_handler.dart | test/push_notifications_handler_preview_test.dart | `flutter test test\push_notifications_handler_preview_test.dart` | PASS | PushNotificationsHandler |
 | lib\diaries\record_notes\record_notes_widget.dart | test/record_notes_preview_test.dart | `flutter test test\record_notes_preview_test.dart` | PASS | RecordNotesWidget |
 | lib\diaries\recording_player\recording_player_widget.dart | test/recording_player_preview_test.dart | `flutter test test\recording_player_preview_test.dart` | PASS | RecordingPlayerWidget |
-| lib\components\review\review_widget.dart | test/review_preview_test.dart | `flutter test test\review_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 6.0 pixels on the bottom. | ReviewWidget |
-| lib\components\review_slide\review_slide_widget.dart | test/review_slide_preview_test.dart | `flutter test test\review_slide_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 200 pixels on the bottom. | ReviewSlideWidget |
+| lib\components\review\review_widget.dart | test/review_preview_test.dart | `flutter test test\review_preview_test.dart` | PASS | ReviewWidget |
+| lib\components\review_slide\review_slide_widget.dart | test/review_slide_preview_test.dart | `flutter test test\review_slide_preview_test.dart` | PASS | ReviewSlideWidget |
 | lib\routines\routine_brief\routine_brief_widget.dart | test/routine_brief_preview_test.dart | `flutter test test\routine_brief_preview_test.dart` | PASS | RoutineBriefWidget |
-| lib\routines\routine_change\routine_change_widget.dart | test/routine_change_preview_test.dart | `flutter test test\routine_change_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 24 pixels on the right. | RoutineChangeWidget |
+| lib\routines\routine_change\routine_change_widget.dart | test/routine_change_preview_test.dart | `flutter test test\routine_change_preview_test.dart` | PASS | RoutineChangeWidget |
 | lib\routines\routine_color_picker\routine_color_picker_widget.dart | test/routine_color_picker_preview_test.dart | `flutter test test\routine_color_picker_preview_test.dart` | PASS | RoutineColorPickerWidget |
 | lib\corrections_feature\routine_details_page\routine_details_page_widget.dart | test/routine_details_page_preview_test.dart | `flutter test test\routine_details_page_preview_test.dart` | PASS | RoutineDetailsPageWidget |
 | lib\files_feature\routine_files_page\routine_files_page_widget.dart | test/routine_files_page_preview_test.dart | `flutter test test\routine_files_page_preview_test.dart` | PASS | RoutineFilesPageWidget |
 | lib\components\routines_empty_state\routines_empty_state_widget.dart | test/routines_empty_state_preview_test.dart | `flutter test test\routines_empty_state_preview_test.dart` | PASS | RoutinesEmptyStateWidget |
 | lib\calendar\set_reminder\set_reminder_widget.dart | test/set_reminder_preview_test.dart | `flutter test test\set_reminder_preview_test.dart` | PASS | SetReminderWidget |
-| lib\pages\settings_wheel\settings_wheel_widget.dart | test/settings_wheel_preview_test.dart | `flutter test test\settings_wheel_preview_test.dart` | FAIL - Production layout uses flex under unbounded constraints: RenderFlex children have non-zero flex but incoming height constraints are unbounded. | SettingsWheelWidget |
+| lib\pages\settings_wheel\settings_wheel_widget.dart | test/settings_wheel_preview_test.dart | `flutter test test\settings_wheel_preview_test.dart` | PASS | SettingsWheelWidget |
 | lib\pages\share_idea\share_idea_widget.dart | test/share_idea_preview_test.dart | `flutter test test\share_idea_preview_test.dart` | PASS | ShareIdeaWidget |
 | lib\acct_setup\studio_admin_sign_up\studio_admin_sign_up_widget.dart | test/studio_admin_sign_up_preview_test.dart | `flutter test test\studio_admin_sign_up_preview_test.dart` | PASS | StudioAdminSignUpWidget |
 | lib\acct_setup\studio_setup_page\studio_setup_page_widget.dart | test/studio_setup_page_preview_test.dart | `flutter test test\studio_setup_page_preview_test.dart` | PASS | StudioSetupPageWidget |
-| lib\corrections_feature\tag_dancers\tag_dancers_widget.dart | test/tag_dancers_preview_test.dart | `flutter test test\tag_dancers_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 88 pixels on the right. | TagDancersWidget |
+| lib\corrections_feature\tag_dancers\tag_dancers_widget.dart | test/tag_dancers_preview_test.dart | `flutter test test\tag_dancers_preview_test.dart` | PASS | TagDancersWidget |
 | lib\components\tdc\tdc_widget.dart | test/tdc_preview_test.dart | `flutter test test\tdc_preview_test.dart` | PASS | TdcWidget |
-| lib\settings_pages\teacher_settings\teacher_settings_widget.dart | test/teacher_settings_preview_test.dart | `flutter test test\teacher_settings_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 82 pixels on the right. | TeacherSettingsWidget |
+| lib\settings_pages\teacher_settings\teacher_settings_widget.dart | test/teacher_settings_preview_test.dart | `flutter test test\teacher_settings_preview_test.dart` | PASS | TeacherSettingsWidget |
 | lib\acct_setup\team_member_sign_up\team_member_sign_up_widget.dart | test/team_member_sign_up_preview_test.dart | `flutter test test\team_member_sign_up_preview_test.dart` | PASS | TeamMemberSignUpWidget |
 | lib\acct_setup\team_setup_page\team_setup_page_widget.dart | test/team_setup_page_preview_test.dart | `flutter test test\team_setup_page_preview_test.dart` | PASS | TeamSetupPageWidget |
 | lib\custom_code\widgets\top_corrections_widget.dart | test/top_corrections_preview_test.dart | `flutter test test\top_corrections_preview_test.dart` | PASS | TopCorrectionsWidget |
 | lib\custom_code\widgets\upload_animation_widget.dart | test/upload_animation_preview_test.dart | `flutter test test\upload_animation_preview_test.dart` | PASS | UploadAnimationWidget |
-| lib\files_feature\upload_audio\upload_audio_widget.dart | test/upload_audio_preview_test.dart | `flutter test test\upload_audio_preview_test.dart` | FAIL - Production layout uses flex under unbounded constraints: RenderFlex children have non-zero flex but incoming height constraints are unbounded. | UploadAudioWidget |
-| lib\files_feature\upload_picker\upload_picker_widget.dart | test/upload_picker_preview_test.dart | `flutter test test\upload_picker_preview_test.dart` | FAIL - Production layout uses flex under unbounded constraints: RenderFlex children have non-zero flex but incoming height constraints are unbounded. | UploadPickerWidget |
-| lib\files_feature\upload_recording\upload_recording_widget.dart | test/upload_recording_preview_test.dart | `flutter test test\upload_recording_preview_test.dart` | FAIL - Production layout uses flex under unbounded constraints: RenderFlex children have non-zero flex but incoming height constraints are unbounded. | UploadRecordingWidget |
+| lib\files_feature\upload_audio\upload_audio_widget.dart | test/upload_audio_preview_test.dart | `flutter test test\upload_audio_preview_test.dart` | PASS | UploadAudioWidget |
+| lib\files_feature\upload_picker\upload_picker_widget.dart | test/upload_picker_preview_test.dart | `flutter test test\upload_picker_preview_test.dart` | PASS | UploadPickerWidget |
+| lib\files_feature\upload_recording\upload_recording_widget.dart | test/upload_recording_preview_test.dart | `flutter test test\upload_recording_preview_test.dart` | PASS | UploadRecordingWidget |
 | lib\files_feature\upload_video\upload_video_widget.dart | test/upload_video_preview_test.dart | `flutter test test\upload_video_preview_test.dart` | PASS | UploadVideoWidget |
-| lib\acct_setup\user_role\user_role_widget.dart | test/user_role_preview_test.dart | `flutter test test\user_role_preview_test.dart` | FAIL - Production layout overflow: A RenderFlex overflowed by 296 pixels on the right. | UserRoleWidget |
+| lib\acct_setup\user_role\user_role_widget.dart | test/user_role_preview_test.dart | `flutter test test\user_role_preview_test.dart` | PASS | UserRoleWidget |
 | lib\files_feature\video_player_page\video_player_page_widget.dart | test/video_player_page_preview_test.dart | `flutter test test\video_player_page_preview_test.dart` | PASS | VideoPlayerPageWidget |
 | lib\corrections_feature\view_correction_items_page\view_correction_items_page_widget.dart | test/view_correction_items_page_preview_test.dart | `flutter test test\view_correction_items_page_preview_test.dart` | PASS | ViewCorrectionItemsPageWidget |
 | lib\diaries\view_notes\view_notes_widget.dart | test/view_notes_preview_test.dart | `flutter test test\view_notes_preview_test.dart` | PASS | ViewNotesWidget |

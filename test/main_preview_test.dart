@@ -8,7 +8,7 @@ void main() {
     await pumpWidgetPreview(tester, MyApp());
 
     expect(find.byType(MyApp), findsOneWidget);
-    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('Preview NavBarPage', (tester) async {

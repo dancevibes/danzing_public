@@ -86,16 +86,17 @@ class _UploadPickerWidgetState extends State<UploadPickerWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
+              padding: EdgeInsetsDirectional.fromSTEB(0.0, 9.0, 0.0, 0.0),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Column(
-                    mainAxisSize: MainAxisSize.max,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Expanded(
+                      Flexible(
+                        fit: FlexFit.loose,
                         flex: 1,
                         child: Align(
                           alignment: AlignmentDirectional(0.0, 0.0),
@@ -151,17 +152,21 @@ class _UploadPickerWidgetState extends State<UploadPickerWidget> {
                                             .primary,
                                         size: 24.0,
                                       ),
-                                      Text(
-                                        'Video or Film',
-                                        style: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .override(
-                                              fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.w600,
+                                      Flexible(
+                                            child: Text(
+                                              'Video or Film',
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .override(
+                                                    fontFamily: 'Garet',
+                                                    color:
+                                                        FlutterFlowTheme.of(context)
+                                                            .primaryText,
+                                                    letterSpacing: 0.0,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
                                             ),
                                       ),
                                     ].divide(SizedBox(width: 8.0)),
@@ -173,7 +178,8 @@ class _UploadPickerWidgetState extends State<UploadPickerWidget> {
                         ),
                       ),
                       if (containerRoutinesRecord.isClass != true)
-                        Expanded(
+                        Flexible(
+                          fit: FlexFit.loose,
                           flex: 1,
                           child: InkWell(
                             splashColor: Colors.transparent,
@@ -244,7 +250,8 @@ class _UploadPickerWidgetState extends State<UploadPickerWidget> {
                           ),
                         ),
                       if (containerRoutinesRecord.isClass != true)
-                        Expanded(
+                        Flexible(
+                          fit: FlexFit.loose,
                           flex: 1,
                           child: InkWell(
                             splashColor: Colors.transparent,

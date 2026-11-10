@@ -51,14 +51,12 @@ class _ReviewWidgetState extends State<ReviewWidget>
       child: Container(
         width: 480.0,
         height: 140.0,
-        constraints: BoxConstraints(
-          maxWidth: 1270.0,
-        ),
+        constraints: BoxConstraints(maxWidth: 1270.0),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
               FlutterFlowTheme.of(context).gradientPurple,
-              FlutterFlowTheme.of(context).gradientBase
+              FlutterFlowTheme.of(context).gradientBase,
             ],
             stops: [0.03, 0.97],
             begin: AlignmentDirectional(-0.34, 1.0),
@@ -83,8 +81,12 @@ class _ReviewWidgetState extends State<ReviewWidget>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 8.0),
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        0.0,
+                        0.0,
+                        0.0,
+                        8.0,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -104,8 +106,7 @@ class _ReviewWidgetState extends State<ReviewWidget>
                           Expanded(
                             child: Text(
                               'dancer',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodyMedium
+                              style: FlutterFlowTheme.of(context).bodyMedium
                                   .override(
                                     fontFamily: 'Garet',
                                     color: FlutterFlowTheme.of(context).primary,
@@ -117,16 +118,24 @@ class _ReviewWidgetState extends State<ReviewWidget>
                         ],
                       ),
                     ),
-                    Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 4.0),
-                      child: Text(
-                        'I love the corrections feature, it is so helpful to read them before performing!',
-                        style:
-                            FlutterFlowTheme.of(context).labelMedium.override(
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                            0.0,
+                            4.0,
+                            0.0,
+                            4.0,
+                          ),
+                          child: Text(
+                            'I love the corrections feature, it is so helpful to read them before performing!',
+                            style: FlutterFlowTheme.of(context).labelMedium
+                                .override(
                                   fontFamily: 'Garet',
                                   letterSpacing: 0.0,
                                 ),
+                          ),
+                        ),
                       ),
                     ),
                   ],

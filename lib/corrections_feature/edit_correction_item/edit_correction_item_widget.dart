@@ -52,8 +52,9 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
     super.initState();
     _model = createModel(context, () => EditCorrectionItemModel());
 
-    _model.textController ??=
-        TextEditingController(text: widget!.correctionText);
+    _model.textController ??= TextEditingController(
+      text: widget!.correctionText,
+    );
     _model.textFieldFocusNode ??= FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -77,12 +78,9 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
           BoxShadow(
             blurRadius: 24.0,
             color: Color(0xFF450061),
-            offset: Offset(
-              0.0,
-              8.0,
-            ),
+            offset: Offset(0.0, 8.0),
             spreadRadius: 0.0,
-          )
+          ),
         ],
         borderRadius: BorderRadius.circular(12.0),
         border: Border.all(
@@ -109,17 +107,11 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                     obscureText: false,
                     decoration: InputDecoration(
                       isDense: true,
-                      labelStyle:
-                          FlutterFlowTheme.of(context).labelMedium.override(
-                                fontFamily: 'Garet',
-                                letterSpacing: 0.0,
-                              ),
+                      labelStyle: FlutterFlowTheme.of(context).labelMedium
+                          .override(fontFamily: 'Garet', letterSpacing: 0.0),
                       hintText: 'TextField',
-                      hintStyle:
-                          FlutterFlowTheme.of(context).labelMedium.override(
-                                fontFamily: 'Garet',
-                                letterSpacing: 0.0,
-                              ),
+                      hintStyle: FlutterFlowTheme.of(context).labelMedium
+                          .override(fontFamily: 'Garet', letterSpacing: 0.0),
                       enabledBorder: OutlineInputBorder(
                         borderSide: BorderSide(
                           color: FlutterFlowTheme.of(context).secondary,
@@ -149,17 +141,19 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                         borderRadius: BorderRadius.circular(8.0),
                       ),
                       filled: true,
-                      fillColor:
-                          FlutterFlowTheme.of(context).secondaryBackground,
+                      fillColor: FlutterFlowTheme.of(
+                        context,
+                      ).secondaryBackground,
                     ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Garet',
-                          letterSpacing: 0.0,
-                        ),
+                      fontFamily: 'Garet',
+                      letterSpacing: 0.0,
+                    ),
                     cursorColor: FlutterFlowTheme.of(context).primaryText,
                     enableInteractiveSelection: true,
-                    validator:
-                        _model.textControllerValidator.asValidator(context),
+                    validator: _model.textControllerValidator.asValidator(
+                      context,
+                    ),
                   ),
                 ),
               ),
@@ -173,49 +167,63 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                         options: [
                           ChipData('drill', Icons.fitness_center_rounded),
                           ChipData('mindset', Icons.note_add_rounded),
-                          ChipData('idea', Icons.lightbulb_rounded)
+                          ChipData('idea', Icons.lightbulb_rounded),
                         ],
                         onChanged: (val) async {
                           safeSetState(
-                              () => _model.choiceChipsValue = val?.firstOrNull);
-                          await widget!.correctionItems!
-                              .update(createCorrectionItemRecordData(
-                            noteType: _model.choiceChipsValue,
-                          ));
+                            () => _model.choiceChipsValue = val?.firstOrNull,
+                          );
+                          await widget!.correctionItems!.update(
+                            createCorrectionItemRecordData(
+                              noteType: _model.choiceChipsValue,
+                            ),
+                          );
                         },
                         selectedChipStyle: ChipStyle(
-                          backgroundColor:
-                              FlutterFlowTheme.of(context).tertiary,
-                          textStyle:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
-                                    letterSpacing: 0.0,
-                                  ),
-                          iconColor:
-                              FlutterFlowTheme.of(context).secondaryBackground,
+                          backgroundColor: FlutterFlowTheme.of(
+                            context,
+                          ).tertiary,
+                          textStyle: FlutterFlowTheme.of(context).bodyMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                color: FlutterFlowTheme.of(
+                                  context,
+                                ).secondaryBackground,
+                                letterSpacing: 0.0,
+                              ),
+                          iconColor: FlutterFlowTheme.of(
+                            context,
+                          ).secondaryBackground,
                           iconSize: 16.0,
                           labelPadding: EdgeInsetsDirectional.fromSTEB(
-                              12.0, 4.0, 12.0, 4.0),
+                            12.0,
+                            4.0,
+                            12.0,
+                            4.0,
+                          ),
                           elevation: 0.0,
                           borderRadius: BorderRadius.circular(8.0),
                         ),
                         unselectedChipStyle: ChipStyle(
-                          backgroundColor:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                          textStyle: FlutterFlowTheme.of(context)
-                              .bodyMedium
+                          backgroundColor: FlutterFlowTheme.of(
+                            context,
+                          ).secondaryBackground,
+                          textStyle: FlutterFlowTheme.of(context).bodyMedium
                               .override(
                                 fontFamily: 'Garet',
-                                color:
-                                    FlutterFlowTheme.of(context).secondaryText,
+                                color: FlutterFlowTheme.of(
+                                  context,
+                                ).secondaryText,
                                 letterSpacing: 0.0,
                               ),
                           iconColor: FlutterFlowTheme.of(context).primaryText,
                           iconSize: 16.0,
                           labelPadding: EdgeInsetsDirectional.fromSTEB(
-                              12.0, 4.0, 12.0, 4.0),
+                            12.0,
+                            4.0,
+                            12.0,
+                            4.0,
+                          ),
                           elevation: 0.0,
                           borderRadius: BorderRadius.circular(8.0),
                         ),
@@ -225,9 +233,9 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                         initialized: _model.choiceChipsValue != null,
                         alignment: WrapAlignment.start,
                         controller: _model.choiceChipsValueController ??=
-                            FormFieldController<List<String>>(
-                          [widget!.noteType!],
-                        ),
+                            FormFieldController<List<String>>([
+                              widget!.noteType!,
+                            ]),
                         wrapped: false,
                       ),
                     ],
@@ -235,9 +243,9 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                 ),
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(10.0, 10.0, 10.0, 10.0),
-                child: Row(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 20.0,
                   children: [
                     Container(
                       decoration: BoxDecoration(
@@ -245,12 +253,9 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                           BoxShadow(
                             blurRadius: 8.0,
                             color: Color(0xFF660012),
-                            offset: Offset(
-                              0.0,
-                              4.0,
-                            ),
+                            offset: Offset(0.0, 4.0),
                             spreadRadius: 0.0,
-                          )
+                          ),
                         ],
                       ),
                       child: FFButtonWidget(
@@ -261,17 +266,25 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              16.0, 0.0, 16.0, 0.0),
+                            16.0,
+                            0.0,
+                            16.0,
+                            0.0,
+                          ),
                           iconPadding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                          ),
                           color: FlutterFlowTheme.of(context).error,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Garet',
-                                    color: Colors.white,
-                                    fontSize: 14.0,
-                                    letterSpacing: 0.0,
-                                  ),
+                          textStyle: FlutterFlowTheme.of(context).titleSmall
+                              .override(
+                                fontFamily: 'Garet',
+                                color: Colors.white,
+                                fontSize: 14.0,
+                                letterSpacing: 0.0,
+                              ),
                           borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),
@@ -282,12 +295,9 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                           BoxShadow(
                             blurRadius: 8.0,
                             color: Color(0xFF0B005A),
-                            offset: Offset(
-                              0.0,
-                              4.0,
-                            ),
+                            offset: Offset(0.0, 4.0),
                             spreadRadius: 0.0,
-                          )
+                          ),
                         ],
                       ),
                       child: FFButtonWidget(
@@ -299,33 +309,38 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                                 content: Text(
                                   'Please enter updated correction.',
                                   style: TextStyle(
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                   ),
                                 ),
                                 duration: Duration(milliseconds: 4000),
-                                backgroundColor:
-                                    FlutterFlowTheme.of(context).error,
+                                backgroundColor: FlutterFlowTheme.of(
+                                  context,
+                                ).error,
                               ),
                             );
                           } else {
-                            await widget!.correctionItems!
-                                .update(createCorrectionItemRecordData(
-                              correctionText: _model.textController.text,
-                              createdTime: getCurrentTimestamp,
-                            ));
+                            await widget!.correctionItems!.update(
+                              createCorrectionItemRecordData(
+                                correctionText: _model.textController.text,
+                                createdTime: getCurrentTimestamp,
+                              ),
+                            );
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
                                   'Correction updated!',
                                   style: TextStyle(
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                   ),
                                 ),
                                 duration: Duration(milliseconds: 4000),
-                                backgroundColor:
-                                    FlutterFlowTheme.of(context).success,
+                                backgroundColor: FlutterFlowTheme.of(
+                                  context,
+                                ).success,
                               ),
                             );
                             Navigator.pop(context);
@@ -335,23 +350,31 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              16.0, 0.0, 16.0, 0.0),
+                            16.0,
+                            0.0,
+                            16.0,
+                            0.0,
+                          ),
                           iconPadding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                          ),
                           color: FlutterFlowTheme.of(context).primary,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Garet',
-                                    color: Colors.white,
-                                    fontSize: 14.0,
-                                    letterSpacing: 0.0,
-                                  ),
+                          textStyle: FlutterFlowTheme.of(context).titleSmall
+                              .override(
+                                fontFamily: 'Garet',
+                                color: Colors.white,
+                                fontSize: 14.0,
+                                letterSpacing: 0.0,
+                              ),
                           elevation: 0.0,
                           borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),
                     ),
-                  ].divide(SizedBox(width: 20.0)),
+                  ],
                 ),
               ),
             ].divide(SizedBox(height: 10.0)),

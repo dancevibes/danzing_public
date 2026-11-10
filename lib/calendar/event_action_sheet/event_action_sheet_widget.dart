@@ -13,11 +13,8 @@ export 'event_action_sheet_model.dart';
 
 /// Bottom sheet: drag handle, event title, Edit row, Delete row
 class EventActionSheetWidget extends StatefulWidget {
-  const EventActionSheetWidget({
-    super.key,
-    String? title,
-    required this.eventR,
-  }) : this.title = title ?? '';
+  const EventActionSheetWidget({super.key, String? title, required this.eventR})
+    : this.title = title ?? '';
 
   final String title;
   final TimelineEventsRecord? eventR;
@@ -70,11 +67,11 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                 widget!.title,
                 textAlign: TextAlign.center,
                 style: FlutterFlowTheme.of(context).titleLarge.override(
-                      fontFamily: 'Garet',
-                      color: FlutterFlowTheme.of(context).primaryText,
-                      letterSpacing: 0.0,
-                      lineHeight: 1.4,
-                    ),
+                  fontFamily: 'Garet',
+                  color: FlutterFlowTheme.of(context).primaryText,
+                  letterSpacing: 0.0,
+                  lineHeight: 1.4,
+                ),
               ),
               Column(
                 mainAxisSize: MainAxisSize.max,
@@ -93,9 +90,7 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                             ParamType.Document,
                           ),
                         }.withoutNulls,
-                        extra: <String, dynamic>{
-                          'eventR': widget!.eventR,
-                        },
+                        extra: <String, dynamic>{'eventR': widget!.eventR},
                       );
                     },
                     child: Container(
@@ -118,8 +113,7 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                           ),
                           Text(
                             'Edit Event',
-                            style: FlutterFlowTheme.of(context)
-                                .bodyMedium
+                            style: FlutterFlowTheme.of(context).bodyMedium
                                 .override(
                                   fontFamily: 'Garet',
                                   fontSize: 16.0,
@@ -137,17 +131,21 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                     hoverColor: Colors.transparent,
                     highlightColor: Colors.transparent,
                     onTap: () async {
-                      var confirmDialogResponse = await showDialog<bool>(
+                      var confirmDialogResponse =
+                          await showDialog<bool>(
                             context: context,
                             builder: (alertDialogContext) {
                               return AlertDialog(
                                 title: Text('Delete  Event'),
                                 content: Text(
-                                    'Are you sure you want to delete this ev'),
+                                  'Are you sure you want to delete this ev',
+                                ),
                                 actions: [
                                   TextButton(
                                     onPressed: () => Navigator.pop(
-                                        alertDialogContext, false),
+                                      alertDialogContext,
+                                      false,
+                                    ),
                                     child: Text('Cancel'),
                                   ),
                                   TextButton(
@@ -172,13 +170,15 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                               content: Text(
                                 'Event Deleted Succesfully',
                                 style: TextStyle(
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
+                                  color: FlutterFlowTheme.of(
+                                    context,
+                                  ).primaryText,
                                 ),
                               ),
                               duration: Duration(milliseconds: 4000),
-                              backgroundColor:
-                                  FlutterFlowTheme.of(context).error,
+                              backgroundColor: FlutterFlowTheme.of(
+                                context,
+                              ).error,
                             ),
                           );
                           context.safePop();
@@ -198,13 +198,15 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                             content: Text(
                               'Action cancelled.',
                               style: TextStyle(
-                                color: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
+                                color: FlutterFlowTheme.of(
+                                  context,
+                                ).secondaryBackground,
                               ),
                             ),
                             duration: Duration(milliseconds: 4000),
-                            backgroundColor:
-                                FlutterFlowTheme.of(context).secondary,
+                            backgroundColor: FlutterFlowTheme.of(
+                              context,
+                            ).secondary,
                           ),
                         );
                         context.safePop();
@@ -230,16 +232,19 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                             color: FlutterFlowTheme.of(context).error,
                             size: 30.0,
                           ),
-                          Text(
-                            'Delete Event',
-                            style: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  fontFamily: 'Garet',
-                                  fontSize: 16.0,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                          Expanded(
+                            child: Text(
+                              'Delete Event',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: FlutterFlowTheme.of(context).bodyMedium
+                                  .override(
+                                    fontFamily: 'Garet',
+                                    fontSize: 16.0,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                            ),
                           ),
                         ],
                       ),

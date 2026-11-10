@@ -16,10 +16,7 @@ export 'event_details_model.dart';
 /// Header with back/delete; countdown card; progress bar; notes; checklist
 /// list
 class EventDetailsWidget extends StatefulWidget {
-  const EventDetailsWidget({
-    super.key,
-    required this.eventR,
-  });
+  const EventDetailsWidget({super.key, required this.eventR});
 
   final TimelineEventsRecord? eventR;
 
@@ -41,8 +38,9 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
     super.initState();
     _model = createModel(context, () => EventDetailsModel());
 
-    _model.textController ??=
-        TextEditingController(text: widget!.eventR?.title);
+    _model.textController ??= TextEditingController(
+      text: widget!.eventR?.title,
+    );
     _model.textFieldFocusNode ??= FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -80,8 +78,12 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      24.0,
+                      16.0,
+                      24.0,
+                      16.0,
+                    ),
                     child: Container(
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
@@ -143,8 +145,12 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
               child: widget.eventR?.eventBoardEnabled == true && _showEventBoard
                   ? EventBoardWidget(event: widget.eventR!)
                   : Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        20.0,
+                        0.0,
+                        20.0,
+                        0.0,
+                      ),
                       child: SingleChildScrollView(
                         primary: false,
                         child: Column(
@@ -205,18 +211,19 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
                                     borderRadius: BorderRadius.circular(8.0),
                                   ),
                                   filled: true,
-                                  fillColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                  fillColor: FlutterFlowTheme.of(
+                                    context,
+                                  ).secondaryBackground,
                                 ),
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
+                                style: FlutterFlowTheme.of(context).bodyMedium
                                     .override(
                                       fontFamily: 'Garet',
                                       fontSize: 24.0,
                                       letterSpacing: 0.0,
                                     ),
-                                cursorColor:
-                                    FlutterFlowTheme.of(context).primaryText,
+                                cursorColor: FlutterFlowTheme.of(
+                                  context,
+                                ).primaryText,
                                 enableInteractiveSelection: true,
                                 validator: _model.textControllerValidator
                                     .asValidator(context),
@@ -278,91 +285,86 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
-                                    Expanded(
-                                      flex: 1,
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            'Location',
-                                            style: FlutterFlowTheme.of(context)
-                                                .labelSmall
-                                                .override(
-                                                  fontFamily: 'Garet',
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryText,
-                                                  fontSize: 18.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w500,
-                                                  lineHeight: 1.4,
-                                                ),
-                                          ),
-                                          Container(
-                                            height: 60.0,
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryBackground,
-                                              borderRadius:
-                                                  BorderRadius.circular(12.0),
-                                              shape: BoxShape.rectangle,
-                                              border: Border.all(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .tertiary,
-                                                width: 1.0,
+                                    Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          'Location',
+                                          style: FlutterFlowTheme.of(context)
+                                              .labelSmall
+                                              .override(
+                                                fontFamily: 'Garet',
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).primaryText,
+                                                fontSize: 18.0,
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.w500,
+                                                lineHeight: 1.4,
                                               ),
+                                        ),
+                                        Container(
+                                          height: 60.0,
+                                          decoration: BoxDecoration(
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
+                                            borderRadius: BorderRadius.circular(
+                                              12.0,
                                             ),
-                                            child: Padding(
-                                              padding: EdgeInsets.all(16.0),
-                                              child: Container(
-                                                child: Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.center,
-                                                  children: [
-                                                    Icon(
-                                                      Icons.place_rounded,
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .tertiary,
-                                                      size: 20.0,
-                                                    ),
-                                                    Text(
-                                                      widget!.eventR!.location,
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .labelSmall
-                                                          .override(
-                                                            fontFamily: 'Garet',
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .primaryText,
-                                                            fontSize: 18.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .normal,
-                                                            lineHeight: 1.4,
-                                                          ),
-                                                    ),
-                                                  ].divide(
-                                                      SizedBox(width: 8.0)),
-                                                ),
+                                            shape: BoxShape.rectangle,
+                                            border: Border.all(
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).tertiary,
+                                              width: 1.0,
+                                            ),
+                                          ),
+                                          child: Padding(
+                                            padding: EdgeInsets.all(16.0),
+                                            child: Container(
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.max,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
+                                                children: [
+                                                  Icon(
+                                                    Icons.place_rounded,
+                                                    color: FlutterFlowTheme.of(
+                                                      context,
+                                                    ).tertiary,
+                                                    size: 20.0,
+                                                  ),
+                                                  Text(
+                                                    widget!.eventR!.location,
+                                                    style:
+                                                        FlutterFlowTheme.of(
+                                                          context,
+                                                        ).labelSmall.override(
+                                                          fontFamily: 'Garet',
+                                                          color:
+                                                              FlutterFlowTheme.of(
+                                                                context,
+                                                              ).primaryText,
+                                                          fontSize: 18.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                          lineHeight: 1.4,
+                                                        ),
+                                                  ),
+                                                ].divide(SizedBox(width: 8.0)),
                                               ),
                                             ),
                                           ),
-                                        ].divide(SizedBox(height: 8.0)),
-                                      ),
+                                        ),
+                                      ].divide(SizedBox(height: 8.0)),
                                     ),
                                     if (widget!.eventR?.notes != null &&
                                         widget!.eventR?.notes != '')
@@ -392,29 +394,34 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
                                                   BorderRadius.circular(12.0),
                                               shape: BoxShape.rectangle,
                                               border: Border.all(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondary,
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).secondary,
                                                 width: 1.0,
                                               ),
                                             ),
                                             child: Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(
-                                                      12.0, 12.0, 12.0, 0.0),
+                                              padding:
+                                                  EdgeInsetsDirectional.fromSTEB(
+                                                    12.0,
+                                                    12.0,
+                                                    12.0,
+                                                    0.0,
+                                                  ),
                                               child: Text(
                                                 widget!.eventR!.notes,
                                                 style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          fontFamily: 'Garet',
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryText,
-                                                          letterSpacing: 0.0,
-                                                          lineHeight: 1.5,
-                                                        ),
+                                                    FlutterFlowTheme.of(
+                                                      context,
+                                                    ).bodyMedium.override(
+                                                      fontFamily: 'Garet',
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                            context,
+                                                          ).primaryText,
+                                                      letterSpacing: 0.0,
+                                                      lineHeight: 1.5,
+                                                    ),
                                               ),
                                             ),
                                           ),
@@ -453,15 +460,17 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color:
-                  selected ? color.withValues(alpha: .35) : Colors.transparent,
+              color: selected
+                  ? color.withValues(alpha: .35)
+                  : Colors.transparent,
             ),
           ),
           child: Text(
             label,
             style: TextStyle(
-              color:
-                  selected ? color : FlutterFlowTheme.of(context).secondaryText,
+              color: selected
+                  ? color
+                  : FlutterFlowTheme.of(context).secondaryText,
               fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             ),
           ),

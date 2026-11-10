@@ -64,23 +64,18 @@ class _UserRoleWidgetState extends State<UserRoleWidget> {
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Align(
-                  alignment: AlignmentDirectional(0.0, 0.0),
-                  child: Text(
-                    'Select the updated account role:',
-                    style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Garet',
-                          fontSize: 18.0,
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w500,
-                        ),
-                  ),
+            Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(4.0, 0.0, 4.0, 0.0),
+              child: Text(
+                'Select the updated account role:',
+                textAlign: TextAlign.center,
+                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                  fontFamily: 'Garet',
+                  fontSize: 14.0,
+                  letterSpacing: 0.0,
+                  fontWeight: FontWeight.w500,
                 ),
-              ],
+              ),
             ),
             Row(
               mainAxisSize: MainAxisSize.max,
@@ -93,16 +88,17 @@ class _UserRoleWidgetState extends State<UserRoleWidget> {
                   hoverColor: Colors.transparent,
                   highlightColor: Colors.transparent,
                   onTap: () async {
-                    await widget!.userRef!.update(createUsersRecordData(
-                      userRole: 'dancer',
-                    ));
+                    await widget!.userRef!.update(
+                      createUsersRecordData(userRole: 'dancer'),
+                    );
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
                           'Their account role has been updated!',
                           style: TextStyle(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: FlutterFlowTheme.of(
+                              context,
+                            ).secondaryBackground,
                           ),
                         ),
                         duration: Duration(milliseconds: 4000),
@@ -127,11 +123,11 @@ class _UserRoleWidgetState extends State<UserRoleWidget> {
                         'dancer',
                         textAlign: TextAlign.center,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Garet',
-                              fontSize: 14.0,
-                              letterSpacing: 0.0,
-                              fontWeight: FontWeight.w500,
-                            ),
+                          fontFamily: 'Garet',
+                          fontSize: 14.0,
+                          letterSpacing: 0.0,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
@@ -149,16 +145,17 @@ class _UserRoleWidgetState extends State<UserRoleWidget> {
                   hoverColor: Colors.transparent,
                   highlightColor: Colors.transparent,
                   onTap: () async {
-                    await widget!.userRef!.update(createUsersRecordData(
-                      userRole: 'teacher',
-                    ));
+                    await widget!.userRef!.update(
+                      createUsersRecordData(userRole: 'teacher'),
+                    );
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
                           'Their account role has been updated!',
                           style: TextStyle(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: FlutterFlowTheme.of(
+                              context,
+                            ).secondaryBackground,
                           ),
                         ),
                         duration: Duration(milliseconds: 4000),
@@ -183,18 +180,18 @@ class _UserRoleWidgetState extends State<UserRoleWidget> {
                         'teacher',
                         textAlign: TextAlign.center,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Garet',
-                              fontSize: 12.0,
-                              letterSpacing: 0.0,
-                              fontWeight: FontWeight.w500,
-                            ),
+                          fontFamily: 'Garet',
+                          fontSize: 12.0,
+                          letterSpacing: 0.0,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
                 ),
               ],
             ),
-          ].divide(SizedBox(height: 10.0)).addToStart(SizedBox(height: 15.0)),
+          ].divide(SizedBox(height: 5.0)).addToStart(SizedBox(height: 6.0)),
         ),
       ),
     );
