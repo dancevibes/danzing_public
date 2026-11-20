@@ -12,8 +12,10 @@ import 'auth/firebase_auth/auth_util.dart';
 
 import 'backend/push_notifications/push_notifications_util.dart';
 import 'backend/firebase/firebase_config.dart';
+import 'components/dz_design_system.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import 'flutter_flow/flutter_flow_util.dart';
+import 'flutter_flow/retained_indexed_stack.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'flutter_flow/nav/nav.dart';
 import 'index.dart';
@@ -185,53 +187,59 @@ class _MyAppState extends State<MyApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: const [Locale('en', '')],
-      theme: ThemeData(
-        brightness: Brightness.light,
-        scaffoldBackgroundColor: kPageBackgroundColor,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: kComponentBackgroundColor,
-          foregroundColor: kPrimaryTextColor,
-        ),
-        scrollbarTheme: ScrollbarThemeData(
-          thickness: MaterialStateProperty.all(10.0),
-          radius: Radius.circular(5.0),
-          thumbColor: MaterialStateProperty.resolveWith((states) {
-            if (states.contains(MaterialState.dragged)) {
+      theme: applyDzDesignSystemTheme(
+        ThemeData(
+          brightness: Brightness.light,
+          scaffoldBackgroundColor: kPageBackgroundColor,
+          appBarTheme: const AppBarTheme(
+            backgroundColor: kComponentBackgroundColor,
+            foregroundColor: kPrimaryTextColor,
+          ),
+          scrollbarTheme: ScrollbarThemeData(
+            thickness: MaterialStateProperty.all(10.0),
+            radius: Radius.circular(5.0),
+            thumbColor: MaterialStateProperty.resolveWith((states) {
+              if (states.contains(MaterialState.dragged)) {
+                return Color(4285014393);
+              }
+              if (states.contains(MaterialState.hovered)) {
+                return Color(4285014393);
+              }
               return Color(4285014393);
-            }
-            if (states.contains(MaterialState.hovered)) {
-              return Color(4285014393);
-            }
-            return Color(4285014393);
-          }),
-          minThumbLength: 5.0,
-          crossAxisMargin: 5.0,
-          mainAxisMargin: 5.0,
+            }),
+            minThumbLength: 5.0,
+            crossAxisMargin: 5.0,
+            mainAxisMargin: 5.0,
+          ),
         ),
+        LightModeTheme(),
       ),
-      darkTheme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: kPageBackgroundColor,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: kComponentBackgroundColor,
-          foregroundColor: kPrimaryTextColor,
-        ),
-        scrollbarTheme: ScrollbarThemeData(
-          thickness: MaterialStateProperty.all(10.0),
-          radius: Radius.circular(5.0),
-          thumbColor: MaterialStateProperty.resolveWith((states) {
-            if (states.contains(MaterialState.dragged)) {
+      darkTheme: applyDzDesignSystemTheme(
+        ThemeData(
+          brightness: Brightness.dark,
+          scaffoldBackgroundColor: kPageBackgroundColor,
+          appBarTheme: const AppBarTheme(
+            backgroundColor: kComponentBackgroundColor,
+            foregroundColor: kPrimaryTextColor,
+          ),
+          scrollbarTheme: ScrollbarThemeData(
+            thickness: MaterialStateProperty.all(10.0),
+            radius: Radius.circular(5.0),
+            thumbColor: MaterialStateProperty.resolveWith((states) {
+              if (states.contains(MaterialState.dragged)) {
+                return Color(4290415806);
+              }
+              if (states.contains(MaterialState.hovered)) {
+                return Color(4290415806);
+              }
               return Color(4290415806);
-            }
-            if (states.contains(MaterialState.hovered)) {
-              return Color(4290415806);
-            }
-            return Color(4290415806);
-          }),
-          minThumbLength: 5.0,
-          crossAxisMargin: 5.0,
-          mainAxisMargin: 5.0,
+            }),
+            minThumbLength: 5.0,
+            crossAxisMargin: 5.0,
+            mainAxisMargin: 5.0,
+          ),
         ),
+        DarkModeTheme(),
       ),
       themeMode: _themeMode,
       routerConfig: _router,
@@ -258,17 +266,13 @@ class NavBarPage extends StatefulWidget {
 /// This is the private State class that goes with NavBarPage.
 class _NavBarPageState extends State<NavBarPage> {
   String _currentPageName = 'HomePage';
-  late Widget? _currentPage;
+  late final List<String> _tabNames;
+  late final List<Widget> _tabPages;
 
   @override
   void initState() {
     super.initState();
     _currentPageName = widget.initialPage ?? _currentPageName;
-    _currentPage = widget.page;
-  }
-
-  @override
-  Widget build(BuildContext context) {
     final tabs = {
       'FileStoragePage': FileStoragePageWidget(),
       'Calendar': CalendarWidget(),
@@ -276,16 +280,25 @@ class _NavBarPageState extends State<NavBarPage> {
       'DanceRoutinesCorrectionsPage': DanceRoutinesCorrectionsPageWidget(),
       'DiariesHome': DiariesHomeWidget(),
     };
-    final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
+    _tabNames = tabs.keys.toList(growable: false);
+    _tabPages = List<Widget>.of(tabs.values);
+    final initialIndex = _tabNames.indexOf(_currentPageName);
+    if (widget.page != null && initialIndex >= 0) {
+      _tabPages[initialIndex] = widget.page!;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final currentIndex = _tabNames.indexOf(_currentPageName);
 
     return Scaffold(
       resizeToAvoidBottomInset: !widget.disableResizeToAvoidBottomInset,
-      body: _currentPage ?? tabs[_currentPageName],
+      body: RetainedIndexedStack(index: currentIndex, children: _tabPages),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
         onTap: (i) => safeSetState(() {
-          _currentPage = null;
-          _currentPageName = tabs.keys.toList()[i];
+          _currentPageName = _tabNames[i];
         }),
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
         selectedItemColor: FlutterFlowTheme.of(context).primary,

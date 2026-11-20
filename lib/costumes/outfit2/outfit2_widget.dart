@@ -398,6 +398,8 @@ class _Outfit2WidgetState extends State<Outfit2Widget>
                                                   padding: EdgeInsets.zero,
                                                   primary: false,
                                                   shrinkWrap: true,
+                                                  physics:
+                                                      NeverScrollableScrollPhysics(),
                                                   scrollDirection:
                                                       Axis.vertical,
                                                   itemCount: item.length,
@@ -778,6 +780,8 @@ class _Outfit2WidgetState extends State<Outfit2Widget>
                                                   padding: EdgeInsets.zero,
                                                   primary: false,
                                                   shrinkWrap: true,
+                                                  physics:
+                                                      NeverScrollableScrollPhysics(),
                                                   scrollDirection:
                                                       Axis.vertical,
                                                   itemCount: acLink.length,

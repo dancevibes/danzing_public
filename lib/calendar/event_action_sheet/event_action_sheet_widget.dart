@@ -1,5 +1,6 @@
 import '/backend/backend.dart';
 import '/calendar/event_board/event_board_service.dart';
+import '/components/dz_design_system.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -131,31 +132,13 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                     hoverColor: Colors.transparent,
                     highlightColor: Colors.transparent,
                     onTap: () async {
-                      var confirmDialogResponse =
-                          await showDialog<bool>(
-                            context: context,
-                            builder: (alertDialogContext) {
-                              return AlertDialog(
-                                title: Text('Delete  Event'),
-                                content: Text(
-                                  'Are you sure you want to delete this ev',
-                                ),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Navigator.pop(
-                                      alertDialogContext,
-                                      false,
-                                    ),
-                                    child: Text('Cancel'),
-                                  ),
-                                  TextButton(
-                                    onPressed: () =>
-                                        Navigator.pop(alertDialogContext, true),
-                                    child: Text('Confirm'),
-                                  ),
-                                ],
-                              );
-                            },
+                      final confirmDialogResponse =
+                          await showDzConfirmationDialog(
+                            context,
+                            heading: 'Delete Event',
+                            message:
+                                'Are you sure you want to delete this event?',
+                            cancelLabel: 'Cancel',
                           ) ??
                           false;
                       if (confirmDialogResponse) {
@@ -165,21 +148,9 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                             await deleteEventBoardContents(event.reference);
                           }
                           await event.reference.delete();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Event Deleted Succesfully',
-                                style: TextStyle(
-                                  color: FlutterFlowTheme.of(
-                                    context,
-                                  ).primaryText,
-                                ),
-                              ),
-                              duration: Duration(milliseconds: 4000),
-                              backgroundColor: FlutterFlowTheme.of(
-                                context,
-                              ).error,
-                            ),
+                          showDzDeletionSnackBar(
+                            context,
+                            message: 'Event Deleted Succesfully',
                           );
                           context.safePop();
                         } on FirebaseException catch (error) {

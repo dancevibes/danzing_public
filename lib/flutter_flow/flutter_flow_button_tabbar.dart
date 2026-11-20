@@ -499,6 +499,7 @@ class _FlutterFlowButtonTabBarState extends State<FlutterFlowButtonTabBar>
   @override
   void dispose() {
     _indicatorPainter!.dispose();
+    _scrollController?.dispose();
     if (_controllerIsValid) {
       _controller!.animation!.removeListener(_handleTabControllerAnimationTick);
       _controller!.removeListener(_handleTabControllerTick);

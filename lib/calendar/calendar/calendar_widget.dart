@@ -10,6 +10,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/components/dz_design_system.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
 import '/index.dart';
@@ -96,7 +97,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
             gradient: LinearGradient(
               colors: [
                 FlutterFlowTheme.of(context).gradientPurple,
-                FlutterFlowTheme.of(context).gradientBase
+                FlutterFlowTheme.of(context).gradientBase,
               ],
               stops: [0.03, 0.97],
               begin: AlignmentDirectional(-0.34, 1.0),
@@ -122,7 +123,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                       children: [
                         Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              20.0, 0.0, 20.0, 0.0),
+                            20.0,
+                            0.0,
+                            20.0,
+                            0.0,
+                          ),
                           child: Column(
                             mainAxisSize: MainAxisSize.max,
                             children: [
@@ -142,7 +147,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                           alignment: AlignmentDirectional(-1.0, 0.0),
                           child: Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
-                                20.0, 0.0, 0.0, 0.0),
+                              20.0,
+                              0.0,
+                              0.0,
+                              0.0,
+                            ),
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,25 +166,23 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primary,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).primary,
                                               fontSize: 24.0,
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w600,
                                             ),
                                       ),
-                                      TextSpan(
-                                        text: '\'s',
-                                        style: TextStyle(),
-                                      )
+                                      TextSpan(text: '\'s', style: TextStyle()),
                                     ],
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
                                           fontFamily: 'Garet',
-                                          color: FlutterFlowTheme.of(context)
-                                              .primary,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).primary,
                                           fontSize: 24.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w600,
@@ -190,14 +197,15 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                       TextSpan(
                                         text: 'Calendar',
                                         style: TextStyle(),
-                                      )
+                                      ),
                                     ],
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
                                           fontFamily: 'Garet',
-                                          color: FlutterFlowTheme.of(context)
-                                              .primary,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).primary,
                                           fontSize: 24.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w600,
@@ -213,7 +221,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                     ),
                     Padding(
                       padding: EdgeInsetsDirectional.fromSTEB(
-                          24.0, 16.0, 24.0, 16.0),
+                        24.0,
+                        16.0,
+                        24.0,
+                        16.0,
+                      ),
                       child: Container(
                         decoration: BoxDecoration(),
                         child: Row(
@@ -224,78 +236,88 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                             FlutterFlowDropDown<String>(
                               controller: _model.dropDownValueController ??=
                                   FormFieldController<String>(
-                                _model.dropDownValue ??= 'daily',
-                              ),
-                              options: List<String>.from(
-                                  ['daily', 'countdown', 'checklist', 'past']),
+                                    _model.dropDownValue ??= 'daily',
+                                  ),
+                              options: List<String>.from([
+                                'daily',
+                                'countdown',
+                                'checklist',
+                                'past',
+                              ]),
                               optionLabels: [
                                 'Daily',
                                 'Countdown',
                                 'Checklists',
-                                'Past events'
+                                'Past events',
                               ],
                               onChanged: (val) => safeSetState(
-                                  () => _model.dropDownValue = val),
+                                () => _model.dropDownValue = val,
+                              ),
                               width: 230.0,
                               height: 40.0,
-                              textStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
+                              textStyle: FlutterFlowTheme.of(context).bodyMedium
                                   .override(
                                     fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                     letterSpacing: 0.0,
                                   ),
                               hintText: 'Select a calendar view',
                               icon: Icon(
                                 Icons.keyboard_arrow_down_rounded,
-                                color: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
+                                color: FlutterFlowTheme.of(
+                                  context,
+                                ).secondaryBackground,
                                 size: 24.0,
                               ),
                               fillColor: FlutterFlowTheme.of(context).secondary,
                               elevation: 5.0,
-                              borderColor: FlutterFlowTheme.of(context)
-                                  .secondaryBackground,
+                              borderColor: FlutterFlowTheme.of(
+                                context,
+                              ).secondaryBackground,
                               borderWidth: 2.0,
                               borderRadius: 12.0,
                               margin: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 0.0, 12.0, 0.0),
+                                12.0,
+                                0.0,
+                                12.0,
+                                0.0,
+                              ),
                               hidesUnderline: true,
                               isOverButton: false,
                               isSearchable: false,
                               isMultiSelect: false,
                             ),
                             Visibility(
-                              visible: currentUserDocument?.isAdmin == true ||
+                              visible:
+                                  currentUserDocument?.isAdmin == true ||
                                   currentUserDocument?.isIndependent == true,
                               child: FlutterFlowIconButton(
                                 borderRadius: 8.0,
                                 buttonSize: 40.0,
-                                fillColor:
-                                    FlutterFlowTheme.of(context).secondary,
+                                fillColor: FlutterFlowTheme.of(
+                                  context,
+                                ).secondary,
                                 icon: Icon(
                                   Icons.picture_as_pdf_outlined,
-                                  color: FlutterFlowTheme.of(context)
-                                      .primaryBackground,
+                                  color: FlutterFlowTheme.of(
+                                    context,
+                                  ).primaryBackground,
                                   size: 20.0,
                                 ),
                                 onPressed: () async {
                                   context.pushNamed(
-                                      PdfScheduleImportWidget.routeName);
+                                    PdfScheduleImportWidget.routeName,
+                                  );
                                 },
                               ),
                             ),
-                            FlutterFlowIconButton(
-                              borderRadius: 8.0,
-                              buttonSize: 40.0,
-                              fillColor: FlutterFlowTheme.of(context).primary,
-                              icon: Icon(
-                                Icons.add_outlined,
-                                color: FlutterFlowTheme.of(context)
-                                    .primaryBackground,
-                                size: 20.0,
-                              ),
+                            DzActionIconButton(
+                              action: DzActionIcon.add,
+                              tooltip: 'Add event',
+                              iconSize: 20,
+                              buttonSize: 40,
                               onPressed: () async {
                                 context.pushNamed(AddEventWidget.routeName);
                               },
@@ -321,12 +343,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                 ),
                 child: Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 24.0, 0.0),
-                  child: Container(
-                    child: Container(
-                      width: 0.0,
-                      height: 0.0,
-                    ),
-                  ),
+                  child: Container(child: Container(width: 0.0, height: 0.0)),
                 ),
               ),
               Expanded(
@@ -345,7 +362,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                     if (_model.dropDownValue == 'countdown')
                       Padding(
                         padding: EdgeInsetsDirectional.fromSTEB(
-                            20.0, 0.0, 20.0, 0.0),
+                          20.0,
+                          0.0,
+                          20.0,
+                          0.0,
+                        ),
                         child: StreamBuilder<List<TimelineEventsRecord>>(
                           stream: queryTimelineEventsRecord(
                             parent: null,
@@ -368,8 +389,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                               return CalEmptyStateWidget();
                             }
                             List<TimelineEventsRecord>
-                                listViewTimelineEventsRecordList =
-                                filterAndSortList(
+                            listViewTimelineEventsRecordList = filterAndSortList(
                               items: snapshot.data!,
                               query: _listSearchController.text,
                               searchableText: (event) =>
@@ -401,11 +421,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                       SizedBox(height: 5.0),
                                   itemBuilder: (context, listViewIndex) {
                                     final listViewTimelineEventsRecord =
-                                        listViewTimelineEventsRecordList[
-                                            listViewIndex];
+                                        listViewTimelineEventsRecordList[listViewIndex];
                                     return EventCountdownWidget(
                                       key: Key(
-                                          'Keyalu_${listViewIndex}_of_${listViewTimelineEventsRecordList.length}'),
+                                        'Keyalu_${listViewIndex}_of_${listViewTimelineEventsRecordList.length}',
+                                      ),
                                       eventR: listViewTimelineEventsRecord,
                                     );
                                   },
@@ -437,8 +457,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                             return CalEmptyStateWidget();
                           }
                           List<TimelineEventsRecord>
-                              listViewTimelineEventsRecordList =
-                              filterAndSortList(
+                          listViewTimelineEventsRecordList = filterAndSortList(
                             items: snapshot.data!,
                             query: _listSearchController.text,
                             searchableText: (event) =>
@@ -470,14 +489,18 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                     SizedBox(height: 5.0),
                                 itemBuilder: (context, listViewIndex) {
                                   final listViewTimelineEventsRecord =
-                                      listViewTimelineEventsRecordList[
-                                          listViewIndex];
+                                      listViewTimelineEventsRecordList[listViewIndex];
                                   return Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
-                                        20.0, 0.0, 20.0, 0.0),
+                                      20.0,
+                                      0.0,
+                                      20.0,
+                                      0.0,
+                                    ),
                                     child: EventTileWidget(
                                       key: Key(
-                                          'Key01n_${listViewIndex}_of_${listViewTimelineEventsRecordList.length}'),
+                                        'Key01n_${listViewIndex}_of_${listViewTimelineEventsRecordList.length}',
+                                      ),
                                       title: listViewTimelineEventsRecord.title,
                                       start:
                                           listViewTimelineEventsRecord.start!,
@@ -515,8 +538,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                             return CalEmptyStateWidget();
                           }
                           List<TimelineEventsRecord>
-                              listViewTimelineEventsRecordList =
-                              filterAndSortList(
+                          listViewTimelineEventsRecordList = filterAndSortList(
                             items: snapshot.data!,
                             query: _listSearchController.text,
                             searchableText: (event) =>
@@ -548,14 +570,18 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                     SizedBox(height: 5.0),
                                 itemBuilder: (context, listViewIndex) {
                                   final listViewTimelineEventsRecord =
-                                      listViewTimelineEventsRecordList[
-                                          listViewIndex];
+                                      listViewTimelineEventsRecordList[listViewIndex];
                                   return Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
-                                        20.0, 0.0, 20.0, 0.0),
+                                      20.0,
+                                      0.0,
+                                      20.0,
+                                      0.0,
+                                    ),
                                     child: EventTileWidget(
                                       key: Key(
-                                          'Keyb8j_${listViewIndex}_of_${listViewTimelineEventsRecordList.length}'),
+                                        'Keyb8j_${listViewIndex}_of_${listViewTimelineEventsRecordList.length}',
+                                      ),
                                       title: listViewTimelineEventsRecord.title,
                                       start:
                                           listViewTimelineEventsRecord.start!,
@@ -572,24 +598,24 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                         },
                       ),
                     if (valueOrDefault<bool>(
-                        currentUserDocument?.isAdmin, false))
+                      currentUserDocument?.isAdmin,
+                      false,
+                    ))
                       AuthUserStreamWidget(
                         builder: (context) => Container(
                           width: 280.0,
                           height: 60.0,
                           decoration: BoxDecoration(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: FlutterFlowTheme.of(
+                              context,
+                            ).secondaryBackground,
                             boxShadow: [
                               BoxShadow(
                                 blurRadius: 2.0,
                                 color: Color(0xFF3B1245),
-                                offset: Offset(
-                                  0.0,
-                                  1.0,
-                                ),
+                                offset: Offset(0.0, 1.0),
                                 spreadRadius: 0.0,
-                              )
+                              ),
                             ],
                             borderRadius: BorderRadius.circular(12.0),
                             border: Border.all(
@@ -600,7 +626,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                           alignment: AlignmentDirectional(1.0, 0.0),
                           child: Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
-                                5.0, 0.0, 5.0, 0.0),
+                              5.0,
+                              0.0,
+                              5.0,
+                              0.0,
+                            ),
                             child: Row(
                               mainAxisSize: MainAxisSize.max,
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -608,53 +638,47 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                 FlutterFlowIconButton(
                                   borderRadius: 8.0,
                                   buttonSize: 35.0,
-                                  fillColor:
-                                      FlutterFlowTheme.of(context).tertiary,
+                                  fillColor: FlutterFlowTheme.of(
+                                    context,
+                                  ).tertiary,
                                   icon: Icon(
                                     Icons.share_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                     size: 17.0,
                                   ),
                                   onPressed: () async {
                                     await Future.wait([
                                       Future(() async {
                                         if (isAndroid) {
-                                          await Clipboard.setData(ClipboardData(
+                                          await Clipboard.setData(
+                                            ClipboardData(
                                               text:
-                                                  'thought you might like this! it\'s called danZING and it\'s made specifically for comp teams. i use it to keep track of comp stuff.  https://play.google.com/store/apps/details?id=com.mycompany.danzing&pcampaignid=web_share'));
+                                                  'thought you might like this! it\'s called danZING and it\'s made specifically for comp teams. i use it to keep track of comp stuff.  https://play.google.com/store/apps/details?id=com.mycompany.danzing&pcampaignid=web_share',
+                                            ),
+                                          );
                                         } else {
-                                          await Clipboard.setData(ClipboardData(
+                                          await Clipboard.setData(
+                                            ClipboardData(
                                               text:
-                                                  'thought you might like this! it\'s called danZING and it\'s made specifically for comp teams. i use it to keep track of comp stuff.  https://apps.apple.com/us/app/danzing/id6756503285'));
+                                                  'thought you might like this! it\'s called danZING and it\'s made specifically for comp teams. i use it to keep track of comp stuff.  https://apps.apple.com/us/app/danzing/id6756503285',
+                                            ),
+                                          );
                                         }
 
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                            content: Text(
+                                        showDzSuccessSnackBar(
+                                          context,
+                                          message:
                                               'danZING link copied to clipboard!',
-                                              style: TextStyle(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
-                                              ),
-                                            ),
-                                            duration:
-                                                Duration(milliseconds: 4000),
-                                            backgroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .success,
-                                          ),
                                         );
 
                                         await currentUserReference!.update({
-                                          ...mapToFirestore(
-                                            {
-                                              'sharedWith':
-                                                  FieldValue.increment(1),
-                                            },
-                                          ),
+                                          ...mapToFirestore({
+                                            'sharedWith': FieldValue.increment(
+                                              1,
+                                            ),
+                                          }),
                                         });
                                       }),
                                       Future(() async {
@@ -665,8 +689,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                 ),
                                 Text(
                                   'know a studio director who\'d love this?',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyLarge
+                                  style: FlutterFlowTheme.of(context).bodyLarge
                                       .override(
                                         fontFamily: 'Garet',
                                         letterSpacing: 0.0,
@@ -685,18 +708,16 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                           width: 280.0,
                           height: 60.0,
                           decoration: BoxDecoration(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: FlutterFlowTheme.of(
+                              context,
+                            ).secondaryBackground,
                             boxShadow: [
                               BoxShadow(
                                 blurRadius: 2.0,
                                 color: Color(0xFF3B1245),
-                                offset: Offset(
-                                  0.0,
-                                  1.0,
-                                ),
+                                offset: Offset(0.0, 1.0),
                                 spreadRadius: 0.0,
-                              )
+                              ),
                             ],
                             borderRadius: BorderRadius.circular(12.0),
                             border: Border.all(
@@ -707,7 +728,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                           alignment: AlignmentDirectional(1.0, 0.0),
                           child: Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
-                                5.0, 0.0, 5.0, 0.0),
+                              5.0,
+                              0.0,
+                              5.0,
+                              0.0,
+                            ),
                             child: Row(
                               mainAxisSize: MainAxisSize.max,
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -715,53 +740,47 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                 FlutterFlowIconButton(
                                   borderRadius: 8.0,
                                   buttonSize: 35.0,
-                                  fillColor:
-                                      FlutterFlowTheme.of(context).tertiary,
+                                  fillColor: FlutterFlowTheme.of(
+                                    context,
+                                  ).tertiary,
                                   icon: Icon(
                                     Icons.share_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                     size: 17.0,
                                   ),
                                   onPressed: () async {
                                     await Future.wait([
                                       Future(() async {
                                         if (isAndroid) {
-                                          await Clipboard.setData(ClipboardData(
+                                          await Clipboard.setData(
+                                            ClipboardData(
                                               text:
-                                                  'thought you might like this! it\'s called danZING and it\'s made specifically for comp teams. i use it to keep track of comp stuff. https://play.google.com/store/apps/details?id=com.mycompany.danzing&pcampaignid=web_share'));
+                                                  'thought you might like this! it\'s called danZING and it\'s made specifically for comp teams. i use it to keep track of comp stuff. https://play.google.com/store/apps/details?id=com.mycompany.danzing&pcampaignid=web_share',
+                                            ),
+                                          );
                                         } else {
-                                          await Clipboard.setData(ClipboardData(
+                                          await Clipboard.setData(
+                                            ClipboardData(
                                               text:
-                                                  'thought you might like this! it\'s called danZING and it\'s made specifically for comp teams. i use it to keep track of comp stuff.  https://apps.apple.com/us/app/danzing/id6756503285'));
+                                                  'thought you might like this! it\'s called danZING and it\'s made specifically for comp teams. i use it to keep track of comp stuff.  https://apps.apple.com/us/app/danzing/id6756503285',
+                                            ),
+                                          );
                                         }
 
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                            content: Text(
+                                        showDzSuccessSnackBar(
+                                          context,
+                                          message:
                                               'danZING link copied to clipboard!',
-                                              style: TextStyle(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
-                                              ),
-                                            ),
-                                            duration:
-                                                Duration(milliseconds: 4000),
-                                            backgroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .success,
-                                          ),
                                         );
 
                                         await currentUserReference!.update({
-                                          ...mapToFirestore(
-                                            {
-                                              'sharedWith':
-                                                  FieldValue.increment(1),
-                                            },
-                                          ),
+                                          ...mapToFirestore({
+                                            'sharedWith': FieldValue.increment(
+                                              1,
+                                            ),
+                                          }),
                                         });
                                       }),
                                       Future(() async {
@@ -772,8 +791,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                                 ),
                                 Text(
                                   'know a teacher who\'d love this?',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyLarge
+                                  style: FlutterFlowTheme.of(context).bodyLarge
                                       .override(
                                         fontFamily: 'Garet',
                                         letterSpacing: 0.0,

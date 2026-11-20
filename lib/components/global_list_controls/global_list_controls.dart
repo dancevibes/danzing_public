@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
-enum GlobalListSort {
-  alphabetical,
-  earliest,
-  latest,
-}
+import '../dz_design_system.dart';
+
+enum GlobalListSort { alphabetical, earliest, latest }
 
 extension GlobalListSortLabel on GlobalListSort {
   String get label {
@@ -37,10 +35,9 @@ List<T> filterAndSortList<T>({
 
   filtered.sort((a, b) {
     if (sort == GlobalListSort.alphabetical) {
-      final comparison = searchableText(a)
-          .trim()
-          .toLowerCase()
-          .compareTo(searchableText(b).trim().toLowerCase());
+      final comparison = searchableText(
+        a,
+      ).trim().toLowerCase().compareTo(searchableText(b).trim().toLowerCase());
       return comparison != 0 ? comparison : 0;
     }
 
@@ -75,26 +72,10 @@ class GlobalListControls extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        TextField(
+        DzSearchField(
           controller: controller,
           onChanged: onQueryChanged,
-          textInputAction: TextInputAction.search,
-          decoration: InputDecoration(
-            hintText: hintText,
-            prefixIcon: const Icon(Icons.search_rounded),
-            suffixIcon: controller.text.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: 'Clear search',
-                    icon: const Icon(Icons.clear_rounded),
-                    onPressed: () {
-                      controller.clear();
-                      onQueryChanged('');
-                    },
-                  ),
-            isDense: true,
-            border: const OutlineInputBorder(),
-          ),
+          hintText: hintText,
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<GlobalListSort>(
@@ -106,10 +87,8 @@ class GlobalListControls extends StatelessWidget {
           ),
           items: GlobalListSort.values
               .map(
-                (value) => DropdownMenuItem(
-                  value: value,
-                  child: Text(value.label),
-                ),
+                (value) =>
+                    DropdownMenuItem(value: value, child: Text(value.label)),
               )
               .toList(),
           onChanged: (value) {

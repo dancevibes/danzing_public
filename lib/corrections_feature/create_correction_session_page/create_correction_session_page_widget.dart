@@ -768,7 +768,10 @@ class _CreateCorrectionSessionPageWidgetState
 
                                               return ListView.separated(
                                                 padding: EdgeInsets.zero,
+                                                primary: false,
                                                 shrinkWrap: true,
+                                                physics:
+                                                    NeverScrollableScrollPhysics(),
                                                 scrollDirection: Axis.vertical,
                                                 itemCount: eventDetails.length,
                                                 separatorBuilder: (_, __) =>

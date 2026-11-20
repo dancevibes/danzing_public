@@ -3,6 +3,7 @@ import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_audio_player.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
+import '/components/dz_design_system.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -124,7 +125,7 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                   FlutterFlowTheme.of(context).anotherblue,
                   FlutterFlowTheme.of(context).calmblue,
                   FlutterFlowTheme.of(context).gentlelavendar,
-                  FlutterFlowTheme.of(context).finish
+                  FlutterFlowTheme.of(context).finish,
                 ],
                 stops: [0.0, 0.28, 0.58, 0.82, 1.0],
                 begin: AlignmentDirectional(-0.64, 1.0),
@@ -144,8 +145,7 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                     children: [
                       Text(
                         dateTimeFormat("yMd", widget!.noteRef!.createdAt!),
-                        style: FlutterFlowTheme.of(context)
-                            .labelMedium
+                        style: FlutterFlowTheme.of(context).labelMedium
                             .override(
                               fontFamily: 'Garet',
                               color: FlutterFlowTheme.of(context).primaryText,
@@ -162,8 +162,7 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                       children: [
                         TextSpan(
                           text: 'Play ',
-                          style: FlutterFlowTheme.of(context)
-                              .bodyMedium
+                          style: FlutterFlowTheme.of(context).bodyMedium
                               .override(
                                 fontFamily: 'Garet',
                                 color: FlutterFlowTheme.of(context).secondary,
@@ -177,22 +176,21 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                             widget!.noteRef?.audioTitle,
                             'Audio',
                           ),
-                          style: TextStyle(
-                            fontStyle: FontStyle.italic,
-                          ),
-                        )
+                          style: TextStyle(fontStyle: FontStyle.italic),
+                        ),
                       ],
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Garet',
-                            color: FlutterFlowTheme.of(context).secondary,
-                            fontSize: 24.0,
-                            letterSpacing: 0.0,
-                            fontWeight: FontWeight.w600,
-                          ),
+                        fontFamily: 'Garet',
+                        color: FlutterFlowTheme.of(context).secondary,
+                        fontSize: 24.0,
+                        letterSpacing: 0.0,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     textAlign: TextAlign.center,
                   ).animateOnPageLoad(
-                      animationsMap['richTextOnPageLoadAnimation']!),
+                    animationsMap['richTextOnPageLoadAnimation']!,
+                  ),
                   Container(
                     decoration: BoxDecoration(
                       color: FlutterFlowTheme.of(context).primaryBackground,
@@ -208,28 +206,27 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                       child: FlutterFlowAudioPlayer(
                         audio: Audio.network(
                           widget!.noteRef!.audioUrl,
-                          metas: Metas(
-                            title: widget!.noteRef?.audioTitle,
-                          ),
+                          metas: Metas(title: widget!.noteRef?.audioTitle),
                         ),
-                        titleTextStyle:
-                            FlutterFlowTheme.of(context).titleLarge.override(
-                                  fontFamily: 'Garet',
-                                  color: FlutterFlowTheme.of(context).tertiary,
-                                  letterSpacing: 0.0,
-                                ),
-                        playbackDurationTextStyle:
-                            FlutterFlowTheme.of(context).labelMedium.override(
-                                  fontFamily: 'Garet',
-                                  letterSpacing: 0.0,
-                                ),
-                        fillColor:
-                            FlutterFlowTheme.of(context).primaryBackground,
-                        playbackButtonColor:
-                            FlutterFlowTheme.of(context).tertiary,
+                        titleTextStyle: FlutterFlowTheme.of(context).titleLarge
+                            .override(
+                              fontFamily: 'Garet',
+                              color: FlutterFlowTheme.of(context).tertiary,
+                              letterSpacing: 0.0,
+                            ),
+                        playbackDurationTextStyle: FlutterFlowTheme.of(context)
+                            .labelMedium
+                            .override(fontFamily: 'Garet', letterSpacing: 0.0),
+                        fillColor: FlutterFlowTheme.of(
+                          context,
+                        ).primaryBackground,
+                        playbackButtonColor: FlutterFlowTheme.of(
+                          context,
+                        ).tertiary,
                         activeTrackColor: FlutterFlowTheme.of(context).primary,
-                        inactiveTrackColor:
-                            FlutterFlowTheme.of(context).alternate,
+                        inactiveTrackColor: FlutterFlowTheme.of(
+                          context,
+                        ).alternate,
                         elevation: 0.0,
                         pauseOnNavigate: false,
                         playInBackground: PlayInBackground.enabled,
@@ -237,12 +234,16 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                     ),
                   ),
                   if ((valueOrDefault<bool>(
-                              currentUserDocument?.isAdmin, false) ==
+                            currentUserDocument?.isAdmin,
+                            false,
+                          ) ==
                           true) ||
                       (valueOrDefault(currentUserDocument?.userRole, '') ==
                           'teacher') ||
                       valueOrDefault<bool>(
-                          currentUserDocument?.isIndependent, false))
+                        currentUserDocument?.isIndependent,
+                        false,
+                      ))
                     Padding(
                       padding: EdgeInsets.all(12.0),
                       child: AuthUserStreamWidget(
@@ -256,60 +257,27 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                                   BoxShadow(
                                     blurRadius: 8.0,
                                     color: Color(0xFF660012),
-                                    offset: Offset(
-                                      0.0,
-                                      4.0,
-                                    ),
+                                    offset: Offset(0.0, 4.0),
                                     spreadRadius: 0.0,
-                                  )
+                                  ),
                                 ],
                               ),
                               child: FFButtonWidget(
                                 onPressed: () async {
-                                  var confirmDialogResponse =
-                                      await showDialog<bool>(
-                                            context: context,
-                                            builder: (alertDialogContext) {
-                                              return AlertDialog(
-                                                title: Text('Delete Recording'),
-                                                content: Text(
-                                                    'Are you sure you want to delete this recording?'),
-                                                actions: [
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            false),
-                                                    child: Text('Cancel'),
-                                                  ),
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            true),
-                                                    child: Text('Confirm'),
-                                                  ),
-                                                ],
-                                              );
-                                            },
-                                          ) ??
-                                          false;
+                                  final confirmDialogResponse =
+                                      await showDzConfirmationDialog(
+                                        context,
+                                        heading: 'Delete Recording',
+                                        message:
+                                            'Are you sure you want to delete this recording?',
+                                        cancelLabel: 'Cancel',
+                                      ) ??
+                                      false;
                                   if (confirmDialogResponse) {
                                     await widget!.notesRef!.delete();
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          'Recording deleted succesfully!',
-                                          style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryText,
-                                          ),
-                                        ),
-                                        duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .success,
-                                      ),
+                                    showDzDeletionSnackBar(
+                                      context,
+                                      message: 'Recording deleted succesfully!',
                                     );
                                     context.safePop();
                                   } else {
@@ -318,14 +286,15 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                                         content: Text(
                                           'This action has been canceled!',
                                           style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
                                           ),
                                         ),
                                         duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .secondary,
+                                        backgroundColor: FlutterFlowTheme.of(
+                                          context,
+                                        ).secondary,
                                       ),
                                     );
                                   }
@@ -335,27 +304,37 @@ class _RecordingPlayerWidgetState extends State<RecordingPlayerWidget>
                                   width: 130.0,
                                   height: 30.0,
                                   padding: EdgeInsetsDirectional.fromSTEB(
-                                      16.0, 0.0, 16.0, 0.0),
+                                    16.0,
+                                    0.0,
+                                    16.0,
+                                    0.0,
+                                  ),
                                   iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 0.0),
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                  ),
                                   color: FlutterFlowTheme.of(context).error,
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                    fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryBackground,
-                                    fontSize: 14.0,
-                                    letterSpacing: 0.0,
-                                    shadows: [
-                                      Shadow(
-                                        color:
-                                            FlutterFlowTheme.of(context).error,
-                                        offset: Offset(0.0, 0.0),
-                                        blurRadius: 8.0,
-                                      )
-                                    ],
-                                  ),
+                                        fontFamily: 'Garet',
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).primaryBackground,
+                                        fontSize: 14.0,
+                                        letterSpacing: 0.0,
+                                        shadows: [
+                                          Shadow(
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).error,
+                                            offset: Offset(0.0, 0.0),
+                                            blurRadius: 8.0,
+                                          ),
+                                        ],
+                                      ),
                                   elevation: 0.0,
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),

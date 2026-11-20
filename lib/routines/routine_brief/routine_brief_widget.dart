@@ -500,6 +500,8 @@ class _RoutineBriefWidgetState extends State<RoutineBriefWidget>
 
                                                   return ListView.builder(
                                                     padding: EdgeInsets.zero,
+                                                    primary: false,
+                                                    physics: NeverScrollableScrollPhysics(),
                                                     shrinkWrap: true,
                                                     scrollDirection:
                                                         Axis.vertical,
@@ -775,6 +777,8 @@ class _RoutineBriefWidgetState extends State<RoutineBriefWidget>
 
                                                   return ListView.builder(
                                                     padding: EdgeInsets.zero,
+                                                    primary: false,
+                                                    physics: NeverScrollableScrollPhysics(),
                                                     shrinkWrap: true,
                                                     scrollDirection:
                                                         Axis.vertical,

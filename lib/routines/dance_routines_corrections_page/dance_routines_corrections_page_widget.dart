@@ -485,6 +485,8 @@ class _DanceRoutinesCorrectionsPageWidgetState
                                     ),
                                     ListView.separated(
                                       padding: EdgeInsets.zero,
+                                      primary: false,
+                                      physics: NeverScrollableScrollPhysics(),
                                       shrinkWrap: true,
                                       scrollDirection: Axis.vertical,
                                       itemCount:
@@ -817,6 +819,8 @@ class _DanceRoutinesCorrectionsPageWidgetState
 
                                 return ListView.separated(
                                   padding: EdgeInsets.zero,
+                                  primary: false,
+                                  physics: NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
                                   scrollDirection: Axis.vertical,
                                   itemCount: listViewRoutinesRecordList.length,

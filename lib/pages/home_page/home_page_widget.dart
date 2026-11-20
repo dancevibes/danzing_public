@@ -660,6 +660,8 @@ class _HomePageWidgetState extends State<HomePageWidget>
 
                                 return ListView.separated(
                                   padding: EdgeInsets.zero,
+                                  primary: false,
+                                  physics: NeverScrollableScrollPhysics(),
                                   shrinkWrap: true,
                                   scrollDirection: Axis.vertical,
                                   itemCount:

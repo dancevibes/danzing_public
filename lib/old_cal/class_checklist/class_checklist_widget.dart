@@ -105,6 +105,7 @@ class _ClassChecklistWidgetState extends State<ClassChecklistWidget> {
                               padding: EdgeInsets.zero,
                               primary: false,
                               shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
                               scrollDirection: Axis.vertical,
                               itemCount: dance.length,
                               itemBuilder: (context, danceIndex) {

@@ -211,6 +211,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
 
                                       return ReorderableListView.builder(
                                         padding: EdgeInsets.zero,
+                                        primary: false,
                                         proxyDecorator: (Widget child,
                                                 int index,
                                                 Animation<double> animation) =>
@@ -476,6 +477,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
 
                                       return ListView.separated(
                                         padding: EdgeInsets.zero,
+                                        primary: false,
                                         shrinkWrap: true,
                                         scrollDirection: Axis.vertical,
                                         itemCount:

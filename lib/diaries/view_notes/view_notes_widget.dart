@@ -1,4 +1,5 @@
 import '/backend/backend.dart';
+import '/components/dz_design_system.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -15,10 +16,7 @@ export 'view_notes_model.dart';
 ///
 /// Allow editing from this screen.
 class ViewNotesWidget extends StatefulWidget {
-  const ViewNotesWidget({
-    super.key,
-    required this.noteRef,
-  });
+  const ViewNotesWidget({super.key, required this.noteRef});
 
   final NotesRecord? noteRef;
 
@@ -74,8 +72,12 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      24.0,
+                      16.0,
+                      24.0,
+                      16.0,
+                    ),
                     child: Container(
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
@@ -151,15 +153,17 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                           CrossAxisAlignment.center,
                                       children: [
                                         Text(
-                                          dateTimeFormat("yMd",
-                                              widget!.noteRef!.createdAt!),
+                                          dateTimeFormat(
+                                            "yMd",
+                                            widget!.noteRef!.createdAt!,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .bodySmall
                                               .override(
                                                 fontFamily: 'Garet',
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).secondaryBackground,
                                                 fontSize: 16.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight: FontWeight.w500,
@@ -176,8 +180,9 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                           .headlineMedium
                                           .override(
                                             fontFamily: 'Garet',
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
                                             fontSize: 24.0,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.w600,
@@ -196,8 +201,9 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                         .bodyLarge
                                         .override(
                                           fontFamily: 'Garet',
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryBackground,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).secondaryBackground,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w500,
                                           lineHeight: 1.5,
@@ -253,60 +259,27 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                   BoxShadow(
                                     blurRadius: 8.0,
                                     color: Color(0xFF660012),
-                                    offset: Offset(
-                                      0.0,
-                                      4.0,
-                                    ),
+                                    offset: Offset(0.0, 4.0),
                                     spreadRadius: 0.0,
-                                  )
+                                  ),
                                 ],
                               ),
                               child: FFButtonWidget(
                                 onPressed: () async {
-                                  var confirmDialogResponse =
-                                      await showDialog<bool>(
-                                            context: context,
-                                            builder: (alertDialogContext) {
-                                              return AlertDialog(
-                                                title: Text('Delete Notes'),
-                                                content: Text(
-                                                    'Are you sure you want to delete these notes?'),
-                                                actions: [
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            false),
-                                                    child: Text('Cancel'),
-                                                  ),
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            true),
-                                                    child: Text('Confirm'),
-                                                  ),
-                                                ],
-                                              );
-                                            },
-                                          ) ??
-                                          false;
+                                  final confirmDialogResponse =
+                                      await showDzConfirmationDialog(
+                                        context,
+                                        heading: 'Delete Notes',
+                                        message:
+                                            'Are you sure you want to delete these notes?',
+                                        cancelLabel: 'Cancel',
+                                      ) ??
+                                      false;
                                   if (confirmDialogResponse) {
                                     await widget!.noteRef!.reference.delete();
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          'Note deleted succesfully!',
-                                          style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryText,
-                                          ),
-                                        ),
-                                        duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .success,
-                                      ),
+                                    showDzDeletionSnackBar(
+                                      context,
+                                      message: 'Note deleted succesfully!',
                                     );
                                     context.safePop();
                                   } else {
@@ -315,14 +288,15 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                         content: Text(
                                           'This action has been canceled!',
                                           style: TextStyle(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).secondaryBackground,
                                           ),
                                         ),
                                         duration: Duration(milliseconds: 4000),
-                                        backgroundColor:
-                                            FlutterFlowTheme.of(context)
-                                                .secondary,
+                                        backgroundColor: FlutterFlowTheme.of(
+                                          context,
+                                        ).secondary,
                                       ),
                                     );
                                   }
@@ -332,27 +306,37 @@ class _ViewNotesWidgetState extends State<ViewNotesWidget> {
                                   width: 130.0,
                                   height: 30.0,
                                   padding: EdgeInsetsDirectional.fromSTEB(
-                                      16.0, 0.0, 16.0, 0.0),
+                                    16.0,
+                                    0.0,
+                                    16.0,
+                                    0.0,
+                                  ),
                                   iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 0.0),
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                  ),
                                   color: FlutterFlowTheme.of(context).error,
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                    fontFamily: 'Garet',
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryBackground,
-                                    fontSize: 14.0,
-                                    letterSpacing: 0.0,
-                                    shadows: [
-                                      Shadow(
-                                        color:
-                                            FlutterFlowTheme.of(context).error,
-                                        offset: Offset(0.0, 0.0),
-                                        blurRadius: 8.0,
-                                      )
-                                    ],
-                                  ),
+                                        fontFamily: 'Garet',
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).primaryBackground,
+                                        fontSize: 14.0,
+                                        letterSpacing: 0.0,
+                                        shadows: [
+                                          Shadow(
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).error,
+                                            offset: Offset(0.0, 0.0),
+                                            blurRadius: 8.0,
+                                          ),
+                                        ],
+                                      ),
                                   elevation: 0.0,
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),

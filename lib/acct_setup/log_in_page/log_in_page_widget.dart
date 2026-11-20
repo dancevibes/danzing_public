@@ -242,6 +242,7 @@ class _LogInPageWidgetState extends State<LogInPageWidget>
                             Align(
                               alignment: AlignmentDirectional(0.0, 0.0),
                               child: SingleChildScrollView(
+                                physics: NeverScrollableScrollPhysics(),
                                 child: Column(
                                   mainAxisSize: MainAxisSize.max,
                                   crossAxisAlignment: CrossAxisAlignment.start,
