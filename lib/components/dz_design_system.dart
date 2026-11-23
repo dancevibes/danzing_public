@@ -10,6 +10,20 @@ ThemeData applyDzDesignSystemTheme(ThemeData base, FlutterFlowTheme colors) {
   final outline = RoundedRectangleBorder(borderRadius: radius);
 
   return base.copyWith(
+    appBarTheme: AppBarTheme(
+      backgroundColor: colors.primary,
+      foregroundColor: Colors.white,
+      centerTitle: true,
+      titleSpacing: 16,
+      toolbarHeight: 64,
+      iconTheme: const IconThemeData(color: Colors.white),
+      titleTextStyle: colors.typography.titleLarge.copyWith(
+        color: Colors.white,
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0,
+      ),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       isDense: true,
       hintStyle: colors.typography.bodyMedium.copyWith(
@@ -71,6 +85,92 @@ ThemeData applyDzDesignSystemTheme(ThemeData base, FlutterFlowTheme colors) {
       ),
     ),
   );
+}
+
+class DzPageNavigationIcon extends StatelessWidget {
+  const DzPageNavigationIcon({super.key, this.size = 20});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(painter: _DzPageNavigationIconPainter()),
+  );
+}
+
+class DzPageBackButton extends StatelessWidget {
+  const DzPageBackButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final route = ModalRoute.of(context);
+    if (route is PageRoute<dynamic> && route.fullscreenDialog) {
+      return const CloseButton();
+    }
+
+    return IconButton(
+      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+      onPressed: () => Navigator.maybePop(context),
+      icon: const DzPageNavigationIcon(size: 24),
+    );
+  }
+}
+
+Widget? dzPageBackButtonForRoute(BuildContext context) {
+  if (!(ModalRoute.of(context)?.impliesAppBarDismissal ?? false)) return null;
+  return const DzPageBackButton();
+}
+
+class _DzPageNavigationIconPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 500, size.height / 500);
+
+    final paint = Paint()
+      ..color = const Color(0xFFFFFFFF)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 7
+      ..strokeCap = StrokeCap.butt
+      ..strokeJoin = StrokeJoin.miter
+      ..isAntiAlias = true;
+
+    final topArrow = Path()
+      ..moveTo(133, 32)
+      ..lineTo(96, 65)
+      ..lineTo(134, 102);
+    final topLine = Path()
+      ..moveTo(117, 65)
+      ..lineTo(405, 65);
+    final upperLine = Path()
+      ..moveTo(153, 93)
+      ..lineTo(437, 93);
+    final diagonal = Path()
+      ..moveTo(66, 467)
+      ..lineTo(371, 66)
+      ..lineTo(405, 66)
+      ..lineTo(105, 466);
+    final lowerLine = Path()
+      ..moveTo(66, 445)
+      ..lineTo(350, 445);
+    final bottomLine = Path()
+      ..moveTo(105, 466)
+      ..lineTo(380, 466);
+
+    canvas
+      ..drawPath(topArrow, paint)
+      ..drawPath(topLine, paint)
+      ..drawPath(upperLine, paint)
+      ..drawPath(diagonal, paint)
+      ..drawPath(lowerLine, paint)
+      ..drawPath(bottomLine, paint);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _DzPageNavigationIconPainter oldDelegate) =>
+      false;
 }
 
 enum DzPeriod { daily, weekly, monthly, yearly }
@@ -262,29 +362,66 @@ class DzActionIconButton extends StatelessWidget {
     );
 
     if (isAdd) {
-      return IconButton.filled(
-        tooltip: tooltip ?? 'Add',
-        onPressed: onPressed,
-        style: IconButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: _onColor(color),
-          shape: RoundedRectangleBorder(borderRadius: radius),
-          fixedSize: Size(buttonSize, buttonSize),
-          padding: EdgeInsets.zero,
+      return SizedBox(
+        width: buttonSize,
+        height: buttonSize,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: -4,
+              top: -4,
+              width: 48,
+              height: 48,
+              child: IconButton(
+                tooltip: tooltip ?? 'Add',
+                onPressed: onPressed,
+                style: IconButton.styleFrom(
+                  fixedSize: const Size(48, 48),
+                  padding: EdgeInsets.zero,
+                ),
+                icon: Container(
+                  width: buttonSize,
+                  height: buttonSize,
+                  decoration: BoxDecoration(color: color, borderRadius: radius),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    Icons.add_rounded,
+                    size: iconSize,
+                    color: _onColor(color),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-        icon: icon,
       );
     }
 
-    return IconButton(
-      tooltip: tooltip ?? 'Delete',
-      onPressed: onPressed,
-      color: color,
-      style: IconButton.styleFrom(
-        fixedSize: Size(buttonSize, buttonSize),
-        padding: EdgeInsets.zero,
+    return SizedBox(
+      width: buttonSize,
+      height: buttonSize,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(
+            left: -4,
+            top: -4,
+            width: 48,
+            height: 48,
+            child: IconButton(
+              tooltip: tooltip ?? 'Delete',
+              onPressed: onPressed,
+              color: color,
+              style: IconButton.styleFrom(
+                fixedSize: const Size(48, 48),
+                padding: EdgeInsets.zero,
+              ),
+              icon: icon,
+            ),
+          ),
+        ],
       ),
-      icon: icon,
     );
   }
 }
@@ -428,6 +565,10 @@ class DzConfirmationDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(heading),
       content: Text(message),
+      scrollable: true,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      actionsOverflowButtonSpacing: 8,
+      actionsOverflowDirection: VerticalDirection.down,
       actions: [
         FilledButton(
           onPressed: () => _close(context, false),
@@ -553,6 +694,8 @@ class _DzTextFormDialogState extends State<DzTextFormDialog> {
     final radius = BorderRadius.circular(colors.designToken.radius.sm);
 
     return AlertDialog(
+      scrollable: true,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       title: Text(widget.heading),
       content: Form(
         key: _formKey,

@@ -9,10 +9,8 @@ import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
 class TimelineEventsRecord extends FirestoreRecord {
-  TimelineEventsRecord._(
-    DocumentReference reference,
-    Map<String, dynamic> data,
-  ) : super(reference, data) {
+  TimelineEventsRecord._(DocumentReference reference, Map<String, dynamic> data)
+    : super(reference, data) {
     _initializeFields();
   }
 
@@ -75,6 +73,16 @@ class TimelineEventsRecord extends FirestoreRecord {
   bool? _eventBoardEnabled;
   bool get eventBoardEnabled => _eventBoardEnabled ?? false;
 
+  // "routineRefs" field.
+  List<DocumentReference>? _routineRefs;
+  List<DocumentReference> get routineRefs => _routineRefs ?? const [];
+  bool hasRoutineRefs() => _routineRefs != null;
+
+  // "checklistTemplateId" field.
+  String? _checklistTemplateId;
+  String get checklistTemplateId => _checklistTemplateId ?? '';
+  bool hasChecklistTemplateId() => _checklistTemplateId != null;
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
@@ -90,12 +98,14 @@ class TimelineEventsRecord extends FirestoreRecord {
     _recurrence = snapshotData['recurrence'] as String?;
     _eventList = getDataList(snapshotData['eventList']);
     _eventBoardEnabled = snapshotData['eventBoardEnabled'] as bool?;
+    _routineRefs = getDataList(snapshotData['routineRefs']);
+    _checklistTemplateId = snapshotData['checklistTemplateId'] as String?;
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
       parent != null
-          ? parent.collection('timelineEvents')
-          : FirebaseFirestore.instance.collectionGroup('timelineEvents');
+      ? parent.collection('timelineEvents')
+      : FirebaseFirestore.instance.collectionGroup('timelineEvents');
 
   static DocumentReference createDoc(DocumentReference parent, {String? id}) =>
       parent.collection('timelineEvents').doc(id);
@@ -115,8 +125,7 @@ class TimelineEventsRecord extends FirestoreRecord {
   static TimelineEventsRecord getDocumentFromData(
     Map<String, dynamic> data,
     DocumentReference reference,
-  ) =>
-      TimelineEventsRecord._(reference, mapFromFirestore(data));
+  ) => TimelineEventsRecord._(reference, mapFromFirestore(data));
 
   @override
   String toString() =>
@@ -143,6 +152,8 @@ Map<String, dynamic> createTimelineEventsRecordData({
   String? eventType,
   String? recurrence,
   bool? eventBoardEnabled,
+  List<DocumentReference>? routineRefs,
+  String? checklistTemplateId,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -157,6 +168,8 @@ Map<String, dynamic> createTimelineEventsRecordData({
       'eventType': eventType,
       'recurrence': recurrence,
       'eventBoardEnabled': eventBoardEnabled,
+      'routineRefs': routineRefs,
+      'checklistTemplateId': checklistTemplateId,
     }.withoutNulls,
   );
 
@@ -181,24 +194,28 @@ class TimelineEventsRecordDocumentEquality
         e1?.eventType == e2?.eventType &&
         e1?.recurrence == e2?.recurrence &&
         e1?.eventBoardEnabled == e2?.eventBoardEnabled &&
+        listEquality.equals(e1?.routineRefs, e2?.routineRefs) &&
+        e1?.checklistTemplateId == e2?.checklistTemplateId &&
         listEquality.equals(e1?.eventList, e2?.eventList);
   }
 
   @override
   int hash(TimelineEventsRecord? e) => const ListEquality().hash([
-        e?.title,
-        e?.start,
-        e?.end,
-        e?.location,
-        e?.notes,
-        e?.ownerRef,
-        e?.attendeeRefs,
-        e?.priority,
-        e?.eventType,
-        e?.recurrence,
-        e?.eventBoardEnabled,
-        e?.eventList
-      ]);
+    e?.title,
+    e?.start,
+    e?.end,
+    e?.location,
+    e?.notes,
+    e?.ownerRef,
+    e?.attendeeRefs,
+    e?.priority,
+    e?.eventType,
+    e?.recurrence,
+    e?.eventBoardEnabled,
+    e?.routineRefs,
+    e?.checklistTemplateId,
+    e?.eventList,
+  ]);
 
   @override
   bool isValidKey(Object? o) => o is TimelineEventsRecord;

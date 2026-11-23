@@ -60,6 +60,7 @@ class GlobalListControls extends StatelessWidget {
     required this.onQueryChanged,
     required this.onSortChanged,
     this.hintText = 'Search items...',
+    this.showSort = true,
   });
 
   final TextEditingController controller;
@@ -67,6 +68,7 @@ class GlobalListControls extends StatelessWidget {
   final ValueChanged<String> onQueryChanged;
   final ValueChanged<GlobalListSort> onSortChanged;
   final String hintText;
+  final bool showSort;
 
   @override
   Widget build(BuildContext context) {
@@ -77,24 +79,26 @@ class GlobalListControls extends StatelessWidget {
           onChanged: onQueryChanged,
           hintText: hintText,
         ),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<GlobalListSort>(
-          value: sort,
-          isDense: true,
-          decoration: const InputDecoration(
-            labelText: 'Sort',
-            border: OutlineInputBorder(),
+        if (showSort) ...[
+          const SizedBox(height: 8),
+          DropdownButtonFormField<GlobalListSort>(
+            value: sort,
+            isDense: true,
+            decoration: const InputDecoration(
+              labelText: 'Sort',
+              border: OutlineInputBorder(),
+            ),
+            items: GlobalListSort.values
+                .map(
+                  (value) =>
+                      DropdownMenuItem(value: value, child: Text(value.label)),
+                )
+                .toList(),
+            onChanged: (value) {
+              if (value != null) onSortChanged(value);
+            },
           ),
-          items: GlobalListSort.values
-              .map(
-                (value) =>
-                    DropdownMenuItem(value: value, child: Text(value.label)),
-              )
-              .toList(),
-          onChanged: (value) {
-            if (value != null) onSortChanged(value);
-          },
-        ),
+        ],
       ],
     );
   }

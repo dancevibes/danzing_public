@@ -1,15 +1,15 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/calendar/calendar/calendar_period_events_widget.dart';
+import '/calendar/calendar/calendar_period_range.dart';
 import '/calendar/checklist_scroll/checklist_scroll_widget.dart';
 import '/calendar/event_countdown/event_countdown_widget.dart';
-import '/calendar/event_tile/event_tile_widget.dart';
 import '/components/cal_empty_state/cal_empty_state_widget.dart';
 import '/components/global_list_controls/global_list_controls.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import '/components/dz_design_system.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
@@ -18,8 +18,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'calendar_model.dart';
 export 'calendar_model.dart';
 
@@ -39,8 +37,25 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   late CalendarModel _model;
   final _listSearchController = TextEditingController();
   GlobalListSort _listSort = GlobalListSort.latest;
+  DateTime _selectedCalendarDate = DateTime.now();
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
+
+  void _openCalendarDay(DateTime date) {
+    _navigateToCalendar(CalendarNavigationTarget.day(date));
+  }
+
+  void _openCalendarMonth(DateTime date) {
+    _navigateToCalendar(CalendarNavigationTarget.month(date));
+  }
+
+  void _navigateToCalendar(CalendarNavigationTarget target) {
+    safeSetState(() {
+      _selectedCalendarDate = target.anchor;
+      _model.dropDownValue = target.dropdownValue;
+      _model.dropDownValueController?.value = target.dropdownValue;
+    });
+  }
 
   @override
   void initState() {
@@ -69,7 +84,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
         key: scaffoldKey,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+          backgroundColor: FlutterFlowTheme.of(context).primary,
           automaticallyImplyLeading: false,
           leading: Padding(
             padding: EdgeInsetsDirectional.fromSTEB(12.0, 12.0, 0.0, 0.0),
@@ -241,14 +256,18 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                               options: List<String>.from([
                                 'daily',
                                 'countdown',
+                                'weekly',
+                                'monthly',
+                                'yearly',
                                 'checklist',
-                                'past',
                               ]),
                               optionLabels: [
                                 'Daily',
                                 'Countdown',
+                                'Weekly',
+                                'Monthly',
+                                'Yearly',
                                 'Checklists',
-                                'Past events',
                               ],
                               onChanged: (val) => safeSetState(
                                 () => _model.dropDownValue = val,
@@ -359,6 +378,38 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                         updateCallback: () => safeSetState(() {}),
                         child: ChecklistScrollWidget(),
                       ),
+                    if (_model.dropDownValue == 'daily')
+                      Expanded(
+                        child: CalendarPeriodEventsWidget(
+                          period: CalendarPeriod.day,
+                          initialDate: _selectedCalendarDate,
+                        ),
+                      ),
+                    if (_model.dropDownValue == 'weekly')
+                      Expanded(
+                        child: CalendarPeriodEventsWidget(
+                          period: CalendarPeriod.week,
+                          initialDate: _selectedCalendarDate,
+                          onDateSelected: _openCalendarDay,
+                        ),
+                      ),
+                    if (_model.dropDownValue == 'monthly')
+                      Expanded(
+                        child: CalendarPeriodEventsWidget(
+                          period: CalendarPeriod.month,
+                          initialDate: _selectedCalendarDate,
+                          onDateSelected: _openCalendarDay,
+                        ),
+                      ),
+                    if (_model.dropDownValue == 'yearly')
+                      Expanded(
+                        child: CalendarPeriodEventsWidget(
+                          period: CalendarPeriod.year,
+                          initialDate: _selectedCalendarDate,
+                          onDateSelected: _openCalendarDay,
+                          onMonthSelected: _openCalendarMonth,
+                        ),
+                      ),
                     if (_model.dropDownValue == 'countdown')
                       Padding(
                         padding: EdgeInsetsDirectional.fromSTEB(
@@ -434,168 +485,6 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                             );
                           },
                         ),
-                      ),
-                    if (_model.dropDownValue == 'daily')
-                      StreamBuilder<List<TimelineEventsRecord>>(
-                        stream: queryTimelineEventsRecord(
-                          parent: null,
-                          queryBuilder: (timelineEventsRecord) =>
-                              timelineEventsRecord
-                                  .where(
-                                    'attendeeRefs',
-                                    arrayContains: currentUserReference,
-                                  )
-                                  .where(
-                                    'start',
-                                    isGreaterThanOrEqualTo: getCurrentTimestamp,
-                                  )
-                                  .orderBy('start'),
-                        ),
-                        builder: (context, snapshot) {
-                          // Customize what your widget looks like when it's loading.
-                          if (!snapshot.hasData) {
-                            return CalEmptyStateWidget();
-                          }
-                          List<TimelineEventsRecord>
-                          listViewTimelineEventsRecordList = filterAndSortList(
-                            items: snapshot.data!,
-                            query: _listSearchController.text,
-                            searchableText: (event) =>
-                                '${event.title} ${event.location} ${event.notes}',
-                            date: (event) => event.start,
-                            sort: _listSort,
-                          );
-                          if (listViewTimelineEventsRecordList.isEmpty) {
-                            return CalEmptyStateWidget();
-                          }
-
-                          return Column(
-                            children: [
-                              GlobalListControls(
-                                controller: _listSearchController,
-                                sort: _listSort,
-                                hintText: 'Search events...',
-                                onQueryChanged: (_) => safeSetState(() {}),
-                                onSortChanged: (value) =>
-                                    safeSetState(() => _listSort = value),
-                              ),
-                              ListView.separated(
-                                padding: EdgeInsets.zero,
-                                shrinkWrap: true,
-                                scrollDirection: Axis.vertical,
-                                itemCount:
-                                    listViewTimelineEventsRecordList.length,
-                                separatorBuilder: (_, __) =>
-                                    SizedBox(height: 5.0),
-                                itemBuilder: (context, listViewIndex) {
-                                  final listViewTimelineEventsRecord =
-                                      listViewTimelineEventsRecordList[listViewIndex];
-                                  return Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      20.0,
-                                      0.0,
-                                      20.0,
-                                      0.0,
-                                    ),
-                                    child: EventTileWidget(
-                                      key: Key(
-                                        'Key01n_${listViewIndex}_of_${listViewTimelineEventsRecordList.length}',
-                                      ),
-                                      title: listViewTimelineEventsRecord.title,
-                                      start:
-                                          listViewTimelineEventsRecord.start!,
-                                      priority:
-                                          listViewTimelineEventsRecord.priority,
-                                      eventR: listViewTimelineEventsRecord,
-                                      end: listViewTimelineEventsRecord.end,
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-                    if (_model.dropDownValue == 'past')
-                      StreamBuilder<List<TimelineEventsRecord>>(
-                        stream: queryTimelineEventsRecord(
-                          parent: null,
-                          queryBuilder: (timelineEventsRecord) =>
-                              timelineEventsRecord
-                                  .where(
-                                    'attendeeRefs',
-                                    arrayContains: currentUserReference,
-                                  )
-                                  .where(
-                                    'start',
-                                    isLessThan: getCurrentTimestamp,
-                                  )
-                                  .orderBy('start', descending: true),
-                        ),
-                        builder: (context, snapshot) {
-                          // Customize what your widget looks like when it's loading.
-                          if (!snapshot.hasData) {
-                            return CalEmptyStateWidget();
-                          }
-                          List<TimelineEventsRecord>
-                          listViewTimelineEventsRecordList = filterAndSortList(
-                            items: snapshot.data!,
-                            query: _listSearchController.text,
-                            searchableText: (event) =>
-                                '${event.title} ${event.location} ${event.notes}',
-                            date: (event) => event.start,
-                            sort: _listSort,
-                          );
-                          if (listViewTimelineEventsRecordList.isEmpty) {
-                            return CalEmptyStateWidget();
-                          }
-
-                          return Column(
-                            children: [
-                              GlobalListControls(
-                                controller: _listSearchController,
-                                sort: _listSort,
-                                hintText: 'Search events...',
-                                onQueryChanged: (_) => safeSetState(() {}),
-                                onSortChanged: (value) =>
-                                    safeSetState(() => _listSort = value),
-                              ),
-                              ListView.separated(
-                                padding: EdgeInsets.zero,
-                                shrinkWrap: true,
-                                scrollDirection: Axis.vertical,
-                                itemCount:
-                                    listViewTimelineEventsRecordList.length,
-                                separatorBuilder: (_, __) =>
-                                    SizedBox(height: 5.0),
-                                itemBuilder: (context, listViewIndex) {
-                                  final listViewTimelineEventsRecord =
-                                      listViewTimelineEventsRecordList[listViewIndex];
-                                  return Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                      20.0,
-                                      0.0,
-                                      20.0,
-                                      0.0,
-                                    ),
-                                    child: EventTileWidget(
-                                      key: Key(
-                                        'Keyb8j_${listViewIndex}_of_${listViewTimelineEventsRecordList.length}',
-                                      ),
-                                      title: listViewTimelineEventsRecord.title,
-                                      start:
-                                          listViewTimelineEventsRecord.start!,
-                                      priority:
-                                          listViewTimelineEventsRecord.priority,
-                                      eventR: listViewTimelineEventsRecord,
-                                      end: listViewTimelineEventsRecord.end,
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          );
-                        },
                       ),
                     if (valueOrDefault<bool>(
                       currentUserDocument?.isAdmin,

@@ -9,6 +9,13 @@ const kThemeModeKey = '__theme_mode__';
 const kPageBackgroundColor = Color(0xFFF4F1F8);
 const kComponentBackgroundColor = Color(0xFFFFFFFF);
 const kPrimaryTextColor = Color(0xFF000000);
+const kDarkPageBackgroundColor = Color(0xFF12111A);
+const kDarkComponentBackgroundColor = Color(0xFF000000);
+const kSecondaryTextColor = Color(0xFF000000);
+const kDarkPrimaryTextColor = Color(0xFFFFFFFF);
+const kDarkSecondaryTextColor = Color(0xFFFFFFFF);
+const kComponentBorderColor = Color(0xFFE8E2F0);
+const kDarkComponentBorderColor = Color(0x00000000);
 
 SharedPreferences? _prefs;
 
@@ -41,6 +48,7 @@ abstract class FlutterFlowTheme {
   Color get secondaryColor => secondary;
   @Deprecated('Use tertiary instead')
   Color get tertiaryColor => tertiary;
+  Color get ctaColor => cTAs;
 
   late Color primary;
   late Color secondary;
@@ -50,6 +58,7 @@ abstract class FlutterFlowTheme {
   late Color secondaryText;
   late Color primaryBackground;
   late Color secondaryBackground;
+  late Color componentBorder;
   late Color accent1;
   late Color accent2;
   late Color accent3;
@@ -208,9 +217,10 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color primary = const Color(0xFF8002B4);
   late Color secondary = const Color(0xFF1800AD);
   late Color tertiary = const Color(0xFF682179);
-  late Color alternate = const Color(0xFFE0E3E7);
+  late Color alternate = kComponentBorderColor;
+  late Color componentBorder = kComponentBorderColor;
   late Color primaryText = kPrimaryTextColor;
-  late Color secondaryText = const Color(0xFF57636C);
+  late Color secondaryText = kSecondaryTextColor;
   late Color primaryBackground = kComponentBackgroundColor;
   late Color secondaryBackground = kComponentBackgroundColor;
   late Color accent1 = const Color(0xFF3B82F6);
@@ -222,7 +232,7 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color error = const Color(0xFFB00020);
   late Color info = const Color(0xFF3B82F6);
 
-  late Color cTAs = const Color(0xFF0091FF);
+  late Color cTAs = const Color(0xFF2563EB);
   late Color disabledState = const Color(0xFFB4B4B4);
   late Color gradientPurple = const Color(0xFFE2CDF4);
   late Color lineColor = const Color(0xFF57636C);
@@ -467,11 +477,12 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color primary = const Color(0xFFA78BFA);
   late Color secondary = const Color(0xFF6366F1);
   late Color tertiary = const Color(0xFFBA8CBE);
-  late Color alternate = const Color(0xFF262D34);
-  late Color primaryText = kPrimaryTextColor;
-  late Color secondaryText = const Color(0xFF57636C);
-  late Color primaryBackground = kComponentBackgroundColor;
-  late Color secondaryBackground = kComponentBackgroundColor;
+  late Color alternate = kDarkComponentBorderColor;
+  late Color componentBorder = kDarkComponentBorderColor;
+  late Color primaryText = kDarkPrimaryTextColor;
+  late Color secondaryText = kDarkSecondaryTextColor;
+  late Color primaryBackground = kDarkComponentBackgroundColor;
+  late Color secondaryBackground = kDarkComponentBackgroundColor;
   late Color accent1 = const Color(0xFF60A5FA);
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);
@@ -481,7 +492,7 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color error = const Color(0xFFB00020);
   late Color info = const Color(0xFF60A5FA);
 
-  late Color cTAs = const Color(0xFF06B6D4);
+  late Color cTAs = const Color(0xFF60A5FA);
   late Color disabledState = const Color(0xFFB4B4B4);
   late Color gradientPurple = const Color(0xFFE2CDF4);
   late Color lineColor = const Color(0xFFF6D1F8);

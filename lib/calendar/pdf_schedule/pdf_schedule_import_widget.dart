@@ -9,6 +9,7 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
 import '/calendar/event_type_style.dart';
+import '/components/dz_design_system.dart';
 import 'pdf_schedule_permissions.dart';
 import 'pdf_schedule_service.dart';
 
@@ -52,7 +53,8 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
   Future<void> _pickPdf() async {
     if (!canUsePdfSchedule(currentUserDocument)) {
       _showMessage(
-          'PDF schedule imports are available to admins and independent users.');
+        'PDF schedule imports are available to admins and independent users.',
+      );
       return;
     }
     final picked = await FilePicker.platform.pickFiles(
@@ -109,9 +111,11 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
     setState(() => _busy = true);
     final existing = await queryTimelineEventsRecordOnce(parent: parent);
     final existingKeys = existing
-        .map((event) =>
-            '${event.start?.toIso8601String()}|${event.end?.toIso8601String()}|'
-            '${event.title.toLowerCase().trim()}')
+        .map(
+          (event) =>
+              '${event.start?.toIso8601String()}|${event.end?.toIso8601String()}|'
+              '${event.title.toLowerCase().trim()}',
+        )
         .toSet();
     for (final event in result.events.where(
       (event) => _selected.contains(event.deduplicationKey),
@@ -121,17 +125,19 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
           '${event.title.toLowerCase().trim()}';
       if (existingKeys.contains(key)) continue;
       final reference = TimelineEventsRecord.createDoc(parent);
-      await reference.set(createTimelineEventsRecordData(
-        title: event.title,
-        start: event.start,
-        end: event.end,
-        location: event.studio,
-        notes: 'Imported from ${_fileName ?? 'PDF schedule'}',
-        ownerRef: parent,
-        attendeeRefs: [parent],
-        priority: eventPriorityForType(widget.eventType ?? 'Competition'),
-        eventType: widget.eventType ?? 'Competition',
-      ));
+      await reference.set(
+        createTimelineEventsRecordData(
+          title: event.title,
+          start: event.start,
+          end: event.end,
+          location: event.studio,
+          notes: 'Imported from ${_fileName ?? 'PDF schedule'}',
+          ownerRef: parent,
+          attendeeRefs: [parent],
+          priority: eventPriorityForType(widget.eventType ?? 'Competition'),
+          eventType: widget.eventType ?? 'Competition',
+        ),
+      );
       existingKeys.add(key);
     }
     if (mounted) {
@@ -154,15 +160,17 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
       return;
     }
     final viewers = <DocumentReference>{owner, ..._sharedWith};
-    await fileRef.set(createFilesRecordData(
-      fileName: _fileName ?? 'schedule.pdf',
-      filePath: path,
-      fileType: 'pdf',
-      uploadedBy: owner,
-      createdAt: DateTime.now(),
-      videoUrl: url,
-      sharedWith: viewers.toList(),
-    ));
+    await fileRef.set(
+      createFilesRecordData(
+        fileName: _fileName ?? 'schedule.pdf',
+        filePath: path,
+        fileType: 'pdf',
+        uploadedBy: owner,
+        createdAt: DateTime.now(),
+        videoUrl: url,
+        sharedWith: viewers.toList(),
+      ),
+    );
     if (mounted) {
       setState(() => _busy = false);
       _showMessage('PDF saved and shared with the selected users.');
@@ -171,8 +179,9 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
 
   void _showMessage(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -180,11 +189,17 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
     final eligible = canUsePdfSchedule(currentUserDocument);
     final result = _result;
     return Scaffold(
-      appBar: AppBar(title: const Text('PDF schedule')),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: dzPageBackButtonForRoute(context),
+        title: const Text('PDF schedule'),
+      ),
       body: !eligible
           ? const Center(
               child: Text(
-                  'This feature is available to admins and independent users.'))
+                'This feature is available to admins and independent users.',
+              ),
+            )
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
@@ -197,7 +212,8 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
                 if (result != null) ...[
                   const SizedBox(height: 16),
                   Text(
-                      '${result.events.length} schedule items found. Review before saving.'),
+                    '${result.events.length} schedule items found. Review before saving.',
+                  ),
                   ...result.events.map(
                     (event) => CheckboxListTile(
                       value: _selected.contains(event.deduplicationKey),
@@ -210,7 +226,8 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
                       }),
                       title: Text(event.title),
                       subtitle: Text(
-                          '${event.start} - ${event.studio ?? 'Competition schedule'}'),
+                        '${event.start} - ${event.studio ?? 'Competition schedule'}',
+                      ),
                     ),
                   ),
                   ElevatedButton(
@@ -222,18 +239,20 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
                   ..._teamUsers.map(
                     (user) => CheckboxListTile(
                       value: _sharedWith.contains(user.reference),
-                      title: Text(user.displayName.isEmpty
-                          ? user.email
-                          : user.displayName),
+                      title: Text(
+                        user.displayName.isEmpty
+                            ? user.email
+                            : user.displayName,
+                      ),
                       onChanged: user.reference == currentUserReference
                           ? null
                           : (value) => setState(() {
-                                if (value == true) {
-                                  _sharedWith.add(user.reference);
-                                } else {
-                                  _sharedWith.remove(user.reference);
-                                }
-                              }),
+                              if (value == true) {
+                                _sharedWith.add(user.reference);
+                              } else {
+                                _sharedWith.remove(user.reference);
+                              }
+                            }),
                     ),
                   ),
                   ElevatedButton(
@@ -247,8 +266,10 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
                   future: queryFilesRecordOnce(
                     queryBuilder: (filesRecord) => filesRecord
                         .where('fileType', isEqualTo: 'pdf')
-                        .where('sharedWith',
-                            arrayContains: currentUserReference),
+                        .where(
+                          'sharedWith',
+                          arrayContains: currentUserReference,
+                        ),
                   ),
                   builder: (context, snapshot) {
                     if (!snapshot.hasData) {
@@ -263,10 +284,12 @@ class _PdfScheduleImportWidgetState extends State<PdfScheduleImportWidget> {
                             (file) => ListTile(
                               title: Text(file.fileName),
                               subtitle: Text(
-                                  'Shared with ${file.sharedWith.length} user(s)'),
+                                'Shared with ${file.sharedWith.length} user(s)',
+                              ),
                               onTap: () => launchUrl(Uri.parse(file.videoUrl)),
                               onLongPress: () => _showMessage(
-                                  'This PDF is visible only to its selected users.'),
+                                'This PDF is visible only to its selected users.',
+                              ),
                             ),
                           )
                           .toList(),

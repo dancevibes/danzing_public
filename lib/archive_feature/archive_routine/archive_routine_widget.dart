@@ -85,7 +85,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(70.0),
           child: AppBar(
-            backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+            backgroundColor: FlutterFlowTheme.of(context).primary,
             automaticallyImplyLeading: false,
             leading: Row(
               mainAxisSize: MainAxisSize.max,
@@ -111,17 +111,8 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
               ],
             ),
             title: Text(
-              valueOrDefault<String>(
-                widget!.routineName,
-                'solo',
-              ),
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    fontFamily: 'Garet',
-                    color: FlutterFlowTheme.of(context).secondaryBackground,
-                    fontSize: 24.0,
-                    letterSpacing: 0.0,
-                    fontWeight: FontWeight.w600,
-                  ),
+              valueOrDefault<String>(widget!.routineName, 'solo'),
+              style: Theme.of(context).appBarTheme.titleTextStyle,
             ),
             actions: [],
             centerTitle: true,
@@ -146,26 +137,24 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                         alignment: Alignment(0.0, 0),
                         child: TabBar(
                           labelColor: FlutterFlowTheme.of(context).primaryText,
-                          unselectedLabelColor:
-                              FlutterFlowTheme.of(context).secondaryText,
-                          labelStyle:
-                              FlutterFlowTheme.of(context).titleMedium.override(
-                                    fontFamily: 'Garet',
-                                    letterSpacing: 0.0,
-                                  ),
-                          unselectedLabelStyle:
-                              FlutterFlowTheme.of(context).titleMedium.override(
-                                    fontFamily: 'Garet',
-                                    letterSpacing: 0.0,
-                                  ),
+                          unselectedLabelColor: FlutterFlowTheme.of(
+                            context,
+                          ).secondaryText,
+                          labelStyle: FlutterFlowTheme.of(context).titleMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                letterSpacing: 0.0,
+                              ),
+                          unselectedLabelStyle: FlutterFlowTheme.of(context)
+                              .titleMedium
+                              .override(
+                                fontFamily: 'Garet',
+                                letterSpacing: 0.0,
+                              ),
                           indicatorColor: FlutterFlowTheme.of(context).primary,
                           tabs: [
-                            Tab(
-                              text: 'Corrections',
-                            ),
-                            Tab(
-                              text: 'Files',
-                            ),
+                            Tab(text: 'Corrections'),
+                            Tab(text: 'Files'),
                           ],
                           controller: _model.tabBarController,
                           onTap: (i) async {
@@ -179,7 +168,11 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                           children: [
                             Padding(
                               padding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 12.0, 12.0, 0.0),
+                                12.0,
+                                12.0,
+                                12.0,
+                                0.0,
+                              ),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
                                 children: [
@@ -191,8 +184,10 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                 'routineRef',
                                                 isEqualTo: widget!.routineRef,
                                               )
-                                              .orderBy('sessionDate',
-                                                  descending: true),
+                                              .orderBy(
+                                                'sessionDate',
+                                                descending: true,
+                                              ),
                                     ),
                                     builder: (context, snapshot) {
                                       // Customize what your widget looks like when it's loading.
@@ -200,7 +195,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                         return LoadingOverlayWidget();
                                       }
                                       List<FeedbackSessionRecord>
-                                          listViewFeedbackSessionRecordList =
+                                      listViewFeedbackSessionRecordList =
                                           snapshot.data!;
                                       if (listViewFeedbackSessionRecordList
                                           .isEmpty) {
@@ -212,12 +207,15 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                       return ReorderableListView.builder(
                                         padding: EdgeInsets.zero,
                                         primary: false,
-                                        proxyDecorator: (Widget child,
-                                                int index,
-                                                Animation<double> animation) =>
-                                            Material(
-                                                color: Colors.transparent,
-                                                child: child),
+                                        proxyDecorator:
+                                            (
+                                              Widget child,
+                                              int index,
+                                              Animation<double> animation,
+                                            ) => Material(
+                                              color: Colors.transparent,
+                                              child: child,
+                                            ),
                                         buildDefaultDragHandles: false,
                                         shrinkWrap: true,
                                         scrollDirection: Axis.vertical,
@@ -226,12 +224,13 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                 .length,
                                         itemBuilder: (context, listViewIndex) {
                                           final listViewFeedbackSessionRecord =
-                                              listViewFeedbackSessionRecordList[
-                                                  listViewIndex];
+                                              listViewFeedbackSessionRecordList[listViewIndex];
                                           return MouseRegion(
-                                            key: ValueKey("ListView_tb82lm7s" +
-                                                '_' +
-                                                listViewIndex.toString()),
+                                            key: ValueKey(
+                                              "ListView_tb82lm7s" +
+                                                  '_' +
+                                                  listViewIndex.toString(),
+                                            ),
                                             cursor: SystemMouseCursors.grab,
                                             child: ReorderableDragStartListener(
                                               index: listViewIndex,
@@ -246,24 +245,22 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                     ViewCorrectionItemsPageWidget
                                                         .routeName,
                                                     queryParameters: {
-                                                      'sessionRef':
-                                                          serializeParam(
+                                                      'sessionRef': serializeParam(
                                                         listViewFeedbackSessionRecord
                                                             .reference,
                                                         ParamType
                                                             .DocumentReference,
                                                       ),
-                                                      'routineRef':
-                                                          serializeParam(
+                                                      'routineRef': serializeParam(
                                                         widget!.routineRef,
                                                         ParamType
                                                             .DocumentReference,
                                                       ),
                                                       'audioUrl':
                                                           serializeParam(
-                                                        widget!.musicAudio,
-                                                        ParamType.String,
-                                                      ),
+                                                            widget!.musicAudio,
+                                                            ParamType.String,
+                                                          ),
                                                     }.withoutNulls,
                                                   );
                                                 },
@@ -272,11 +269,12 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                   height: 50.0,
                                                   decoration: BoxDecoration(
                                                     color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryBackground,
+                                                      context,
+                                                    ).secondaryBackground,
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                            12.0),
+                                                          12.0,
+                                                        ),
                                                     shape: BoxShape.rectangle,
                                                     border: Border.all(
                                                       color: Color(0xFF26215C),
@@ -286,15 +284,17 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                   child: Align(
                                                     alignment:
                                                         AlignmentDirectional(
-                                                            0.0, 0.0),
+                                                          0.0,
+                                                          0.0,
+                                                        ),
                                                     child: Padding(
                                                       padding:
-                                                          EdgeInsetsDirectional
-                                                              .fromSTEB(
-                                                                  16.0,
-                                                                  0.0,
-                                                                  16.0,
-                                                                  0.0),
+                                                          EdgeInsetsDirectional.fromSTEB(
+                                                            16.0,
+                                                            0.0,
+                                                            16.0,
+                                                            0.0,
+                                                          ),
                                                       child: Column(
                                                         mainAxisSize:
                                                             MainAxisSize.max,
@@ -307,13 +307,14 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                         children: [
                                                           Text(
                                                             dateTimeFormat(
-                                                                "yMMMd",
-                                                                listViewFeedbackSessionRecord
-                                                                    .sessionDate!),
-                                                            style: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .bodyMedium
-                                                                .override(
+                                                              "yMMMd",
+                                                              listViewFeedbackSessionRecord
+                                                                  .sessionDate!,
+                                                            ),
+                                                            style:
+                                                                FlutterFlowTheme.of(
+                                                                  context,
+                                                                ).bodyMedium.override(
                                                                   fontFamily:
                                                                       'Garet',
                                                                   fontSize:
@@ -334,8 +335,11 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                             ),
                                           );
                                         },
-                                        onReorder: (int reorderableOldIndex,
-                                            int reorderableNewIndex) async {},
+                                        onReorder:
+                                            (
+                                              int reorderableOldIndex,
+                                              int reorderableNewIndex,
+                                            ) async {},
                                       );
                                     },
                                   ),
@@ -354,44 +358,46 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(12.0),
                                       border: Border.all(
-                                        color:
-                                            FlutterFlowTheme.of(context).audio,
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).audio,
                                         width: 3.0,
                                       ),
                                     ),
                                     child: FlutterFlowAudioPlayer(
                                       audio: Audio.network(
                                         widget!.musicPath!,
-                                        metas: Metas(
-                                          title: widget!.musicName,
-                                        ),
+                                        metas: Metas(title: widget!.musicName),
                                       ),
                                       titleTextStyle:
-                                          FlutterFlowTheme.of(context)
-                                              .titleLarge
-                                              .override(
-                                                fontFamily: 'Garet',
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .audio,
-                                                letterSpacing: 0.0,
-                                              ),
+                                          FlutterFlowTheme.of(
+                                            context,
+                                          ).titleLarge.override(
+                                            fontFamily: 'Garet',
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).audio,
+                                            letterSpacing: 0.0,
+                                          ),
                                       playbackDurationTextStyle:
-                                          FlutterFlowTheme.of(context)
-                                              .labelMedium
-                                              .override(
-                                                fontFamily: 'Garet',
-                                                letterSpacing: 0.0,
-                                              ),
-                                      fillColor: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
-                                      playbackButtonColor:
-                                          FlutterFlowTheme.of(context).audio,
-                                      activeTrackColor:
-                                          FlutterFlowTheme.of(context).tertiary,
-                                      inactiveTrackColor:
-                                          FlutterFlowTheme.of(context)
-                                              .alternate,
+                                          FlutterFlowTheme.of(
+                                            context,
+                                          ).labelMedium.override(
+                                            fontFamily: 'Garet',
+                                            letterSpacing: 0.0,
+                                          ),
+                                      fillColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).secondaryBackground,
+                                      playbackButtonColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).audio,
+                                      activeTrackColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).tertiary,
+                                      inactiveTrackColor: FlutterFlowTheme.of(
+                                        context,
+                                      ).alternate,
                                       elevation: 0.0,
                                       pauseOnNavigate: false,
                                       playInBackground:
@@ -401,46 +407,55 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                 FlutterFlowDropDown<String>(
                                   controller: _model.dropDownValueController ??=
                                       FormFieldController<String>(
-                                    _model.dropDownValue ??= 'choreography',
-                                  ),
+                                        _model.dropDownValue ??= 'choreography',
+                                      ),
                                   options: List<String>.from([
                                     'choreography',
                                     'rehearsal',
-                                    'performance'
+                                    'performance',
                                   ]),
                                   optionLabels: [
                                     'Choreography',
                                     'Rehearsal',
-                                    'Performance'
+                                    'Performance',
                                   ],
                                   onChanged: (val) => safeSetState(
-                                      () => _model.dropDownValue = val),
+                                    () => _model.dropDownValue = val,
+                                  ),
                                   width: 365.0,
                                   height: 40.0,
                                   textStyle: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
                                         fontFamily: 'Garet',
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondaryBackground,
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).secondaryBackground,
                                         letterSpacing: 0.0,
                                       ),
                                   hintText: 'Select a subfolder',
                                   icon: Icon(
                                     Icons.keyboard_arrow_down_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
+                                    color: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
                                     size: 24.0,
                                   ),
-                                  fillColor:
-                                      FlutterFlowTheme.of(context).tertiary,
+                                  fillColor: FlutterFlowTheme.of(
+                                    context,
+                                  ).tertiary,
                                   elevation: 5.0,
-                                  borderColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                  borderColor: FlutterFlowTheme.of(
+                                    context,
+                                  ).secondaryBackground,
                                   borderWidth: 2.0,
                                   borderRadius: 12.0,
                                   margin: EdgeInsetsDirectional.fromSTEB(
-                                      12.0, 0.0, 12.0, 0.0),
+                                    12.0,
+                                    0.0,
+                                    12.0,
+                                    0.0,
+                                  ),
                                   hidesUnderline: true,
                                   isOverButton: false,
                                   isSearchable: false,
@@ -448,7 +463,11 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                 ),
                                 Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(
-                                      10.0, 0.0, 10.0, 0.0),
+                                    10.0,
+                                    0.0,
+                                    10.0,
+                                    0.0,
+                                  ),
                                   child: StreamBuilder<List<FilesRecord>>(
                                     stream: queryFilesRecord(
                                       queryBuilder: (filesRecord) => filesRecord
@@ -466,14 +485,14 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                       if (!snapshot.hasData) {
                                         return Center(
                                           child: LinearProgressIndicator(
-                                            color: FlutterFlowTheme.of(context)
-                                                .primary,
+                                            color: FlutterFlowTheme.of(
+                                              context,
+                                            ).primary,
                                           ),
                                         );
                                       }
                                       List<FilesRecord>
-                                          listViewFilesRecordList =
-                                          snapshot.data!;
+                                      listViewFilesRecordList = snapshot.data!;
 
                                       return ListView.separated(
                                         padding: EdgeInsets.zero,
@@ -486,8 +505,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                             SizedBox(height: 5.0),
                                         itemBuilder: (context, listViewIndex) {
                                           final listViewFilesRecord =
-                                              listViewFilesRecordList[
-                                                  listViewIndex];
+                                              listViewFilesRecordList[listViewIndex];
                                           return Column(
                                             mainAxisSize: MainAxisSize.max,
                                             mainAxisAlignment:
@@ -510,8 +528,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                         VideoPlayerPageWidget
                                                             .routeName,
                                                         queryParameters: {
-                                                          'routineRef':
-                                                              serializeParam(
+                                                          'routineRef': serializeParam(
                                                             listViewFilesRecord
                                                                 .routineRef,
                                                             ParamType
@@ -519,18 +536,19 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                           ),
                                                           'videoURL':
                                                               serializeParam(
-                                                            listViewFilesRecord
-                                                                .videoUrl,
-                                                            ParamType.String,
-                                                          ),
+                                                                listViewFilesRecord
+                                                                    .videoUrl,
+                                                                ParamType
+                                                                    .String,
+                                                              ),
                                                           'videoName':
                                                               serializeParam(
-                                                            listViewFilesRecord
-                                                                .fileName,
-                                                            ParamType.String,
-                                                          ),
-                                                          'fileRef':
-                                                              serializeParam(
+                                                                listViewFilesRecord
+                                                                    .fileName,
+                                                                ParamType
+                                                                    .String,
+                                                              ),
+                                                          'fileRef': serializeParam(
                                                             listViewFilesRecord
                                                                 .reference,
                                                             ParamType
@@ -543,8 +561,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                         AudioPlayerPageWidget
                                                             .routeName,
                                                         queryParameters: {
-                                                          'routineRef':
-                                                              serializeParam(
+                                                          'routineRef': serializeParam(
                                                             listViewFilesRecord
                                                                 .routineRef,
                                                             ParamType
@@ -552,18 +569,19 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                           ),
                                                           'audioURL':
                                                               serializeParam(
-                                                            listViewFilesRecord
-                                                                .audioUrl,
-                                                            ParamType.String,
-                                                          ),
+                                                                listViewFilesRecord
+                                                                    .audioUrl,
+                                                                ParamType
+                                                                    .String,
+                                                              ),
                                                           'audioName':
                                                               serializeParam(
-                                                            listViewFilesRecord
-                                                                .fileName,
-                                                            ParamType.String,
-                                                          ),
-                                                          'fileRef':
-                                                              serializeParam(
+                                                                listViewFilesRecord
+                                                                    .fileName,
+                                                                ParamType
+                                                                    .String,
+                                                              ),
+                                                          'fileRef': serializeParam(
                                                             listViewFilesRecord
                                                                 .reference,
                                                             ParamType
@@ -575,16 +593,16 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                   },
                                                   onLongPress: () async {
                                                     if (valueOrDefault(
-                                                            currentUserDocument
-                                                                ?.userRole,
-                                                            '') !=
+                                                          currentUserDocument
+                                                              ?.userRole,
+                                                          '',
+                                                        ) !=
                                                         'parent') {
                                                       if (listViewFilesRecord
                                                           .hasVideoUrl()) {
                                                         await showDialog(
                                                           context: context,
-                                                          builder:
-                                                              (dialogContext) {
+                                                          builder: (dialogContext) {
                                                             return Dialog(
                                                               elevation: 0,
                                                               insetPadding:
@@ -593,24 +611,26 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                               backgroundColor:
                                                                   Colors
                                                                       .transparent,
-                                                              alignment: AlignmentDirectional(
-                                                                      0.0, 0.0)
-                                                                  .resolve(
-                                                                      Directionality.of(
-                                                                          context)),
-                                                              child:
-                                                                  GestureDetector(
+                                                              alignment:
+                                                                  AlignmentDirectional(
+                                                                    0.0,
+                                                                    0.0,
+                                                                  ).resolve(
+                                                                    Directionality.of(
+                                                                      context,
+                                                                    ),
+                                                                  ),
+                                                              child: GestureDetector(
                                                                 onTap: () {
                                                                   FocusScope.of(
-                                                                          dialogContext)
-                                                                      .unfocus();
+                                                                    dialogContext,
+                                                                  ).unfocus();
                                                                   FocusManager
                                                                       .instance
                                                                       .primaryFocus
                                                                       ?.unfocus();
                                                                 },
-                                                                child:
-                                                                    EditVidNameWidget(
+                                                                child: EditVidNameWidget(
                                                                   fileName:
                                                                       listViewFilesRecord
                                                                           .fileName,
@@ -631,8 +651,7 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                       } else {
                                                         await showDialog(
                                                           context: context,
-                                                          builder:
-                                                              (dialogContext) {
+                                                          builder: (dialogContext) {
                                                             return Dialog(
                                                               elevation: 0,
                                                               insetPadding:
@@ -641,24 +660,26 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                               backgroundColor:
                                                                   Colors
                                                                       .transparent,
-                                                              alignment: AlignmentDirectional(
-                                                                      0.0, 0.0)
-                                                                  .resolve(
-                                                                      Directionality.of(
-                                                                          context)),
-                                                              child:
-                                                                  GestureDetector(
+                                                              alignment:
+                                                                  AlignmentDirectional(
+                                                                    0.0,
+                                                                    0.0,
+                                                                  ).resolve(
+                                                                    Directionality.of(
+                                                                      context,
+                                                                    ),
+                                                                  ),
+                                                              child: GestureDetector(
                                                                 onTap: () {
                                                                   FocusScope.of(
-                                                                          dialogContext)
-                                                                      .unfocus();
+                                                                    dialogContext,
+                                                                  ).unfocus();
                                                                   FocusManager
                                                                       .instance
                                                                       .primaryFocus
                                                                       ?.unfocus();
                                                                 },
-                                                                child:
-                                                                    EditAudioNameWidget(
+                                                                child: EditAudioNameWidget(
                                                                   fileName:
                                                                       listViewFilesRecord
                                                                           .fileName,
@@ -682,44 +703,46 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                   child: ClipRRect(
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                            12.0),
+                                                          12.0,
+                                                        ),
                                                     child: Container(
                                                       width: 500.0,
                                                       height: 90.0,
                                                       decoration: BoxDecoration(
-                                                        color: FlutterFlowTheme
-                                                                .of(context)
-                                                            .secondaryBackground,
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                              context,
+                                                            ).secondaryBackground,
                                                         borderRadius:
-                                                            BorderRadius
-                                                                .circular(12.0),
+                                                            BorderRadius.circular(
+                                                              12.0,
+                                                            ),
                                                         shape:
                                                             BoxShape.rectangle,
                                                         border: Border.all(
-                                                          color: valueOrDefault<
-                                                              Color>(
+                                                          color: valueOrDefault<Color>(
                                                             () {
                                                               if (listViewFilesRecord
                                                                       .fileType ==
                                                                   'mark') {
                                                                 return FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .mark;
+                                                                  context,
+                                                                ).mark;
                                                               } else if (listViewFilesRecord
                                                                       .fileType ==
                                                                   'walkthrough') {
                                                                 return FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .walkthrough;
+                                                                  context,
+                                                                ).walkthrough;
                                                               } else {
                                                                 return FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .fullOut;
+                                                                  context,
+                                                                ).fullOut;
                                                               }
                                                             }(),
                                                             FlutterFlowTheme.of(
-                                                                    context)
-                                                                .tertiary,
+                                                              context,
+                                                            ).tertiary,
                                                           ),
                                                           width: 4.0,
                                                         ),
@@ -740,116 +763,131 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                                     .center,
                                                             children: [
                                                               FutureBuilder<
-                                                                  int>(
-                                                                future:
-                                                                    queryFilesRecordCount(
+                                                                int
+                                                              >(
+                                                                future: queryFilesRecordCount(
                                                                   queryBuilder:
-                                                                      (filesRecord) =>
-                                                                          filesRecord
-                                                                              .where(
-                                                                    'routineRef',
-                                                                    isEqualTo:
-                                                                        widget!
-                                                                            .routineRef,
-                                                                  ),
+                                                                      (
+                                                                        filesRecord,
+                                                                      ) => filesRecord.where(
+                                                                        'routineRef',
+                                                                        isEqualTo:
+                                                                            widget!.routineRef,
+                                                                      ),
                                                                 ),
-                                                                builder: (context,
-                                                                    snapshot) {
-                                                                  // Customize what your widget looks like when it's loading.
-                                                                  if (!snapshot
-                                                                      .hasData) {
-                                                                    return Center(
-                                                                      child:
-                                                                          LinearProgressIndicator(
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .primary,
-                                                                      ),
-                                                                    );
-                                                                  }
-                                                                  int rowCount =
-                                                                      snapshot
-                                                                          .data!;
+                                                                builder:
+                                                                    (
+                                                                      context,
+                                                                      snapshot,
+                                                                    ) {
+                                                                      // Customize what your widget looks like when it's loading.
+                                                                      if (!snapshot
+                                                                          .hasData) {
+                                                                        return Center(
+                                                                          child: LinearProgressIndicator(
+                                                                            color: FlutterFlowTheme.of(
+                                                                              context,
+                                                                            ).primary,
+                                                                          ),
+                                                                        );
+                                                                      }
+                                                                      int
+                                                                      rowCount =
+                                                                          snapshot
+                                                                              .data!;
 
-                                                                  return Row(
-                                                                    mainAxisSize:
-                                                                        MainAxisSize
-                                                                            .max,
-                                                                    mainAxisAlignment:
-                                                                        MainAxisAlignment
-                                                                            .center,
-                                                                    children: [
-                                                                      Row(
+                                                                      return Row(
                                                                         mainAxisSize:
-                                                                            MainAxisSize.min,
+                                                                            MainAxisSize.max,
+                                                                        mainAxisAlignment:
+                                                                            MainAxisAlignment.center,
                                                                         children: [
-                                                                          if (listViewFilesRecord
-                                                                              .isRecording)
-                                                                            Icon(
-                                                                              Icons.mic_rounded,
-                                                                              color: Color(0xFFB84CD2),
-                                                                              size: 50.0,
-                                                                            ),
-                                                                          if ((listViewFilesRecord.isRecording != true) &&
-                                                                              (listViewFilesRecord.audioUrl != null && listViewFilesRecord.audioUrl != ''))
-                                                                            Icon(
-                                                                              Icons.graphic_eq_rounded,
-                                                                              color: Color(0xFF693476),
-                                                                              size: 50.0,
-                                                                            ),
-                                                                          if (listViewFilesRecord.videoUrl != null &&
-                                                                              listViewFilesRecord.videoUrl != '')
-                                                                            Icon(
-                                                                              Icons.videocam,
-                                                                              color: Color(0xFF650B7E),
-                                                                              size: 50.0,
-                                                                            ),
-                                                                          if (listViewFilesRecord.vidClassify ==
-                                                                              'full out')
-                                                                            Icon(
-                                                                              Icons.bolt_rounded,
-                                                                              color: FlutterFlowTheme.of(context).fullOut,
-                                                                              size: 40.0,
-                                                                            ),
-                                                                          if (listViewFilesRecord.vidClassify ==
-                                                                              'walkthrough')
-                                                                            Icon(
-                                                                              Icons.spoke_outlined,
-                                                                              color: FlutterFlowTheme.of(context).walkthrough,
-                                                                              size: 40.0,
-                                                                            ),
-                                                                          if (listViewFilesRecord.vidClassify ==
-                                                                              'mark')
-                                                                            Icon(
-                                                                              Icons.draw_rounded,
-                                                                              color: FlutterFlowTheme.of(context).mark,
-                                                                              size: 40.0,
-                                                                            ),
+                                                                          Row(
+                                                                            mainAxisSize:
+                                                                                MainAxisSize.min,
+                                                                            children: [
+                                                                              if (listViewFilesRecord.isRecording)
+                                                                                Icon(
+                                                                                  Icons.mic_rounded,
+                                                                                  color: Color(
+                                                                                    0xFFB84CD2,
+                                                                                  ),
+                                                                                  size: 50.0,
+                                                                                ),
+                                                                              if ((listViewFilesRecord.isRecording !=
+                                                                                      true) &&
+                                                                                  (listViewFilesRecord.audioUrl !=
+                                                                                          null &&
+                                                                                      listViewFilesRecord.audioUrl !=
+                                                                                          ''))
+                                                                                Icon(
+                                                                                  Icons.graphic_eq_rounded,
+                                                                                  color: Color(
+                                                                                    0xFF693476,
+                                                                                  ),
+                                                                                  size: 50.0,
+                                                                                ),
+                                                                              if (listViewFilesRecord.videoUrl !=
+                                                                                      null &&
+                                                                                  listViewFilesRecord.videoUrl !=
+                                                                                      '')
+                                                                                Icon(
+                                                                                  Icons.videocam,
+                                                                                  color: Color(
+                                                                                    0xFF650B7E,
+                                                                                  ),
+                                                                                  size: 50.0,
+                                                                                ),
+                                                                              if (listViewFilesRecord.vidClassify ==
+                                                                                  'full out')
+                                                                                Icon(
+                                                                                  Icons.bolt_rounded,
+                                                                                  color: FlutterFlowTheme.of(
+                                                                                    context,
+                                                                                  ).fullOut,
+                                                                                  size: 40.0,
+                                                                                ),
+                                                                              if (listViewFilesRecord.vidClassify ==
+                                                                                  'walkthrough')
+                                                                                Icon(
+                                                                                  Icons.spoke_outlined,
+                                                                                  color: FlutterFlowTheme.of(
+                                                                                    context,
+                                                                                  ).walkthrough,
+                                                                                  size: 40.0,
+                                                                                ),
+                                                                              if (listViewFilesRecord.vidClassify ==
+                                                                                  'mark')
+                                                                                Icon(
+                                                                                  Icons.draw_rounded,
+                                                                                  color: FlutterFlowTheme.of(
+                                                                                    context,
+                                                                                  ).mark,
+                                                                                  size: 40.0,
+                                                                                ),
+                                                                            ],
+                                                                          ),
                                                                         ],
-                                                                      ),
-                                                                    ],
-                                                                  );
-                                                                },
+                                                                      );
+                                                                    },
                                                               ),
                                                               Text(
                                                                 listViewFilesRecord
                                                                     .fileName,
-                                                                style: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .override(
-                                                                      fontFamily:
-                                                                          'Garet',
-                                                                      color: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .primaryText,
-                                                                      fontSize:
-                                                                          18.0,
-                                                                      letterSpacing:
-                                                                          0.0,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                    ),
+                                                                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                  fontFamily:
+                                                                      'Garet',
+                                                                  color: FlutterFlowTheme.of(
+                                                                    context,
+                                                                  ).primaryText,
+                                                                  fontSize:
+                                                                      18.0,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                ),
                                                               ),
                                                             ],
                                                           ),
@@ -863,13 +901,14 @@ class _ArchiveRoutineWidgetState extends State<ArchiveRoutineWidget>
                                                             children: [
                                                               Text(
                                                                 dateTimeFormat(
-                                                                    "yMd",
-                                                                    listViewFilesRecord
-                                                                        .createdAt!),
-                                                                style: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .override(
+                                                                  "yMd",
+                                                                  listViewFilesRecord
+                                                                      .createdAt!,
+                                                                ),
+                                                                style:
+                                                                    FlutterFlowTheme.of(
+                                                                      context,
+                                                                    ).bodyMedium.override(
                                                                       fontFamily:
                                                                           'Garet',
                                                                       fontSize:

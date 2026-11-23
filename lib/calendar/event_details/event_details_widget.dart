@@ -1,4 +1,5 @@
 import '/backend/backend.dart';
+import '/calendar/checklists/event_checklist_widget.dart';
 import '/calendar/event_board/event_board_widget.dart';
 import '/calendar/event_countdown/event_countdown_widget.dart';
 import '/calendar/event_type_style.dart';
@@ -158,6 +159,21 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (widget.eventR != null &&
+                                (widget
+                                        .eventR!
+                                        .checklistTemplateId
+                                        .isNotEmpty ||
+                                    widget.eventR!.routineRefs.isNotEmpty))
+                              EventChecklistWidget(
+                                eventRef: widget.eventR!.reference,
+                                eventType: widget.eventR!.eventType,
+                                showEmptyChecklist: true,
+                                hasSourceTemplate: widget
+                                    .eventR!
+                                    .checklistTemplateId
+                                    .isNotEmpty,
+                              ),
                             Container(
                               width: 150.0,
                               child: TextFormField(

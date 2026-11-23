@@ -51,7 +51,7 @@ class _PasswordResetWidgetState extends State<PasswordResetWidget> {
       key: scaffoldKey,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: FlutterFlowTheme.of(context).primary,
         automaticallyImplyLeading: false,
         leading: Row(
           mainAxisSize: MainAxisSize.max,

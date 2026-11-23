@@ -138,7 +138,7 @@ class _ParentSelectionWidgetState extends State<ParentSelectionWidget>
           child: Scaffold(
             key: scaffoldKey,
             appBar: AppBar(
-              backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+              backgroundColor: FlutterFlowTheme.of(context).primary,
               automaticallyImplyLeading: false,
               leading: Row(
                 mainAxisSize: MainAxisSize.max,

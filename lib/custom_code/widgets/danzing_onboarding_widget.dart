@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/custom_code/widgets/index.dart'; // Imports other custom widgets
 import '/custom_code/actions/index.dart'; // Imports custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
+import '/components/dz_design_system.dart';
 import 'package:flutter/material.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
@@ -353,15 +354,23 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
   void initState() {
     super.initState();
     _steps = _buildSteps();
-    _roleColor =
-        _colorForRole(widget.userRole, widget.isAdmin, widget.isIndependent);
+    _roleColor = _colorForRole(
+      widget.userRole,
+      widget.isAdmin,
+      widget.isIndependent,
+    );
     _currentStep = widget.initialStep.clamp(0, _steps.length - 1);
-    _progressNotifier =
-        ValueNotifier<double>((_currentStep + 1) / _steps.length);
+    _progressNotifier = ValueNotifier<double>(
+      (_currentStep + 1) / _steps.length,
+    );
     _cardController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 350));
-    _cardAnimation =
-        CurvedAnimation(parent: _cardController, curve: Curves.easeOutCubic);
+      vsync: this,
+      duration: const Duration(milliseconds: 350),
+    );
+    _cardAnimation = CurvedAnimation(
+      parent: _cardController,
+      curve: Curves.easeOutCubic,
+    );
     _cardController.forward();
   }
 
@@ -412,10 +421,7 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
       await FirebaseFirestore.instance
           .collection('users')
           .doc(widget.userId)
-          .update({
-        'onboarding': true,
-        'onboardingStep': _steps.length - 1,
-      });
+          .update({'onboarding': true, 'onboardingStep': _steps.length - 1});
       // FIX 2: Hide overlay immediately so the page visually clears
       // before the onComplete callback fires — prevents the "Done does nothing"
       // symptom caused by _isVisible never being set to false.
@@ -429,7 +435,10 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
   // ── role action handling (navigate or copy) ──────────────────────────────────
 
   Future<void> _handleActionTap(
-      String actionType, String? route, String? copyText) async {
+    String actionType,
+    String? route,
+    String? copyText,
+  ) async {
     if (actionType == 'copy') {
       final text = (copyText ?? '').trim();
       if (text.isEmpty) {
@@ -442,9 +451,9 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
       }
       await Clipboard.setData(ClipboardData(text: text));
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Join code copied!')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Join code copied!')));
       }
       return;
     }
@@ -464,10 +473,7 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
       child: SizedBox(
         width: widget.width,
         height: widget.height,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [_buildFullOverlay()],
-        ),
+        child: Stack(fit: StackFit.expand, children: [_buildFullOverlay()]),
       ),
     );
   }
@@ -490,12 +496,7 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
         ),
 
         // Progress bar
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: _buildProgressBar(),
-        ),
+        Positioned(top: 0, left: 0, right: 0, child: _buildProgressBar()),
 
         // × exit button
         Positioned(
@@ -509,11 +510,16 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.10),
                 borderRadius: BorderRadius.circular(50),
-                border:
-                    Border.all(color: Colors.white.withOpacity(0.20), width: 1),
+                border: Border.all(
+                  color: Colors.white.withOpacity(0.20),
+                  width: 1,
+                ),
               ),
-              child: Icon(Icons.close_rounded,
-                  color: Colors.white.withOpacity(0.65), size: 16),
+              child: Icon(
+                Icons.close_rounded,
+                color: Colors.white.withOpacity(0.65),
+                size: 16,
+              ),
             ),
           ),
         ),
@@ -554,12 +560,14 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
                 child: Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                        colors: [_roleColor, _roleColor.withOpacity(0.6)]),
+                      colors: [_roleColor, _roleColor.withOpacity(0.6)],
+                    ),
                     boxShadow: [
                       BoxShadow(
-                          color: _roleColor.withOpacity(0.8),
-                          blurRadius: 8,
-                          spreadRadius: 1)
+                        color: _roleColor.withOpacity(0.8),
+                        blurRadius: 8,
+                        spreadRadius: 1,
+                      ),
                     ],
                   ),
                 ),
@@ -595,9 +603,10 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
         ),
         boxShadow: [
           BoxShadow(
-              color: _roleColor.withOpacity(0.20),
-              blurRadius: 28,
-              spreadRadius: 1),
+            color: _roleColor.withOpacity(0.20),
+            blurRadius: 28,
+            spreadRadius: 1,
+          ),
         ],
       ),
       child: ClipRRect(
@@ -620,10 +629,11 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
                         color: Colors.white.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                            color: Colors.white.withOpacity(0.15), width: 1),
+                          color: Colors.white.withOpacity(0.15),
+                          width: 1,
+                        ),
                       ),
-                      child: Icon(Icons.chevron_left_rounded,
-                          color: Colors.white.withOpacity(0.75), size: 20),
+                      child: const DzPageNavigationIcon(size: 24),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -637,7 +647,9 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
                     color: _roleColor.withOpacity(0.15),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                        color: _roleColor.withOpacity(0.4), width: 1),
+                      color: _roleColor.withOpacity(0.4),
+                      width: 1,
+                    ),
                   ),
                   child: Icon(icon, color: _roleColor, size: 26),
                 ),
@@ -687,7 +699,9 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
                     Text(
                       '${_currentStep + 1} of ${_steps.length}',
                       style: TextStyle(
-                          color: Colors.white.withOpacity(0.4), fontSize: 13),
+                        color: Colors.white.withOpacity(0.4),
+                        fontSize: 13,
+                      ),
                     ),
                     GestureDetector(
                       onTap: _isCompleting
@@ -698,15 +712,18 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
                         duration: const Duration(milliseconds: 200),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 24, vertical: 12),
+                            horizontal: 24,
+                            vertical: 12,
+                          ),
                           decoration: BoxDecoration(
                             color: _roleColor,
                             borderRadius: BorderRadius.circular(50),
                             boxShadow: [
                               BoxShadow(
-                                  color: _roleColor.withOpacity(0.45),
-                                  blurRadius: 18,
-                                  offset: const Offset(0, 4))
+                                color: _roleColor.withOpacity(0.45),
+                                blurRadius: 18,
+                                offset: const Offset(0, 4),
+                              ),
                             ],
                           ),
                           child: Text(
@@ -761,12 +778,18 @@ class _DanzingOnboardingWidgetState extends State<DanzingOnboardingWidget>
             ),
             if (actionType == 'copy') ...[
               const SizedBox(width: 6),
-              Icon(Icons.content_copy_rounded,
-                  color: Colors.white.withOpacity(0.55), size: 11),
+              Icon(
+                Icons.content_copy_rounded,
+                color: Colors.white.withOpacity(0.55),
+                size: 11,
+              ),
             ] else if (route != null) ...[
               const SizedBox(width: 6),
-              Icon(Icons.arrow_forward_ios_rounded,
-                  color: Colors.white.withOpacity(0.55), size: 11),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                color: Colors.white.withOpacity(0.55),
+                size: 11,
+              ),
             ],
           ],
         ),
@@ -839,9 +862,10 @@ class OnboardingResumeChevron extends StatelessWidget {
           border: Border.all(color: color.withOpacity(0.35), width: 1.2),
           boxShadow: [
             BoxShadow(
-                color: color.withOpacity(0.18),
-                blurRadius: 12,
-                spreadRadius: 0),
+              color: color.withOpacity(0.18),
+              blurRadius: 12,
+              spreadRadius: 0,
+            ),
           ],
         ),
         child: Icon(

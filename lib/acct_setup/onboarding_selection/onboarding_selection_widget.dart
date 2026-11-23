@@ -87,7 +87,7 @@ class _OnboardingSelectionWidgetState extends State<OnboardingSelectionWidget>
       child: Scaffold(
         key: scaffoldKey,
         appBar: AppBar(
-          backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+          backgroundColor: FlutterFlowTheme.of(context).primary,
           automaticallyImplyLeading: false,
           leading: Row(
             mainAxisSize: MainAxisSize.max,

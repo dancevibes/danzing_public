@@ -50,9 +50,40 @@ service cloud.firestore {
       return /databases/$(database)/documents/users/$(parent)/timelineEvents/$(eventId);
     }
 
+    function checklistTemplateUnlocked(parent, templateId) {
+      let templatePath = /databases/$(database)/documents/users/$(parent)/checklistTemplates/$(templateId);
+      return !exists(templatePath) ||
+        !get(templatePath).data.keys().hasAny(['checklistWriteLockExpiresAt']) ||
+        get(templatePath).data.checklistWriteLockExpiresAt <= request.time;
+    }
+
     function eventBoardEnabled(parent, eventId) {
       return exists(eventPath(parent, eventId)) &&
         get(eventPath(parent, eventId)).data.get('eventBoardEnabled', false) == true;
+    }
+
+    function isTimelineEventParticipant(parent, eventId) {
+      return signedIn() &&
+        exists(eventPath(parent, eventId)) &&
+        (request.auth.uid == parent ||
+         userRef() in get(eventPath(parent, eventId)).data.get('attendeeRefs', []));
+    }
+
+    function validChecklistProgress(parent, eventId) {
+      return request.resource.data.keys().hasAll([
+          'sectionId', 'itemId', 'completed', 'updatedAt'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'sectionId', 'itemId', 'completed', 'updatedAt'
+        ]) &&
+        request.resource.data.sectionId is string &&
+        request.resource.data.itemId is string &&
+        request.resource.data.completed is bool &&
+        request.resource.data.updatedAt == request.time &&
+        exists(/databases/$(database)/documents/users/$(parent)/timelineEvents/$(eventId)/checklistSections/$(request.resource.data.sectionId)) &&
+        get(/databases/$(database)/documents/users/$(parent)/timelineEvents/$(eventId)/checklistSections/$(request.resource.data.sectionId)).data.get('isDeleted', false) == false &&
+        exists(/databases/$(database)/documents/users/$(parent)/timelineEvents/$(eventId)/checklistSections/$(request.resource.data.sectionId)/items/$(request.resource.data.itemId)) &&
+        get(/databases/$(database)/documents/users/$(parent)/timelineEvents/$(eventId)/checklistSections/$(request.resource.data.sectionId)/items/$(request.resource.data.itemId)).data.get('isDeleted', false) == false;
     }
 
     function isEventBoardParticipant(parent, eventId) {
@@ -204,6 +235,47 @@ service cloud.firestore {
       allow delete: if request.auth.uid == parent ||
         get(userRef()).data.isAdmin == true;
 
+      match /checklistSections/{sectionId} {
+        allow read: if isTimelineEventParticipant(parent, document);
+        allow create, update, delete: if false;
+
+        match /items/{itemId} {
+          allow read: if isTimelineEventParticipant(parent, document);
+          allow create, update, delete: if false;
+        }
+      }
+
+      match /attendeeChecklists/{attendeeUid} {
+        allow read: if signedIn() &&
+          request.auth.uid == attendeeUid &&
+          isTimelineEventParticipant(parent, document);
+        allow create, update, delete: if false;
+
+        match /progress/{itemId} {
+          allow read: if signedIn() &&
+            request.auth.uid == attendeeUid &&
+            isTimelineEventParticipant(parent, document);
+          allow create: if signedIn() &&
+            request.auth.uid == attendeeUid &&
+            isTimelineEventParticipant(parent, document) &&
+            validChecklistProgress(parent, document);
+          allow update: if signedIn() &&
+            request.auth.uid == attendeeUid &&
+            isTimelineEventParticipant(parent, document) &&
+            validChecklistProgress(parent, document);
+          allow delete: if signedIn() &&
+            request.auth.uid == attendeeUid &&
+            isTimelineEventParticipant(parent, document);
+        }
+
+        match /structureOverrides/{overrideId} {
+          allow read: if signedIn() &&
+            request.auth.uid == attendeeUid &&
+            isTimelineEventParticipant(parent, document);
+          allow create, update, delete: if false;
+        }
+      }
+
       match /boardPosts/{postId} {
         allow read: if isEventBoardParticipant(parent, document);
         allow create: if isEventBoardParticipant(parent, document) &&
@@ -280,6 +352,30 @@ service cloud.firestore {
       allow read: if request.auth.uid == parent;
       allow write: if request.auth.uid == parent;
       allow delete: if request.auth.uid == parent;
+    }
+
+    match /users/{parent}/checklistTemplates/{templateId} {
+      allow read: if signedIn() &&
+        request.auth.uid == parent;
+      allow create, update, delete: if signedIn() &&
+        request.auth.uid == parent &&
+        checklistTemplateUnlocked(parent, templateId);
+
+      match /sections/{sectionId} {
+        allow read: if signedIn() &&
+          request.auth.uid == parent;
+        allow create, update, delete: if signedIn() &&
+          request.auth.uid == parent &&
+          checklistTemplateUnlocked(parent, templateId);
+
+        match /items/{itemId} {
+          allow read: if signedIn() &&
+            request.auth.uid == parent;
+          allow create, update, delete: if signedIn() &&
+            request.auth.uid == parent &&
+            checklistTemplateUnlocked(parent, templateId);
+        }
+      }
     }
 
     match /costumes/{document} {

@@ -217,10 +217,10 @@ class _MyAppState extends State<MyApp> {
       darkTheme: applyDzDesignSystemTheme(
         ThemeData(
           brightness: Brightness.dark,
-          scaffoldBackgroundColor: kPageBackgroundColor,
+          scaffoldBackgroundColor: kDarkPageBackgroundColor,
           appBarTheme: const AppBarTheme(
-            backgroundColor: kComponentBackgroundColor,
-            foregroundColor: kPrimaryTextColor,
+            backgroundColor: kDarkComponentBackgroundColor,
+            foregroundColor: kDarkPrimaryTextColor,
           ),
           scrollbarTheme: ScrollbarThemeData(
             thickness: MaterialStateProperty.all(10.0),
