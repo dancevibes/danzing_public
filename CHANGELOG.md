@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-11-22
+
+- Added a checklist library with ready-made Competition, Convention, and Class templates, plus tools to create and edit custom templates.
+- Event checklists can be customized for everyone or just the current attendee, track personal completion, and be saved as reusable templates.
+- Improved calendar layouts with period-based event views and activity-density indicators.
+- Standardized page headings and back navigation across the app.
+
+## 2026-11-19
+
+- Unified common controls and page styling with a shared design system, including improved dark-mode colors.
+- Improved scrolling behavior and kept visited navigation tabs alive when switching between them.
+
+## 2026-10-16
+
+- Fixed diary note editing so multiple fields do not compete for keyboard focus when a note opens.
+
+## 2026-10-15
+
+- Added cross-platform downloads for audio, recordings, and videos, with progress feedback and clearer error messages.
+- Improved audio and video playback, including synchronized audio controls and playback of selected video segments.
+
+## 2026-10-12
+
+- Video uploads can now be selected as MP4 files through the file picker.
+
 ## 2026-10-07
 
 - Events can now have an attendee discussion board for questions, replies, announcements, and file or image attachments. Teachers can post announcements, while admins and independent users can manage and pin posts.
