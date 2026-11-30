@@ -59,6 +59,9 @@ abstract class FlutterFlowTheme {
   late Color primaryBackground;
   late Color secondaryBackground;
   late Color componentBorder;
+  late Color announcementQuestion;
+  late Color announcementReminder;
+  late Color announcementChange;
   late Color accent1;
   late Color accent2;
   late Color accent3;
@@ -224,6 +227,9 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color primaryBackground = kComponentBackgroundColor;
   late Color secondaryBackground = kComponentBackgroundColor;
   late Color accent1 = const Color(0xFF3B82F6);
+  late Color announcementQuestion = const Color(0xFF2563EB);
+  late Color announcementReminder = const Color(0xFF8002B4);
+  late Color announcementChange = const Color(0xFFC94F83);
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);
   late Color accent4 = const Color(0xCCFFFFFF);
@@ -484,6 +490,9 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color primaryBackground = kDarkComponentBackgroundColor;
   late Color secondaryBackground = kDarkComponentBackgroundColor;
   late Color accent1 = const Color(0xFF60A5FA);
+  late Color announcementQuestion = const Color(0xFF60A5FA);
+  late Color announcementReminder = const Color(0xFFB77AE8);
+  late Color announcementChange = const Color(0xFFF08AB3);
   late Color accent2 = const Color(0x4D39D2C0);
   late Color accent3 = const Color(0x4DEE8B60);
   late Color accent4 = const Color(0xB2262D34);

@@ -6,22 +6,17 @@ import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
+import 'home_page_data.dart';
 import '/pages/settings_wheel/settings_wheel_widget.dart';
 import 'dart:async';
-import 'dart:math';
-import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/random_data_util.dart' as random_data;
 import '/index.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'home_page_model.dart';
 export 'home_page_model.dart';
@@ -39,10 +34,18 @@ class HomePageWidget extends StatefulWidget {
 class _HomePageWidgetState extends State<HomePageWidget>
     with TickerProviderStateMixin {
   late HomePageModel _model;
+  bool? _compModeOverride;
+  bool _isSavingCompMode = false;
+  Future<PerformanceQuote>? _performanceQuoteFuture;
+  Future<FilesRecord?>? _latestFileFuture;
+  Future<FeedbackSessionRecord?>? _latestCorrectionFuture;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   final animationsMap = <String, AnimationInfo>{};
+
+  bool get _isCompMode =>
+      _compModeOverride ?? currentUserDocument?.isCompMode ?? false;
 
   @override
   void initState() {
@@ -66,8 +69,30 @@ class _HomePageWidgetState extends State<HomePageWidget>
       safeSetState(() {});
       _model.userdetails =
           await UsersRecord.getDocumentOnce(currentUserReference!);
+      if (!mounted) return;
+      if (_model.userdetails?.isCompMode == true) {
+        _performanceQuoteFuture = loadRandomCompQuote();
+      }
+      final userRef = currentUserReference;
+      if (userRef != null) {
+        final isAdmin = _model.userdetails?.isAdmin ?? false;
+        final canReadTeamRoutines =
+            isAdmin || _model.userdetails?.userRole == 'admin';
+        _latestFileFuture = loadLatestHomeFile(
+          userRef: userRef,
+          isAdmin: isAdmin,
+          teamRef: _model.userdetails?.teamRef,
+        );
+        _latestCorrectionFuture = loadLatestAccessibleCorrection(
+          userRef: userRef,
+          isAdmin: canReadTeamRoutines,
+          teamRef: _model.userdetails?.teamRef,
+        );
+        safeSetState(() {});
+      }
       if ((_model.userdetails?.displayName == 'New Member') ||
-          (currentUserDisplayName == null || currentUserDisplayName == '')) {
+          currentUserDisplayName.isEmpty) {
+        if (!mounted) return;
         context.pushNamed(TeamSetupPageWidget.routeName);
       }
     });
@@ -157,6 +182,366 @@ class _HomePageWidgetState extends State<HomePageWidget>
     super.dispose();
   }
 
+  Future<void> _updateCompMode(bool enabled) async {
+    if (_isSavingCompMode) return;
+    final userRef = currentUserReference;
+    if (userRef == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unable to update Comp Mode right now.')),
+      );
+      return;
+    }
+
+    final previousValue = _isCompMode;
+    setState(() {
+      _isSavingCompMode = true;
+      _compModeOverride = enabled;
+      if (enabled) {
+        _performanceQuoteFuture = loadRandomCompQuote();
+      }
+    });
+
+    try {
+      await saveCompModePreference(userRef: userRef, enabled: enabled);
+      if (mounted) {
+        setState(() => _compModeOverride = null);
+      }
+    } on FirebaseException catch (error) {
+      if (!mounted) return;
+      setState(() => _compModeOverride = previousValue);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Comp Mode could not be saved: ${error.message ?? error.code}',
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSavingCompMode = false);
+      }
+    }
+  }
+
+  void _refreshStandardQuote() {
+    if (valueOrDefault<bool>(currentUserDocument?.isIndependent, false) ||
+        valueOrDefault(currentUserDocument?.userRole, '') == 'dancer') {
+      FFAppState().currentQuote = chooseDifferentDanceQuote(
+        previousQuote: FFAppState().currentQuote,
+        generateQuote: functions.getRandomDanceQuote,
+      );
+      safeSetState(() {});
+    } else if (valueOrDefault(currentUserDocument?.userRole, '') ==
+        'teacher') {
+      FFAppState().teacherTip = functions.getRandomDanceTeacherTip()!;
+      safeSetState(() {});
+    } else if (valueOrDefault(currentUserDocument?.userRole, '') == 'parent') {
+      FFAppState().parentTip = functions.getRandomParentTip()!;
+      safeSetState(() {});
+    } else if (valueOrDefault<bool>(currentUserDocument?.isAdmin, false)) {
+      FFAppState().directorTip = functions.getRandomDanceDirectorTip()!;
+      safeSetState(() {});
+    }
+  }
+
+  Widget _buildQuoteRefreshButton({required VoidCallback? onPressed}) => Align(
+        alignment: AlignmentDirectional(0.94, 0.79),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(0, 100, 0, 0),
+          child: Semantics(
+            button: true,
+            label: 'Refresh quote',
+            child: FlutterFlowIconButton(
+              borderColor: FlutterFlowTheme.of(context).primaryBackground,
+              borderRadius: 8,
+              buttonSize: 44,
+              fillColor: FlutterFlowTheme.of(context).secondary,
+              icon: Icon(
+                Icons.refresh,
+                color: FlutterFlowTheme.of(context).primaryBackground,
+                size: 20,
+              ),
+              onPressed: onPressed,
+            ),
+          ),
+        ),
+      );
+
+  Widget _buildSectionHeading(String title) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 2),
+          child: Text(
+            title,
+            style: FlutterFlowTheme.of(context).titleSmall.override(
+                  fontFamily: 'Garet',
+                  color: FlutterFlowTheme.of(context).secondary,
+                  fontSize: 14,
+                  letterSpacing: 0.5,
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
+        ),
+      );
+
+  Widget _buildEmptyHomeTile(String message) => Container(
+        height: 72,
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: FlutterFlowTheme.of(context).secondaryBackground,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: FlutterFlowTheme.of(context).tertiary),
+        ),
+        child: Text(
+          message,
+          style: FlutterFlowTheme.of(context).bodyMedium.override(
+                fontFamily: 'Garet',
+                color: FlutterFlowTheme.of(context).secondaryText,
+                fontSize: 13,
+              ),
+        ),
+      );
+
+  Widget _buildHomeActivityTile({
+    required IconData icon,
+    required Color accent,
+    required String title,
+    required String routineName,
+    required String date,
+    VoidCallback? onTap,
+  }) =>
+      InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 82),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 14, 9),
+          decoration: BoxDecoration(
+            color: FlutterFlowTheme.of(context).secondaryBackground,
+            borderRadius: BorderRadius.circular(12),
+            border: Border(
+              left: BorderSide(color: accent, width: 4),
+              top: BorderSide(color: FlutterFlowTheme.of(context).tertiary),
+              right: BorderSide(color: FlutterFlowTheme.of(context).tertiary),
+              bottom: BorderSide(color: FlutterFlowTheme.of(context).tertiary),
+            ),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, color: accent, size: 30),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily: 'Garet',
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      routineName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            fontFamily: 'Garet',
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                            fontSize: 12,
+                          ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      date,
+                      style: FlutterFlowTheme.of(context).labelSmall.override(
+                            fontFamily: 'Garet',
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                            fontSize: 10,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+              if (onTap != null)
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: FlutterFlowTheme.of(context).secondaryText,
+                  size: 20,
+                ),
+            ],
+          ),
+        ),
+      );
+
+  Future<void> _openHomeFile(FilesRecord file) async {
+    final isVideo = file.hasVideoUrl();
+    await context.pushNamed(
+      isVideo
+          ? VideoPlayerPageWidget.routeName
+          : AudioPlayerPageWidget.routeName,
+      queryParameters: {
+        'routineRef': serializeParam(
+          file.routineRef,
+          ParamType.DocumentReference,
+        ),
+        if (isVideo) ...{
+          'videoURL': serializeParam(file.videoUrl, ParamType.String),
+          'videoName': serializeParam(file.fileName, ParamType.String),
+        } else ...{
+          'audioURL': serializeParam(file.audioUrl, ParamType.String),
+          'audioName': serializeParam(file.fileName, ParamType.String),
+        },
+        'fileRef': serializeParam(file.reference, ParamType.DocumentReference),
+      }.withoutNulls,
+    );
+  }
+
+  Widget _buildLatestFileSection() {
+    final future = _latestFileFuture;
+    if (future == null) return _buildEmptyHomeTile('No recent file yet.');
+
+    return FutureBuilder<FilesRecord?>(
+      future: future,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _buildEmptyHomeTile('Unable to load the latest file.');
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final file = snapshot.data;
+        if (file == null) return _buildEmptyHomeTile('No recent file yet.');
+
+        final date = file.createdAt == null
+            ? 'Date unavailable'
+            : dateTimeFormat('yMd', file.createdAt);
+        final fileAccent = file.fileType == 'mark'
+            ? FlutterFlowTheme.of(context).mark
+            : file.fileType == 'walkthrough'
+                ? FlutterFlowTheme.of(context).walkthrough
+                : FlutterFlowTheme.of(context).tertiary;
+        final routineRef = file.routineRef;
+        if (routineRef == null) {
+          return _buildHomeActivityTile(
+            icon: file.hasVideoUrl()
+                ? Icons.videocam_rounded
+                : Icons.graphic_eq_rounded,
+            accent: fileAccent,
+            title: file.fileName,
+            routineName: 'Routine unavailable',
+            date: date,
+            onTap: () => _openHomeFile(file),
+          );
+        }
+
+        return StreamBuilder<RoutinesRecord>(
+          stream: RoutinesRecord.getDocument(routineRef),
+          builder: (context, routineSnapshot) {
+            if (routineSnapshot.hasError) {
+              return _buildHomeActivityTile(
+                icon: file.hasVideoUrl()
+                    ? Icons.videocam_rounded
+                    : Icons.graphic_eq_rounded,
+                accent: fileAccent,
+                title: file.fileName,
+                routineName: 'Routine details unavailable',
+                date: date,
+                onTap: () => _openHomeFile(file),
+              );
+            }
+            if (!routineSnapshot.hasData) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            return _buildHomeActivityTile(
+              icon: file.hasVideoUrl()
+                  ? Icons.videocam_rounded
+                  : Icons.graphic_eq_rounded,
+              accent: fileAccent,
+              title: file.fileName,
+              routineName: routineSnapshot.data!.routineName,
+              date: date,
+              onTap: () => _openHomeFile(file),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildLatestCorrectionSection() {
+    final future = _latestCorrectionFuture;
+    if (future == null) {
+      return _buildEmptyHomeTile('No recent corrections yet.');
+    }
+
+    return FutureBuilder<FeedbackSessionRecord?>(
+      future: future,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _buildEmptyHomeTile('Unable to load recent corrections.');
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final session = snapshot.data;
+        if (session == null || session.routineRef == null) {
+          return _buildEmptyHomeTile('No recent corrections yet.');
+        }
+
+        return StreamBuilder<RoutinesRecord>(
+          stream: RoutinesRecord.getDocument(session.routineRef!),
+          builder: (context, routineSnapshot) {
+            if (routineSnapshot.hasError) {
+              return _buildEmptyHomeTile(
+                'Unable to load the routine for these corrections.',
+              );
+            }
+            if (!routineSnapshot.hasData) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final routine = routineSnapshot.data!;
+            return _buildHomeActivityTile(
+              icon: Icons.fact_check_rounded,
+              accent: routine.color ?? FlutterFlowTheme.of(context).primary,
+              title: 'Corrections',
+              routineName: routine.routineName,
+              date: session.sessionDate == null
+                  ? 'Date unavailable'
+                  : dateTimeFormat('yMd', session.sessionDate),
+              onTap: () {
+                context.pushNamed(
+                  ViewCorrectionItemsPageWidget.routeName,
+                  queryParameters: {
+                    'sessionRef': serializeParam(
+                      session.reference,
+                      ParamType.DocumentReference,
+                    ),
+                    'routineRef': serializeParam(
+                      session.routineRef,
+                      ParamType.DocumentReference,
+                    ),
+                    'audioUrl': serializeParam(
+                      routine.musicAudio,
+                      ParamType.String,
+                    ),
+                  }.withoutNulls,
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
@@ -212,7 +597,7 @@ class _HomePageWidgetState extends State<HomePageWidget>
                     ),
                     child: Padding(
                       padding: EdgeInsetsDirectional.fromSTEB(
-                          30.0, 30.0, 30.0, 10.0),
+                          16.0, 16.0, 16.0, 12.0),
                       child: SingleChildScrollView(
                         child: Column(
                           mainAxisSize: MainAxisSize.max,
@@ -220,7 +605,7 @@ class _HomePageWidgetState extends State<HomePageWidget>
                           children: [
                             Padding(
                               padding: EdgeInsetsDirectional.fromSTEB(
-                                  30.0, 30.0, 30.0, 10.0),
+                                  0.0, 0.0, 0.0, 10.0),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
                                 children: [
@@ -231,6 +616,44 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                       mainAxisSize: MainAxisSize.max,
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
+                                        Semantics(
+                                          label: 'Competition Mode',
+                                          toggled: _isCompMode,
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                'COMP MODE',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .labelSmall
+                                                    .override(
+                                                      fontFamily: 'Garet',
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primaryText,
+                                                      fontSize: 10.0,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                              ),
+                                              Switch.adaptive(
+                                                value: _isCompMode,
+                                                activeTrackColor:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primary,
+                                                onChanged: _isSavingCompMode
+                                                    ? null
+                                                    : (value) async {
+                                                        await _updateCompMode(
+                                                          value,
+                                                        );
+                                                      },
+                                              ),
+                                            ],
+                                          ),
+                                        ),
                                         Builder(
                                           builder: (context) => InkWell(
                                             splashColor: Colors.transparent,
@@ -302,7 +725,9 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                       children: [
                                         TextSpan(
                                           text: valueOrDefault<String>(
-                                            (valueOrDefault(
+                                            _isCompMode
+                                                ? "it's comp szn,"
+                                                : (valueOrDefault(
                                                             currentUserDocument
                                                                 ?.userRole,
                                                             '') ==
@@ -325,7 +750,12 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                         TextSpan(
                                           text: currentUserDisplayName,
                                           style: TextStyle(),
-                                        )
+                                        ),
+                                        if (_isCompMode)
+                                          TextSpan(
+                                            text: '!',
+                                            style: TextStyle(),
+                                          ),
                                       ],
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
@@ -347,17 +777,120 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                         alignment:
                                             AlignmentDirectional(0.0, 0.0),
                                         child: Container(
-                                          width:
-                                              MediaQuery.sizeOf(context).width,
+                                          width: double.infinity,
                                           height: 140.0,
                                           child: custom_widgets.DanceVibesWave(
                                             width: MediaQuery.sizeOf(context)
-                                                .width,
+                                                .width -
+                                                32.0,
                                             height: 140.0,
                                           ),
                                         ),
                                       ),
-                                      if (valueOrDefault(
+                                      if (_isCompMode)
+                                        Align(
+                                          alignment: AlignmentDirectional(
+                                              -0.94, -1.0),
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    10.0, 10.0, 10.0, 10.0),
+                                            child:
+                                                FutureBuilder<PerformanceQuote>(
+                                              future:
+                                                  _performanceQuoteFuture ??=
+                                                      loadRandomCompQuote(),
+                                              builder: (context, snapshot) {
+                                                final error = snapshot.error;
+                                                var fallbackQuote =
+                                                    'Finding your next inspiration…';
+                                                if (snapshot.hasError) {
+                                                  fallbackQuote =
+                                                      error is FormatException &&
+                                                          error.message ==
+                                                              'The comp quotes list is empty.'
+                                                      ? 'No Comp quotes available'
+                                                      : 'Comp quote unavailable';
+                                                }
+                                                final quote =
+                                                    snapshot.data?.quote ??
+                                                    fallbackQuote;
+                                                return Stack(
+                                                  children: [
+                                                    RichText(
+                                                      textScaler:
+                                                          MediaQuery.of(context)
+                                                              .textScaler,
+                                                      text: TextSpan(
+                                                        children: [
+                                                          TextSpan(
+                                                            text: quote,
+                                                            style:
+                                                                TextStyle(),
+                                                          ),
+                                                          if (snapshot.data
+                                                                  ?.author !=
+                                                              null)
+                                                            TextSpan(
+                                                              text:
+                                                                  '\n— ${snapshot.data!.author}',
+                                                              style:
+                                                                  TextStyle(
+                                                                fontSize: 12.0,
+                                                              ),
+                                                            ),
+                                                        ],
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleMedium
+                                                                .override(
+                                                                  fontFamily:
+                                                                      'Garet',
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryBackground,
+                                                                  fontSize:
+                                                                      14.0,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .bold,
+                                                                  fontStyle:
+                                                                      FontStyle
+                                                                          .italic,
+                                                                ),
+                                                      ),
+                                                      textAlign:
+                                                          TextAlign.start,
+                                                    ),
+                                                    _buildQuoteRefreshButton(
+                                                      onPressed:
+                                                          snapshot.connectionState ==
+                                                                  ConnectionState
+                                                                      .waiting
+                                                              ? null
+                                                              : () {
+                                                                  setState(() {
+                                                                    _performanceQuoteFuture =
+                                                                        loadRandomCompQuote(
+                                                                      previousQuote:
+                                                                          snapshot
+                                                                              .data
+                                                                              ?.quote,
+                                                                    );
+                                                                  });
+                                                                },
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        ),
+                                      if (!_isCompMode &&
+                                          valueOrDefault(
                                               currentUserDocument?.userRole,
                                               '') ==
                                           'teacher')
@@ -400,88 +933,19 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                 'richTextOnPageLoadAnimation2']!),
                                           ),
                                         ),
-                                      Align(
-                                        alignment:
-                                            AlignmentDirectional(0.94, 0.79),
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 100.0, 0.0, 0.0),
-                                          child: FlutterFlowIconButton(
-                                            borderColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .primaryBackground,
-                                            borderRadius: 8.0,
-                                            buttonSize: 33.0,
-                                            fillColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .secondary,
-                                            icon: Icon(
-                                              Icons.refresh,
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
-                                              size: 20.0,
-                                            ),
-                                            onPressed: () async {
-                                              if (valueOrDefault<bool>(
-                                                      currentUserDocument
-                                                          ?.isIndependent,
-                                                      false) ||
-                                                  (valueOrDefault(
-                                                          currentUserDocument
-                                                              ?.userRole,
-                                                          '') ==
-                                                      'dancer')) {
-                                                FFAppState().currentQuote =
-                                                    functions
-                                                        .getRandomDanceQuote()!;
-                                                safeSetState(() {});
-                                              } else {
-                                                if (valueOrDefault(
-                                                        currentUserDocument
-                                                            ?.userRole,
-                                                        '') ==
-                                                    'teacher') {
-                                                  FFAppState().teacherTip =
-                                                      functions
-                                                          .getRandomDanceTeacherTip()!;
-                                                  safeSetState(() {});
-                                                } else {
-                                                  if (valueOrDefault(
-                                                          currentUserDocument
-                                                              ?.userRole,
-                                                          '') ==
-                                                      'parent') {
-                                                    FFAppState().parentTip =
-                                                        functions
-                                                            .getRandomParentTip()!;
-                                                    safeSetState(() {});
-                                                  } else {
-                                                    if (valueOrDefault<bool>(
-                                                        currentUserDocument
-                                                            ?.isAdmin,
-                                                        false)) {
-                                                      FFAppState().directorTip =
-                                                          functions
-                                                              .getRandomDanceDirectorTip()!;
-                                                      safeSetState(() {});
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            },
-                                          ),
+                                      if (!_isCompMode)
+                                        _buildQuoteRefreshButton(
+                                          onPressed: _refreshStandardQuote,
                                         ),
-                                      ),
-                                      if (valueOrDefault<bool>(
+                                      if (!_isCompMode &&
+                                          (valueOrDefault<bool>(
                                               currentUserDocument
                                                   ?.isIndependent,
                                               false) ||
                                           (valueOrDefault(
                                                   currentUserDocument?.userRole,
                                                   '') ==
-                                              'dancer'))
+                                              'dancer')))
                                         Align(
                                           alignment:
                                               AlignmentDirectional(-0.94, -1.0),
@@ -521,7 +985,8 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                 'richTextOnPageLoadAnimation3']!),
                                           ),
                                         ),
-                                      if (valueOrDefault<bool>(
+                                      if (!_isCompMode &&
+                                          valueOrDefault<bool>(
                                           currentUserDocument?.isAdmin, false))
                                         Align(
                                           alignment: AlignmentDirectional(
@@ -562,7 +1027,8 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                                 'richTextOnPageLoadAnimation4']!),
                                           ),
                                         ),
-                                      if (valueOrDefault(
+                                      if (!_isCompMode &&
+                                          valueOrDefault(
                                               currentUserDocument?.userRole,
                                               '') ==
                                           'parent')
@@ -610,46 +1076,39 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                 ],
                               ),
                             ),
-                            RichText(
-                              textScaler: MediaQuery.of(context).textScaler,
-                              text: TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: 'Next on the schedule:',
-                                    style: TextStyle(),
-                                  )
-                                ],
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      fontFamily: 'Garet',
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondary,
-                                      fontSize: 20.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                              ),
-                              textAlign: TextAlign.center,
-                            ).animateOnPageLoad(
-                                animationsMap['richTextOnPageLoadAnimation6']!),
+                            _buildSectionHeading('Upcoming events'),
                             StreamBuilder<List<TimelineEventsRecord>>(
                               stream: queryTimelineEventsRecord(
                                 parent: currentUserReference,
-                                queryBuilder: (timelineEventsRecord) =>
-                                    timelineEventsRecord
-                                        .where(
-                                          'start',
-                                          isGreaterThanOrEqualTo:
-                                              getCurrentTimestamp,
-                                        )
-                                        .orderBy('start'),
-                                limit: 20,
+                                queryBuilder: (timelineEventsRecord) {
+                                  var eventsQuery = timelineEventsRecord.where(
+                                    'start',
+                                    isGreaterThanOrEqualTo: getCurrentTimestamp,
+                                  );
+                                  if (_isCompMode) {
+                                    eventsQuery = eventsQuery.where(
+                                      'eventType',
+                                      whereIn: const [
+                                        'Competition',
+                                        'Performance',
+                                        'Convention',
+                                      ],
+                                    );
+                                  }
+                                  return eventsQuery.orderBy('start');
+                                },
+                                limit: 3,
                               ),
                               builder: (context, snapshot) {
-                                // Customize what your widget looks like when it's loading.
+                                if (snapshot.hasError) {
+                                  return _buildEmptyHomeTile(
+                                    'Unable to load upcoming events.',
+                                  );
+                                }
                                 if (!snapshot.hasData) {
-                                  return CalEmptyStateWidget();
+                                  return const Center(
+                                    child: CircularProgressIndicator(),
+                                  );
                                 }
                                 List<TimelineEventsRecord>
                                     listViewTimelineEventsRecordList =
@@ -691,6 +1150,18 @@ class _HomePageWidgetState extends State<HomePageWidget>
                                   },
                                 );
                               },
+                            ),
+                            _buildSectionHeading('Latest file'),
+                            Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  20.0, 0.0, 20.0, 0.0),
+                              child: _buildLatestFileSection(),
+                            ),
+                            _buildSectionHeading('Latest corrections'),
+                            Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  20.0, 0.0, 20.0, 0.0),
+                              child: _buildLatestCorrectionSection(),
                             ),
                           ].divide(SizedBox(height: 5.0)),
                         ),

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased - Verification required
+
+**Review period: 2026-11-23 through 2026-11-29**
+
+<!-- weekly-changelog-review -->
+- No pending user-facing updates have been verified for release.
+
 ## 2026-11-22
 
 - Added a checklist library with ready-made Competition, Convention, and Class templates, plus tools to create and edit custom templates.

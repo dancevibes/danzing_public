@@ -11,13 +11,53 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/backend/firebase_storage/storage.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
 import '/backend/schema/timeline_events_record.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
 
 import 'event_board_permissions.dart';
 
 const _announcementType = 'announcement';
 const _questionType = 'question';
+const _reminderType = 'reminder';
+const _changeType = 'change';
 const _maxAttachments = 5;
 const _maxAttachmentBytes = 20 * 1024 * 1024;
+const _maxTitleLength = 120;
+
+String _categoryForPost(Map<String, dynamic> data) {
+  final category = data['category'] as String?;
+  if (category == _questionType ||
+      category == _reminderType ||
+      category == _changeType) {
+    return category!;
+  }
+  return data['type'] == _announcementType ? _changeType : _questionType;
+}
+
+String _categoryLabel(String category) {
+  switch (category) {
+    case _questionType:
+      return 'Question';
+    case _reminderType:
+      return 'Reminder';
+    default:
+      return 'Change';
+  }
+}
+
+String _postTypeForCategory(String category) =>
+    category == _questionType ? _questionType : _announcementType;
+
+Color _categoryColor(BuildContext context, String category) {
+  final theme = FlutterFlowTheme.of(context);
+  switch (category) {
+    case _questionType:
+      return theme.announcementQuestion;
+    case _reminderType:
+      return theme.announcementReminder;
+    default:
+      return theme.announcementChange;
+  }
+}
 
 class EventBoardWidget extends StatefulWidget {
   const EventBoardWidget({super.key, required this.event});
@@ -36,15 +76,15 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
       widget.event.reference.collection('boardPosts');
 
   bool get _canAnnounce => canManageEventAnnouncementForRole(
-        isAdmin: currentUserDocument?.isAdmin == true,
-        isIndependent: currentUserDocument?.isIndependent == true,
-        userRole: currentUserDocument?.userRole ?? '',
-      );
+    isAdmin: currentUserDocument?.isAdmin == true,
+    isIndependent: currentUserDocument?.isIndependent == true,
+    userRole: currentUserDocument?.userRole ?? '',
+  );
   bool get _canManage => canManageEventBoardForRole(
-        isAdmin: currentUserDocument?.isAdmin == true,
-        isIndependent: currentUserDocument?.isIndependent == true,
-        userRole: currentUserDocument?.userRole ?? '',
-      );
+    isAdmin: currentUserDocument?.isAdmin == true,
+    isIndependent: currentUserDocument?.isIndependent == true,
+    userRole: currentUserDocument?.userRole ?? '',
+  );
 
   void _showMessage(String message) {
     if (!mounted) return;
@@ -60,9 +100,16 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
   }) async {
     final isReply = replyToPostId != null;
     final existingAttachments = _attachmentList(editingPost?['attachments']);
+    final initialCategory = editingPost == null
+        ? null
+        : _categoryForPost(editingPost);
     final availableTypes = _canAnnounce
-        ? const [_announcementType, _questionType]
-        : const [_questionType];
+        ? const [_questionType, _reminderType, _changeType]
+        : [
+            _questionType,
+            if (initialCategory != null && initialCategory != _questionType)
+              initialCategory,
+          ];
     final draft = await showModalBottomSheet<_BoardPostDraft>(
       context: context,
       isScrollControlled: true,
@@ -73,7 +120,8 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
         ),
         child: _BoardPostComposer(
           availableTypes: availableTypes,
-          initialType: editingPost?['type'] as String? ?? _questionType,
+          initialCategory: initialCategory,
+          initialTitle: editingPost?['title'] as String? ?? '',
           initialContent: editingPost?['content'] as String? ?? '',
           existingAttachments: existingAttachments,
           isReply: isReply,
@@ -100,14 +148,33 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
           reference.id,
           draft.files,
         );
-        await reference.update({
+        final update = <String, dynamic>{
           'content': draft.content,
           'attachments': [...existingAttachments, ...newAttachments],
           'editedAt': FieldValue.serverTimestamp(),
           'editedByRef': user,
-        });
+        };
+        if (replyId == null) {
+          final category = draft.category;
+          if (category == null) {
+            throw StateError('Select a category before saving this post.');
+          }
+          update.addAll({
+            'category': category,
+            'type': _postTypeForCategory(category),
+          });
+          if (draft.title.isNotEmpty ||
+              (editingPost['title'] as String? ?? '').isNotEmpty) {
+            update['title'] = draft.title;
+          }
+        }
+        await reference.update(update);
       } else {
-        final isAnnouncement = !isReply && draft.type == _announcementType;
+        final category = draft.category;
+        if (!isReply && category == null) {
+          throw StateError('Select a category before posting.');
+        }
+        final isAnnouncement = !isReply && category != _questionType;
         if (isAnnouncement && !_canAnnounce) {
           throw StateError('Your role cannot create announcements.');
         }
@@ -136,12 +203,15 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
         if (isReply) {
           await reference.set(postData);
         } else {
+          final postCategory = category!;
           await reference.set({
             ...postData,
-            'type': draft.type,
+            'title': draft.title,
+            'category': postCategory,
+            'type': _postTypeForCategory(postCategory),
             'isPinned': false,
           });
-          _notifyAttendees(draft.type);
+          _notifyAttendees(postCategory);
         }
       }
     } on FirebaseException catch (error) {
@@ -194,18 +264,17 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
     return result;
   }
 
-  void _notifyAttendees(String type) {
+  void _notifyAttendees(String category) {
     final recipients = widget.event.attendeeRefs
         .where((reference) => reference != currentUserReference)
         .toSet()
         .toList();
     if (recipients.isEmpty) return;
-    final isAnnouncement = type == _announcementType;
+    final isAnnouncement = category != _questionType;
     triggerPushNotification(
-      notificationTitle:
-          '${isAnnouncement ? 'Announcement' : 'Question'}: ${widget.event.title}',
+      notificationTitle: '${_categoryLabel(category)}: ${widget.event.title}',
       notificationText: isAnnouncement
-          ? 'A new announcement was posted on the event board.'
+          ? 'A new ${_categoryLabel(category).toLowerCase()} was posted on the event board.'
           : 'A new question was posted on the event board.',
       notificationSound: 'default',
       userRefs: recipients,
@@ -286,20 +355,19 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
     final author = data['authorRef'] as DocumentReference?;
     final canEdit = _canManage || author == currentUserReference;
     final isPinned = data['isPinned'] == true;
-    final type = data['type'] as String? ?? _questionType;
+    final category = _categoryForPost(data);
     final isWorking = _workingPosts.contains(post.id);
-    final color = type == _announcementType
-        ? const Color(0xFF51477D)
-        : const Color(0xFF536F8D);
+    final theme = FlutterFlowTheme.of(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    final color = _categoryColor(context, category);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.primaryBackground,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color:
-              isPinned ? color.withValues(alpha: .45) : const Color(0xFFE8E6ED),
+          color: color.withValues(alpha: isPinned ? .65 : .35),
         ),
         boxShadow: const [
           BoxShadow(
@@ -332,9 +400,9 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
                     children: [
                       Text(
                         data['authorName'] as String? ?? 'Member',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF302D37),
+                          color: theme.primaryText,
                         ),
                       ),
                       const SizedBox(height: 3),
@@ -342,80 +410,107 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
                         '${_roleLabel(data['authorRole'] as String?)} · '
                         '${_dateLabel(data['createdAt'])}'
                         '${data['editedAt'] == null ? '' : ' · edited'}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF777381),
+                          color: theme.secondaryText.withValues(alpha: .7),
                         ),
                       ),
                     ],
                   ),
                 ),
-                if (isPinned)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2, right: 3),
-                    child: Icon(Icons.push_pin, size: 17, color: color),
-                  ),
-                if (canEdit || _canManage)
-                  PopupMenuButton<String>(
-                    tooltip: 'Post actions',
-                    onSelected: (value) {
-                      if (value == 'edit') {
-                        _compose(
-                          postId: post.id,
-                          editingPost: data,
-                        );
-                      } else if (value == 'pin') {
-                        _togglePin(post);
-                      } else if (value == 'delete') {
-                        _deletePost(post);
-                      }
-                    },
-                    itemBuilder: (context) => [
-                      if (canEdit)
-                        const PopupMenuItem(
-                          value: 'edit',
-                          child: Text('Edit post'),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: color.withValues(alpha: isDarkMode ? .2 : .1),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: color.withValues(alpha: .5)),
+                      ),
+                      child: Text(
+                        _categoryLabel(category),
+                        style: TextStyle(
+                          color: theme.primaryText,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
                         ),
-                      if (_canManage)
-                        PopupMenuItem(
-                          value: 'pin',
-                          child: Text(isPinned ? 'Unpin post' : 'Pin post'),
-                        ),
-                      if (canEdit || _canManage)
-                        const PopupMenuItem(
-                          value: 'delete',
-                          child: Text('Delete post'),
-                        ),
-                    ],
-                    child: const Padding(
-                      padding: EdgeInsets.all(4),
-                      child: Icon(Icons.more_horiz, color: Color(0xFF777381)),
+                      ),
                     ),
-                  ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (isPinned)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 3),
+                            child: Icon(Icons.push_pin, size: 17, color: color),
+                          ),
+                        if (canEdit || _canManage)
+                          PopupMenuButton<String>(
+                            tooltip: 'Post actions',
+                            onSelected: (value) {
+                              if (value == 'edit') {
+                                _compose(postId: post.id, editingPost: data);
+                              } else if (value == 'pin') {
+                                _togglePin(post);
+                              } else if (value == 'delete') {
+                                _deletePost(post);
+                              }
+                            },
+                            itemBuilder: (context) => [
+                              if (canEdit)
+                                const PopupMenuItem(
+                                  value: 'edit',
+                                  child: Text('Edit post'),
+                                ),
+                              if (_canManage)
+                                PopupMenuItem(
+                                  value: 'pin',
+                                  child: Text(
+                                    isPinned ? 'Unpin post' : 'Pin post',
+                                  ),
+                                ),
+                              if (canEdit || _canManage)
+                                const PopupMenuItem(
+                                  value: 'delete',
+                                  child: Text('Delete post'),
+                                ),
+                            ],
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                Icons.more_horiz,
+                                color: theme.secondaryText.withValues(
+                                  alpha: .7,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
               ],
             ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: .1),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                type == _announcementType ? 'ANNOUNCEMENT' : 'QUESTION',
+            if ((data['title'] as String? ?? '').isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                data['title'] as String,
                 style: TextStyle(
-                  color: color,
-                  fontSize: 10,
+                  color: theme.primaryText,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: .7,
                 ),
               ),
-            ),
+            ],
             const SizedBox(height: 10),
             SelectableText(
               data['content'] as String? ?? '',
-              style: const TextStyle(
-                color: Color(0xFF393642),
+              style: TextStyle(
+                color: theme.primaryText,
                 fontSize: 14,
                 height: 1.45,
               ),
@@ -619,12 +714,12 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) =>
                                 const SizedBox(
-                              width: 220,
-                              height: 100,
-                              child: Center(
-                                child: Icon(Icons.broken_image_outlined),
-                              ),
-                            ),
+                                  width: 220,
+                                  height: 100,
+                                  child: Center(
+                                    child: Icon(Icons.broken_image_outlined),
+                                  ),
+                                ),
                           ),
                         ),
                         const SizedBox(height: 5),
@@ -721,7 +816,7 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
                     .compareTo(first.data()['isPinned'] == true ? 1 : 0);
                 if (pinOrder != 0) return pinOrder;
                 return _dateTime(second.data()['createdAt'])?.compareTo(
-                        _dateTime(first.data()['createdAt']) ??
+                      _dateTime(first.data()['createdAt']) ??
                             DateTime.fromMillisecondsSinceEpoch(0)) ??
                     0;
               });
@@ -803,12 +898,14 @@ List<Map<String, dynamic>> _attachmentList(dynamic value) {
 
 class _BoardPostDraft {
   const _BoardPostDraft({
-    required this.type,
+    required this.category,
+    required this.title,
     required this.content,
     required this.files,
   });
 
-  final String type;
+  final String? category;
+  final String title;
   final String content;
   final List<PlatformFile> files;
 }
@@ -816,7 +913,8 @@ class _BoardPostDraft {
 class _BoardPostComposer extends StatefulWidget {
   const _BoardPostComposer({
     required this.availableTypes,
-    required this.initialType,
+    required this.initialCategory,
+    required this.initialTitle,
     required this.initialContent,
     required this.existingAttachments,
     required this.isReply,
@@ -824,7 +922,8 @@ class _BoardPostComposer extends StatefulWidget {
   });
 
   final List<String> availableTypes;
-  final String initialType;
+  final String? initialCategory;
+  final String initialTitle;
   final String initialContent;
   final List<Map<String, dynamic>> existingAttachments;
   final bool isReply;
@@ -835,22 +934,25 @@ class _BoardPostComposer extends StatefulWidget {
 }
 
 class _BoardPostComposerState extends State<_BoardPostComposer> {
+  late final TextEditingController _titleController;
   late final TextEditingController _contentController;
-  late String _type;
+  late String? _category;
   final List<PlatformFile> _files = [];
   bool _pickingFiles = false;
 
   @override
   void initState() {
     super.initState();
+    _titleController = TextEditingController(text: widget.initialTitle);
     _contentController = TextEditingController(text: widget.initialContent);
-    _type = widget.availableTypes.contains(widget.initialType)
-        ? widget.initialType
-        : widget.availableTypes.first;
+    _category = widget.availableTypes.contains(widget.initialCategory)
+        ? widget.initialCategory
+        : null;
   }
 
   @override
   void dispose() {
+    _titleController.dispose();
     _contentController.dispose();
     super.dispose();
   }
@@ -894,7 +996,22 @@ class _BoardPostComposerState extends State<_BoardPostComposer> {
   }
 
   void _save() {
+    final title = _titleController.text.trim();
     final content = _contentController.text.trim();
+    if (!widget.isReply && _category == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Select a category before posting.')),
+      );
+      return;
+    }
+    if (!widget.isReply &&
+        title.isEmpty &&
+        (!widget.isEditing || widget.initialTitle.isNotEmpty)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Add a title before posting.')),
+      );
+      return;
+    }
     if (content.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Write a message before posting.')),
@@ -902,18 +1019,25 @@ class _BoardPostComposerState extends State<_BoardPostComposer> {
       return;
     }
     Navigator.of(context).pop(
-      _BoardPostDraft(type: _type, content: content, files: List.of(_files)),
+      _BoardPostDraft(
+        category: _category,
+        title: title,
+        content: content,
+        files: List.of(_files),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final isQuestion = _type == _questionType;
+    final theme = FlutterFlowTheme.of(context);
+    final isQuestion = _category == _questionType;
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final heading = widget.isReply
         ? 'Reply to post'
         : widget.isEditing
-            ? 'Edit ${isQuestion ? 'question' : 'announcement'}'
-            : 'Create a board post';
+        ? 'Edit ${_category == null ? 'post' : _categoryLabel(_category!).toLowerCase()}'
+        : 'Create a board post';
     return SafeArea(
       top: false,
       child: ConstrainedBox(
@@ -921,7 +1045,7 @@ class _BoardPostComposerState extends State<_BoardPostComposer> {
           maxHeight: MediaQuery.sizeOf(context).height * .9,
         ),
         child: Material(
-          color: Colors.white,
+          color: theme.primaryBackground,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
@@ -931,108 +1055,130 @@ class _BoardPostComposerState extends State<_BoardPostComposer> {
               children: [
                 Text(
                   heading,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF302D37),
+                    color: theme.primaryText,
                   ),
                 ),
-                if (!widget.isReply && !widget.isEditing) ...[
+                if (!widget.isReply) ...[
                   const SizedBox(height: 15),
-                  Wrap(
-                    spacing: 8,
-                    children: widget.availableTypes.map((type) {
-                      final selected = _type == type;
-                      final announcement = type == _announcementType;
-                      final color = announcement
-                          ? const Color(0xFF51477D)
-                          : const Color(0xFF536F8D);
-                      return ChoiceChip(
-                        selected: selected,
-                        label: Text(
-                          announcement ? 'Announcement' : 'Question',
-                        ),
-                        avatar: Icon(
-                          announcement
-                              ? Icons.campaign_outlined
-                              : Icons.help_outline,
-                          size: 17,
-                        ),
-                        selectedColor: color.withValues(alpha: .15),
-                        onSelected: (_) => setState(() => _type = type),
-                      );
-                    }).toList(),
-                  ),
-                ],
-                const SizedBox(height: 14),
-                TextField(
-                  controller: _contentController,
-                  autofocus: true,
-                  minLines: 4,
-                  maxLines: 8,
-                  maxLength: 5000,
-                  textCapitalization: TextCapitalization.sentences,
-                  decoration: InputDecoration(
-                    hintText: isQuestion
-                        ? 'What would you like the team to know?'
-                        : 'Share official event information...',
-                    alignLabelWithHint: true,
-                    filled: true,
-                    fillColor: const Color(0xFFF7F6F8),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
+                  DropdownButtonFormField<String>(
+                    initialValue: _category,
+                    decoration: const InputDecoration(
+                      labelText: 'Category *',
+                      hintText: 'Select a category',
+                      border: OutlineInputBorder(),
                     ),
-                  ),
-                ),
-                if (widget.existingAttachments.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    '${widget.existingAttachments.length} existing attachment(s) will be kept.',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF777381),
-                    ),
-                  ),
-                ],
-                for (final file in _files)
-                  ListTile(
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.attach_file, size: 19),
-                    title: Text(file.name,
-                        maxLines: 1, overflow: TextOverflow.ellipsis),
-                    trailing: IconButton(
-                      tooltip: 'Remove attachment',
-                      onPressed: () => setState(() => _files.remove(file)),
-                      icon: const Icon(Icons.close, size: 18),
-                    ),
-                  ),
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: _pickingFiles ||
-                          widget.existingAttachments.length + _files.length >=
-                              _maxAttachments
-                      ? null
-                      : _pickAttachments,
-                  icon: _pickingFiles
-                      ? const SizedBox(
-                          width: 17,
-                          height: 17,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                    items: widget.availableTypes
+                        .map(
+                          (category) => DropdownMenuItem(
+                            value: category,
+                            child: Text(_categoryLabel(category)),
+                          ),
                         )
-                      : const Icon(Icons.attach_file, size: 18),
-                  label: const Text('Add images or files'),
-                ),
-                const SizedBox(height: 10),
-                FilledButton(
-                  onPressed: _save,
-                  child: Text(widget.isReply
-                      ? 'Post reply'
-                      : widget.isEditing
+                        .toList(),
+                    onChanged: (value) => setState(() => _category = value),
+                  ),
+                ],
+                if (widget.isReply || _category != null) ...[
+                  if (!widget.isReply) ...[
+                    const SizedBox(height: 14),
+                    TextField(
+                      controller: _titleController,
+                      maxLength: _maxTitleLength,
+                      textCapitalization: TextCapitalization.sentences,
+                      style: TextStyle(color: theme.primaryText),
+                      decoration: InputDecoration(
+                        labelText:
+                            'Title${widget.isEditing && widget.initialTitle.isEmpty ? '' : ' *'}',
+                        hintText: 'Add a title',
+                        border: const OutlineInputBorder(),
+                        labelStyle: TextStyle(color: theme.secondaryText),
+                        hintStyle: TextStyle(
+                          color: theme.secondaryText.withValues(alpha: .7),
+                        ),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 14),
+                  TextField(
+                    controller: _contentController,
+                    autofocus: widget.isReply,
+                    minLines: 4,
+                    maxLines: 8,
+                    maxLength: 5000,
+                    textCapitalization: TextCapitalization.sentences,
+                    style: TextStyle(color: theme.primaryText),
+                    decoration: InputDecoration(
+                      labelText: 'Message *',
+                      hintText: isQuestion
+                          ? 'What would you like the team to know?'
+                          : 'Share information about this event...',
+                      alignLabelWithHint: true,
+                      filled: true,
+                      fillColor: isDarkMode
+                          ? const Color(0xFF1E1B26)
+                          : const Color(0xFFF7F6F8),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: theme.componentBorder),
+                      ),
+                      labelStyle: TextStyle(color: theme.secondaryText),
+                      hintStyle: TextStyle(
+                        color: theme.secondaryText.withValues(alpha: .7),
+                      ),
+                    ),
+                  ),
+                  if (widget.existingAttachments.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      '${widget.existingAttachments.length} existing attachment(s) will be kept.',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: theme.secondaryText.withValues(alpha: .7),
+                      ),
+                    ),
+                  ],
+                  for (final file in _files)
+                    ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.attach_file, size: 19),
+                      title: Text(file.name,
+                          maxLines: 1, overflow: TextOverflow.ellipsis),
+                      trailing: IconButton(
+                        tooltip: 'Remove attachment',
+                        onPressed: () => setState(() => _files.remove(file)),
+                        icon: const Icon(Icons.close, size: 18),
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: _pickingFiles ||
+                            widget.existingAttachments.length + _files.length >=
+                                _maxAttachments
+                        ? null
+                        : _pickAttachments,
+                    icon: _pickingFiles
+                        ? const SizedBox(
+                            width: 17,
+                            height: 17,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.attach_file, size: 18),
+                    label: const Text('Add images or files'),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton(
+                    onPressed: _save,
+                    child: Text(widget.isReply
+                          ? 'Post reply'
+                          : widget.isEditing
                           ? 'Save changes'
                           : 'Post'),
-                ),
+                  ),
+                ],
               ],
             ),
           ),

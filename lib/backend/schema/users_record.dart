@@ -36,6 +36,11 @@ class UsersRecord extends FirestoreRecord {
   bool get isIndependent => _isIndependent ?? false;
   bool hasIsIndependent() => _isIndependent != null;
 
+  // "isCompMode" field.
+  bool? _isCompMode;
+  bool get isCompMode => _isCompMode ?? false;
+  bool hasIsCompMode() => _isCompMode != null;
+
   // "isEmailVerified" field.
   bool? _isEmailVerified;
   bool get isEmailVerified => _isEmailVerified ?? false;
@@ -177,6 +182,7 @@ class UsersRecord extends FirestoreRecord {
     _userRole = snapshotData['userRole'] as String?;
     _teamRef = snapshotData['teamRef'] as DocumentReference?;
     _isIndependent = snapshotData['isIndependent'] as bool?;
+    _isCompMode = snapshotData['isCompMode'] as bool?;
     _isEmailVerified = snapshotData['isEmailVerified'] as bool?;
     _createdTime = snapshotData['created_time'] as DateTime?;
     _displayName = snapshotData['display_name'] as String?;
@@ -245,6 +251,7 @@ Map<String, dynamic> createUsersRecordData({
   String? userRole,
   DocumentReference? teamRef,
   bool? isIndependent,
+  bool? isCompMode,
   bool? isEmailVerified,
   DateTime? createdTime,
   String? displayName,
@@ -273,6 +280,7 @@ Map<String, dynamic> createUsersRecordData({
       'userRole': userRole,
       'teamRef': teamRef,
       'isIndependent': isIndependent,
+      'isCompMode': isCompMode,
       'isEmailVerified': isEmailVerified,
       'created_time': createdTime,
       'display_name': displayName,
@@ -310,6 +318,7 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.userRole == e2?.userRole &&
         e1?.teamRef == e2?.teamRef &&
         e1?.isIndependent == e2?.isIndependent &&
+        e1?.isCompMode == e2?.isCompMode &&
         e1?.isEmailVerified == e2?.isEmailVerified &&
         e1?.createdTime == e2?.createdTime &&
         e1?.displayName == e2?.displayName &&
@@ -348,6 +357,7 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.userRole,
         e?.teamRef,
         e?.isIndependent,
+        e?.isCompMode,
         e?.isEmailVerified,
         e?.createdTime,
         e?.displayName,

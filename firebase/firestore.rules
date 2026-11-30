@@ -109,6 +109,21 @@ service cloud.firestore {
         request.resource.data.attachments.size() <= 5;
     }
 
+    function validBoardPostCategory() {
+      return request.resource.data.category is string &&
+        ((request.resource.data.category == 'question' &&
+          request.resource.data.type == 'question') ||
+         (request.resource.data.category in ['reminder', 'change'] &&
+          request.resource.data.type == 'announcement' &&
+          canCreateEventAnnouncement()));
+    }
+
+    function validBoardPostTitle() {
+      return request.resource.data.title is string &&
+        request.resource.data.title.size() > 0 &&
+        request.resource.data.title.size() <= 120;
+    }
+
     match /users/{document} {
       allow create: if signedIn() &&
         request.auth.uid == document &&
@@ -281,32 +296,41 @@ service cloud.firestore {
         allow create: if isEventBoardParticipant(parent, document) &&
           request.resource.data.keys().hasAll([
             'content', 'authorRef', 'authorName', 'authorRole',
-            'createdAt', 'attachments', 'type', 'isPinned'
+            'createdAt', 'attachments', 'type', 'isPinned',
+            'title', 'category'
           ]) &&
           request.resource.data.keys().hasOnly([
             'content', 'authorRef', 'authorName', 'authorRole',
-            'createdAt', 'attachments', 'type', 'isPinned'
+            'createdAt', 'attachments', 'type', 'isPinned',
+            'title', 'category'
           ]) &&
           validBoardMessage() &&
+          validBoardPostTitle() &&
+          validBoardPostCategory() &&
           request.resource.data.createdAt == request.time &&
           hasValidBoardAuthor() &&
-          request.resource.data.isPinned == false &&
-          (request.resource.data.type == 'question' ||
-           (request.resource.data.type == 'announcement' &&
-            canCreateEventAnnouncement()));
+          request.resource.data.isPinned == false;
         allow update: if isEventBoardParticipant(parent, document) &&
           (resource.data.authorRef == userRef() || canManageEventBoard()) &&
           request.resource.data.keys().hasOnly([
             'content', 'authorRef', 'authorName', 'authorRole',
             'createdAt', 'attachments', 'type', 'isPinned',
-            'editedAt', 'editedByRef', 'updatedAt', 'updatedByRef'
+            'editedAt', 'editedByRef', 'updatedAt', 'updatedByRef',
+            'title', 'category'
           ]) &&
           validBoardMessage() &&
+          (!request.resource.data.keys().hasAny(['title']) ||
+           validBoardPostTitle()) &&
+          ((!request.resource.data.keys().hasAny(['category']) &&
+            request.resource.data.type == resource.data.type) ||
+           validBoardPostCategory() ||
+           (request.resource.data.category in ['reminder', 'change'] &&
+            request.resource.data.type == 'announcement' &&
+            resource.data.type == 'announcement')) &&
           request.resource.data.authorRef == resource.data.authorRef &&
           request.resource.data.authorName == resource.data.authorName &&
           request.resource.data.authorRole == resource.data.authorRole &&
           request.resource.data.createdAt == resource.data.createdAt &&
-          request.resource.data.type == resource.data.type &&
           (request.resource.data.isPinned == resource.data.isPinned ||
            canManageEventBoard());
         allow delete: if isEventBoardParticipant(parent, document) &&
