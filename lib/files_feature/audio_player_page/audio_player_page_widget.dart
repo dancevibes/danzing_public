@@ -308,6 +308,9 @@ class _AudioPlayerPageWidgetState extends State<AudioPlayerPageWidget>
                                           ) ??
                                           false;
                                   if (confirmDialogResponse) {
+                                    await widget!.fileRef!.update({
+                                      'deletedBy': currentUserReference,
+                                    });
                                     await widget!.fileRef!.delete();
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(

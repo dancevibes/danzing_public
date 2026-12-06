@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'serialization_util.dart';
 import '../../auth/firebase_auth/auth_util.dart';
 import '../cloud_functions/cloud_functions.dart';
+import '../schema/timeline_events_record.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:stream_transform/stream_transform.dart';
@@ -67,6 +68,16 @@ void triggerPushNotification({
   if ((notificationTitle ?? '').isEmpty || (notificationText ?? '').isEmpty) {
     return;
   }
+  final title = notificationTitle ?? '';
+  if (_isServerManagedNotification(title)) return;
+  final reminderOffset = _eventReminderOffset(
+    initialPageName,
+    parameterData['eventR'],
+    notificationText!,
+    scheduledTime,
+  );
+  if (reminderOffset != null) return;
+
   final serializedParameterData = serializeParameterData(parameterData);
   final pushNotificationData = {
     'notification_title': notificationTitle,
@@ -85,4 +96,32 @@ void triggerPushNotification({
       .collection(kUserPushNotificationsCollectionName)
       .doc()
       .set(pushNotificationData);
+}
+
+bool _isServerManagedNotification(String title) {
+  final normalized = title.toLowerCase();
+  return normalized.contains('new file upload') ||
+      normalized.contains('new correction') ||
+      normalized == 'corrections completed' ||
+      normalized == 'correction unchecked';
+}
+
+String? _eventReminderOffset(
+  String pageName,
+  dynamic event,
+  String body,
+  DateTime? scheduledTime,
+) {
+  if (pageName != 'EventDetails' ||
+      event is! TimelineEventsRecord ||
+      scheduledTime == null) {
+    return null;
+  }
+  final normalized = body.toLowerCase();
+  if (normalized.contains('starting now')) return 'start';
+  if (normalized.contains('month')) return 'month';
+  if (normalized.contains('week')) return 'week';
+  if (normalized.contains('day')) return 'day';
+  if (normalized.contains('hour')) return 'hour';
+  return null;
 }

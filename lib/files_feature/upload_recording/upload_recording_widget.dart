@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/files/routine_file_access.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
@@ -555,7 +556,7 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                                             var filesRecordReference =
                                                 FilesRecord.collection.doc();
                                             await filesRecordReference
-                                                .set(createFilesRecordData(
+                                                .set(shareRoutineFileWithMembers(createFilesRecordData(
                                               fileName:
                                                   _model.textController.text,
                                               subFolder:
@@ -569,7 +570,7 @@ class _UploadRecordingWidgetState extends State<UploadRecordingWidget>
                                               displayName: columnRoutinesRecord
                                                   .displayName,
                                               isRecording: true,
-                                            ));
+                                            )));
                                             _model.filesRef5 =
                                                 FilesRecord.getDocumentFromData(
                                                     createFilesRecordData(

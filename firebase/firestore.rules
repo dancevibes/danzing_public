@@ -16,6 +16,16 @@ service cloud.firestore {
         get(userRef()).data.teamRef == teamRef;
     }
 
+    function canReadRoutine(routineRef) {
+      return signedIn() &&
+        routineRef != null &&
+        exists(routineRef) &&
+        (get(routineRef).data.get('createdBy', null) == userRef() ||
+         get(routineRef).data.get('invitedUsers', []).hasAny([userRef()]) ||
+         (get(routineRef).data.get('teamRef', null) != null &&
+          isTeamAdmin(get(routineRef).data.teamRef)));
+    }
+
     function isEventBoardAdmin() {
       return signedIn() &&
         (get(userRef()).data.isAdmin == true ||
@@ -200,19 +210,26 @@ service cloud.firestore {
       allow create: if signedIn() &&
         request.resource.data.uploadedBy == userRef() &&
         (!('sharedWith' in request.resource.data) ||
-         userRef() in request.resource.data.sharedWith);
+         userRef() in request.resource.data.sharedWith) &&
+        (!request.resource.data.get('shareWithRoutineMembers', false) ||
+         canReadRoutine(request.resource.data.get('routineRef', null)));
       allow read: if signedIn() &&
-        (resource.data.uploadedBy == userRef() ||
-         userRef() in resource.data.sharedWith ||
-         (resource.data.teamRef != null &&
-          resource.data.teamRef == get(userRef()).data.teamRef &&
-          get(userRef()).data.isAdmin == true));
+        (resource.data.get('uploadedBy', null) == userRef() ||
+         userRef() in resource.data.get('sharedWith', []) ||
+         (resource.data.get('shareWithRoutineMembers', false) &&
+          canReadRoutine(resource.data.get('routineRef', null))) ||
+         (resource.data.get('teamRef', null) != null &&
+          resource.data.get('teamRef', null) ==
+            get(userRef()).data.get('teamRef', null) &&
+          get(userRef()).data.get('isAdmin', false) == true));
       allow update: if signedIn() &&
-        (resource.data.uploadedBy == userRef() ||
-         get(userRef()).data.isAdmin == true);
+        (resource.data.get('uploadedBy', null) == userRef() ||
+         get(userRef()).data.get('isAdmin', false) == true) &&
+        (!request.resource.data.get('shareWithRoutineMembers', false) ||
+         canReadRoutine(request.resource.data.get('routineRef', null)));
       allow delete: if signedIn() &&
-        (resource.data.uploadedBy == userRef() ||
-         get(userRef()).data.isAdmin == true);
+        (resource.data.get('uploadedBy', null) == userRef() ||
+         get(userRef()).data.get('isAdmin', false) == true);
     }
 
     match /feedback/{document} {

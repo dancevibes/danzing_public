@@ -185,7 +185,8 @@ Future<T?> getDocumentParameter<T>(
   return FirebaseFirestore.instance
       .doc(data[paramName])
       .get()
-      .then((s) => recordBuilder(s));
+      .then((snapshot) =>
+          snapshot.exists ? recordBuilder(snapshot) : null);
 }
 
 /// END DESERIALIZATION HELPERS

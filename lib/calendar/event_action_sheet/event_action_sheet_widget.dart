@@ -1,3 +1,4 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/calendar/event_board/event_board_service.dart';
 import '/components/dz_design_system.dart';
@@ -147,6 +148,9 @@ class _EventActionSheetWidgetState extends State<EventActionSheetWidget> {
                           if (event.eventBoardEnabled) {
                             await deleteEventBoardContents(event.reference);
                           }
+                          await event.reference.update({
+                            'deletedBy': currentUserReference,
+                          });
                           await event.reference.delete();
                           showDzDeletionSnackBar(
                             context,

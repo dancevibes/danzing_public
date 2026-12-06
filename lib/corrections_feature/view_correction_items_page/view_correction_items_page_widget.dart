@@ -95,6 +95,17 @@ class _ViewCorrectionItemsPageWidgetState
     return StreamBuilder<FeedbackSessionRecord>(
       stream: FeedbackSessionRecord.getDocument(widget!.sessionRef!),
       builder: (context, snapshot) {
+        if (snapshot.hasError ||
+            (snapshot.connectionState == ConnectionState.done &&
+                !snapshot.hasData)) {
+          return Scaffold(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            appBar: AppBar(title: const Text('Corrections unavailable')),
+            body: const Center(
+              child: Text('These corrections are no longer available.'),
+            ),
+          );
+        }
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(

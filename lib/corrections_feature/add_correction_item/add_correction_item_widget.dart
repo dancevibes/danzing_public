@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/notifications/notification_service.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -299,7 +300,9 @@ class _AddCorrectionItemWidgetState extends State<AddCorrectionItemWidget> {
                               ),
                             );
                           } else {
-                            await CorrectionItemRecord.collection.doc().set(
+                            final itemRef = CorrectionItemRecord.collection
+                                .doc();
+                            await itemRef.set(
                               createCorrectionItemRecordData(
                                 sessionRef: widget!.sessionRef,
                                 correctionText: _model.itemTextController.text,
@@ -314,6 +317,10 @@ class _AddCorrectionItemWidgetState extends State<AddCorrectionItemWidget> {
                                 'correctionCount': FieldValue.increment(1.0),
                               }),
                             });
+                            await notifyCorrectionCreated(
+                              sessionRef: widget!.sessionRef!,
+                              itemRefs: [itemRef],
+                            );
                             Navigator.pop(context);
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(

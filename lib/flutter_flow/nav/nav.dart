@@ -649,6 +649,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               'eventR',
               ParamType.Document,
             ),
+            openEventBoard:
+                params.getParam('openEventBoard', ParamType.bool) ?? false,
           ),
         ),
         FFRoute(

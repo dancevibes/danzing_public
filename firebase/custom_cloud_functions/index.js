@@ -13,3 +13,5 @@ exports.saveEventChecklistAsTemplate =
   checklistFunctions.saveEventChecklistAsTemplate;
 exports.syncChecklistRoutineNames =
   checklistFunctions.syncChecklistRoutineNames;
+const notificationFunctions = require("./notification_functions.js");
+Object.assign(exports, notificationFunctions);

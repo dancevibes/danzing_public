@@ -1,10 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '/backend/schema/correction_item_record.dart';
 import '/backend/schema/feedback_session_record.dart';
 
 class LinkedVideoDeletionService {
   static Future<void> deleteVideoOnly(DocumentReference fileRef) async {
+    await _markFileDeletionActor(fileRef);
     final sessions = await FeedbackSessionRecord.collection
         .where('videoRef', isEqualTo: fileRef)
         .get();
@@ -17,9 +19,8 @@ class LinkedVideoDeletionService {
     await batch.commit();
   }
 
-  static Future<void> deleteVideoAndSessions(
-    DocumentReference fileRef,
-  ) async {
+  static Future<void> deleteVideoAndSessions(DocumentReference fileRef) async {
+    await _markFileDeletionActor(fileRef);
     final sessions = await FeedbackSessionRecord.collection
         .where('videoRef', isEqualTo: fileRef)
         .get();
@@ -39,9 +40,7 @@ class LinkedVideoDeletionService {
     await batch.commit();
   }
 
-  static Future<void> deleteSessionOnly(
-    DocumentReference sessionRef,
-  ) async {
+  static Future<void> deleteSessionOnly(DocumentReference sessionRef) async {
     final items = await _itemsForSessions([sessionRef]);
     _ensureBatchSize(items.length + 1);
 
@@ -57,6 +56,7 @@ class LinkedVideoDeletionService {
     DocumentReference sessionRef,
     DocumentReference fileRef,
   ) async {
+    await _markFileDeletionActor(fileRef);
     final linkedSessions = await FeedbackSessionRecord.collection
         .where('videoRef', isEqualTo: fileRef)
         .get();
@@ -98,5 +98,13 @@ class LinkedVideoDeletionService {
         'completed safely in one Firestore batch.',
       );
     }
+  }
+
+  static Future<void> _markFileDeletionActor(DocumentReference fileRef) async {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return;
+    await fileRef.update({
+      'deletedBy': FirebaseFirestore.instance.doc('users/$uid'),
+    });
   }
 }

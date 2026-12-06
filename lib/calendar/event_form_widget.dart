@@ -3,7 +3,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/backend/push_notifications/push_notifications_util.dart';
+import '/backend/notifications/notification_service.dart';
 import '/calendar/calendar/calendar_widget.dart';
 import '/calendar/checklists/checklist_data.dart';
 import '/calendar/checklists/checklist_template_editor_widget.dart';
@@ -11,7 +11,6 @@ import '/calendar/pdf_schedule/pdf_schedule_import_widget.dart';
 import '/calendar/pdf_schedule/pdf_schedule_permissions.dart';
 import '/components/dz_design_system.dart';
 import '/custom_code/actions/index.dart' as actions;
-import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
@@ -37,6 +36,8 @@ class _EventFormWidgetState extends State<EventFormWidget> {
   final _notesController = TextEditingController();
   final _reminderOptions = <String>{};
 
+  bool _reminderOptionsLoaded = false;
+  Object? _reminderLoadError;
   String? _eventType;
   String? _repeat;
   DateTime? _start;
@@ -52,6 +53,9 @@ class _EventFormWidgetState extends State<EventFormWidget> {
   late Future<void> _templateDefaults;
 
   bool get _isEditing => widget.event != null;
+  bool get _isEventCreator =>
+      widget.event?.reference.parent.parent?.path ==
+      currentUserReference?.path;
 
   @override
   void initState() {
@@ -62,10 +66,15 @@ class _EventFormWidgetState extends State<EventFormWidget> {
         ? Future<void>.value()
         : _checklistData.ensureDefaultTemplates(userRef);
     if (event == null) {
+      _reminderOptionsLoaded = true;
       _loadAvailableRoutines();
       return;
     }
 
+    _reminderOptionsLoaded = !_isEventCreator;
+    if (_isEventCreator) {
+      _loadReminderOptions(event);
+    }
     _nameController.text = event.title;
     _locationController.text = event.location;
     _notesController.text = event.notes;
@@ -315,28 +324,41 @@ class _EventFormWidgetState extends State<EventFormWidget> {
     return eventReferences;
   }
 
-  void _scheduleReminders(TimelineEventsRecord event) {
-    final start = event.start;
-    if (start == null || currentUserReference == null) return;
-
-    final reminderTimes = <String, DateTime Function(DateTime)>{
-      '1 week before': functions.oneWeekBefore,
-      '1 day before': functions.oneDayBefore,
-      '1 hour before': functions.oneHourBefore,
-      '1 month before': functions.oneMonthBefore,
+  Future<void> _scheduleReminders(TimelineEventsRecord event) async {
+    const offsets = {
+      '1 month before': 'month',
+      '1 week before': 'week',
+      '1 day before': 'day',
+      '1 hour before': 'hour',
     };
-    for (final reminder in _reminderOptions) {
-      final scheduledTime = reminderTimes[reminder]!(start);
-      if (!scheduledTime.isAfter(DateTime.now())) continue;
-      triggerPushNotification(
-        notificationTitle: 'Upcoming: ${event.title}',
-        notificationText: 'Starts in ${reminder.replaceFirst(' before', '')}!',
-        scheduledTime: scheduledTime,
-        notificationSound: 'default',
-        userRefs: [currentUserReference!],
-        initialPageName: 'EventDetails',
-        parameterData: {'eventR': event},
-      );
+    await scheduleEventCountdowns(
+      event,
+      _reminderOptions.map((option) => offsets[option]!).toSet(),
+    );
+  }
+
+  Future<void> _loadReminderOptions(TimelineEventsRecord event) async {
+    const optionNames = {
+      'month': '1 month before',
+      'week': '1 week before',
+      'day': '1 day before',
+      'hour': '1 hour before',
+    };
+    try {
+      final offsets = await getEventCountdownOffsets(event);
+      if (!mounted) return;
+      setState(() {
+        _reminderOptions
+          ..clear()
+          ..addAll(offsets.map((offset) => optionNames[offset]).whereType<String>());
+        _reminderOptionsLoaded = true;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _reminderLoadError = error;
+        _reminderOptionsLoaded = true;
+      });
     }
   }
 
@@ -360,6 +382,7 @@ class _EventFormWidgetState extends State<EventFormWidget> {
     setState(() => _saving = true);
     var eventSaved = false;
     Object? checklistSetupError;
+    Object? reminderSetupError;
     try {
       if (_isEditing) {
         final event = widget.event!;
@@ -399,10 +422,15 @@ class _EventFormWidgetState extends State<EventFormWidget> {
         } catch (error) {
           checklistSetupError = error;
         }
-        if (_reminderOptions.isNotEmpty) {
-          _scheduleReminders(
+        if (_isEventCreator &&
+            _reminderOptionsLoaded &&
+            _reminderLoadError == null) {
+          await _scheduleReminders(
             await TimelineEventsRecord.getDocumentOnce(event.reference),
           );
+        } else if (_isEventCreator) {
+          reminderSetupError = _reminderLoadError ??
+              StateError('The current reminder selection is still loading.');
         }
       } else {
         final references = await _createEvents();
@@ -422,19 +450,24 @@ class _EventFormWidgetState extends State<EventFormWidget> {
             }
           }
         }
-        if (_reminderOptions.isNotEmpty) {
+        for (final reference in references) {
           final createdEvent = await TimelineEventsRecord.getDocumentOnce(
-            references.first,
+            reference,
           );
-          _scheduleReminders(createdEvent);
+          await _scheduleReminders(createdEvent);
         }
       }
 
       if (!mounted) return;
-      final message = checklistSetupError == null
+      final warnings = <String>[
+        if (checklistSetupError != null)
+          'Checklist setup failed: $checklistSetupError. Edit the event to retry.',
+        if (reminderSetupError != null)
+          'Reminder selections were not changed: $reminderSetupError',
+      ];
+      final message = warnings.isEmpty
           ? (_isEditing ? 'Event updated.' : 'Event saved.')
-          : 'Event saved, but checklist setup failed: $checklistSetupError. '
-                'Edit the event to retry.';
+          : 'Event saved, but ${warnings.join(' ')}';
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(message)));
@@ -937,13 +970,18 @@ class _EventFormWidgetState extends State<EventFormWidget> {
               FilterChip(
                 label: Text(option),
                 selected: _reminderOptions.contains(option),
-                onSelected: (selected) => setState(() {
-                  if (selected) {
-                    _reminderOptions.add(option);
-                  } else {
-                    _reminderOptions.remove(option);
-                  }
-                }),
+                onSelected: (!_isEditing ||
+                        (_isEventCreator &&
+                            _reminderOptionsLoaded &&
+                            _reminderLoadError == null))
+                    ? (selected) => setState(() {
+                          if (selected) {
+                            _reminderOptions.add(option);
+                          } else {
+                            _reminderOptions.remove(option);
+                          }
+                        })
+                    : null,
                 selectedColor: color.withValues(alpha: .14),
                 checkmarkColor: color,
                 side: const BorderSide(color: Color(0xFFE3E1E8)),
@@ -954,6 +992,22 @@ class _EventFormWidgetState extends State<EventFormWidget> {
               ),
           ],
         ),
+        if (_isEditing && !_isEventCreator)
+          const Padding(
+            padding: EdgeInsets.only(top: 8),
+            child: Text(
+              'Only the event creator can configure reminders.',
+              style: TextStyle(fontSize: 12, color: Color(0xFF777381)),
+            ),
+          ),
+        if (_reminderLoadError != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              'Could not load the current reminder selection: $_reminderLoadError',
+              style: const TextStyle(fontSize: 12, color: Color(0xFFB3261E)),
+            ),
+          ),
       ],
     ),
   );

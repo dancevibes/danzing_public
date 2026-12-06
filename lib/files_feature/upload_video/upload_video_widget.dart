@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/files/routine_file_access.dart';
 import '/backend/firebase_storage/storage.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -703,7 +704,7 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                                     FilesRecord.collection
                                                         .doc();
                                                 await filesRecordReference
-                                                    .set(createFilesRecordData(
+                                                    .set(shareRoutineFileWithMembers(createFilesRecordData(
                                                   fileName: _model
                                                       .textController.text,
                                                   filePath: _model.tempFilePath,
@@ -724,7 +725,7 @@ class _UploadVideoWidgetState extends State<UploadVideoWidget>
                                                       .uploadedFileUrl_galleryURL12,
                                                   vidClassify:
                                                       _model.choiceChipsValue2,
-                                                ));
+                                                )));
                                                 _model.filesRef1 = FilesRecord
                                                     .getDocumentFromData(
                                                         createFilesRecordData(

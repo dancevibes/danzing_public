@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/files/routine_file_access.dart';
 import '/backend/firebase_storage/storage.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -523,19 +524,22 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                           .collection
                                           .doc();
                                       await filesRecordReference.set(
-                                        createFilesRecordData(
-                                          fileName: _model.textController.text,
-                                          subFolder: _model.selectedSubFolder,
-                                          routineRef:
-                                              columnRoutinesRecord.reference,
-                                          uploadedBy: currentUserReference,
-                                          createdAt: getCurrentTimestamp,
-                                          fileType: 'audio',
-                                          audioUrl: _model
-                                              .uploadedFileUrl_audioUpload,
-                                          displayName:
-                                              columnRoutinesRecord.displayName,
-                                          filePath: _model.tempAudioURL,
+                                        shareRoutineFileWithMembers(
+                                          createFilesRecordData(
+                                            fileName:
+                                                _model.textController.text,
+                                            subFolder: _model.selectedSubFolder,
+                                            routineRef:
+                                                columnRoutinesRecord.reference,
+                                            uploadedBy: currentUserReference,
+                                            createdAt: getCurrentTimestamp,
+                                            fileType: 'audio',
+                                            audioUrl: _model
+                                                .uploadedFileUrl_audioUpload,
+                                            displayName: columnRoutinesRecord
+                                                .displayName,
+                                            filePath: _model.tempAudioURL,
+                                          ),
                                         ),
                                       );
                                       _model.filesRef5 =
@@ -705,16 +709,20 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                             .collection
                                             .doc();
                                         await filesRecordReference.set(
-                                          createFilesRecordData(
-                                            routineRef:
-                                                columnRoutinesRecord.reference,
-                                            uploadedBy: currentUserReference,
-                                            createdAt: getCurrentTimestamp,
-                                            fileName:
-                                                _model.textController.text,
-                                            fileType: '',
-                                            displayName: columnRoutinesRecord
-                                                .displayName,
+                                          shareRoutineFileWithMembers(
+                                            createFilesRecordData(
+                                              routineRef: columnRoutinesRecord
+                                                  .reference,
+                                              uploadedBy: currentUserReference,
+                                              createdAt: getCurrentTimestamp,
+                                              fileName:
+                                                  _model.textController.text,
+                                              fileType: '',
+                                              audioUrl: _model
+                                                  .uploadedFileUrl_audioUpload,
+                                              displayName: columnRoutinesRecord
+                                                  .displayName,
+                                            ),
                                           ),
                                         );
                                         _model.filesRef6 =
@@ -728,19 +736,14 @@ class _UploadAudioWidgetState extends State<UploadAudioWidget>
                                                 fileName:
                                                     _model.textController.text,
                                                 fileType: '',
+                                                audioUrl: _model
+                                                    .uploadedFileUrl_audioUpload,
                                                 displayName:
                                                     columnRoutinesRecord
                                                         .displayName,
                                               ),
                                               filesRecordReference,
                                             );
-
-                                        await _model.filesRef6!.reference.update(
-                                          createFilesRecordData(
-                                            audioUrl: _model
-                                                .uploadedFileUrl_audioUpload,
-                                          ),
-                                        );
 
                                         await columnRoutinesRecord.reference
                                             .update(

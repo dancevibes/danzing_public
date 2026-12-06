@@ -52,8 +52,8 @@ class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
 
   Future _handlePushNotificationData(Map<String, dynamic> messageData) async {
     safeSetState(() => _loading = true);
+    final initialPageName = messageData['initialPageName'] as String;
     try {
-      final initialPageName = messageData['initialPageName'] as String;
       final initialParameterData = getInitialParameterData(messageData);
       final parametersBuilder = parametersBuilderMap[initialPageName];
       if (parametersBuilder != null) {
@@ -71,6 +71,25 @@ class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
             extra: parameterData.extra,
           );
         }
+      }
+    } on FirebaseException catch (error) {
+      if (error.code == 'permission-denied' || error.code == 'not-found') {
+        final fallback = switch (initialPageName) {
+          'EventDetails' => CalendarWidget.routeName,
+          'ViewCorrectionItemsPage' => DanceRoutinesCorrectionsPageWidget.routeName,
+          'RoutineFilesPage' => FileStoragePageWidget.routeName,
+          _ => HomePageWidget.routeName,
+        };
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('This notification content is no longer available.'),
+            ),
+          );
+          context.pushNamed(fallback);
+        }
+      } else {
+        print('Error opening notification: $error');
       }
     } catch (e) {
       print('Error: $e');
@@ -280,6 +299,7 @@ final parametersBuilderMap =
         allParams: {
           'eventR': await getDocumentParameter<TimelineEventsRecord>(
               data, 'eventR', TimelineEventsRecord.fromSnapshot),
+          'openEventBoard': getParameter<bool>(data, 'openEventBoard'),
         },
       ),
   'createCostume': (data) async => ParameterData(

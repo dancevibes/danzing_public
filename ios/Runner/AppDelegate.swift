@@ -5,6 +5,7 @@ import Flutter
 @objc class AppDelegate: FlutterAppDelegate {
 
   var quickActionChannel: FlutterMethodChannel?
+  var notificationTimeZoneChannel: FlutterMethodChannel?
   var pendingShortcutType: String?
 
   override func application(
@@ -18,6 +19,17 @@ import Flutter
       name: "com.danzing.app/quick_actions",
       binaryMessenger: controller.binaryMessenger
     )
+    notificationTimeZoneChannel = FlutterMethodChannel(
+      name: "danzing/notification_timezone",
+      binaryMessenger: controller.binaryMessenger
+    )
+    notificationTimeZoneChannel?.setMethodCallHandler { call, result in
+      if call.method == "getLocalIanaTimeZone" {
+        result(TimeZone.autoupdatingCurrent.identifier)
+      } else {
+        result(FlutterMethodNotImplemented)
+      }
+    }
 
     if let shortcutItem = launchOptions?[.shortcutItem] as? UIApplicationShortcutItem {
       pendingShortcutType = shortcutItem.type

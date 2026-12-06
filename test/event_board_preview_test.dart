@@ -153,25 +153,40 @@ void main() {
       await tester.pumpAndSettle();
 
       final theme = mode == ThemeMode.dark ? DarkModeTheme() : LightModeTheme();
-      final categoryStyles = {
-        'Question': (theme.announcementQuestion, 'Question title', false),
-        'Reminder': (theme.announcementReminder, 'Reminder title', true),
-        'Change': (theme.announcementChange, 'Change title', false),
-        'Legacy announcement message': (
-          theme.announcementChange,
-          'Legacy announcement message',
-          false,
+      final categoryStyles = [
+        (
+          label: 'Question',
+          title: 'Question title',
+          color: theme.announcementQuestion,
+          isPinned: false,
         ),
-      };
+        (
+          label: 'Reminder',
+          title: 'Reminder title',
+          color: theme.announcementReminder,
+          isPinned: true,
+        ),
+        (
+          label: 'Change',
+          title: 'Change title',
+          color: theme.announcementChange,
+          isPinned: false,
+        ),
+        (
+          label: 'Change',
+          title: 'Legacy announcement message',
+          color: theme.announcementChange,
+          isPinned: false,
+        ),
+      ];
       final textColor = mode == ThemeMode.dark ? Colors.white : Colors.black;
       final cardBackground = mode == ThemeMode.dark
           ? Colors.black
           : Colors.white;
       final chipAlpha = mode == ThemeMode.dark ? .2 : .1;
 
-      for (final entry in categoryStyles.entries) {
-        expect(find.text(entry.key), findsOneWidget);
-        final titleFinder = find.text(entry.value.$2);
+      for (final category in categoryStyles) {
+        final titleFinder = find.text(category.title);
         expect(titleFinder, findsOneWidget);
         final cardFinder = find
             .ancestor(
@@ -186,12 +201,16 @@ void main() {
             .first;
         final card = tester.widget<Container>(cardFinder);
         final cardDecoration = card.decoration! as BoxDecoration;
-        final expectedBorder = entry.value.$1.withValues(
-          alpha: entry.value.$3 ? .65 : .35,
+        final expectedBorder = category.color.withValues(
+          alpha: category.isPinned ? .65 : .35,
         );
         expect((cardDecoration.border! as Border).top.color, expectedBorder);
 
-        final chipFinder = find.text(entry.key);
+        final chipFinder = find.descendant(
+          of: cardFinder,
+          matching: find.text(category.label),
+        );
+        expect(chipFinder, findsOneWidget);
         final chipText = tester.widget<Text>(chipFinder);
         expect(chipText.style!.color, textColor);
         final cardRect = tester.getRect(cardFinder);
@@ -200,7 +219,7 @@ void main() {
         expect(chipRect.top, lessThan(cardRect.top + 40));
 
         final chipBackground = Color.alphaBlend(
-          entry.value.$1.withValues(alpha: chipAlpha),
+          category.color.withValues(alpha: chipAlpha),
           cardBackground,
         );
         final luminances = [
@@ -213,8 +232,8 @@ void main() {
 
       final cardTitles = [
         'Reminder title',
-        'Change title',
         'Question title',
+        'Change title',
         'Legacy announcement message',
       ];
       final cardTopPositions = cardTitles

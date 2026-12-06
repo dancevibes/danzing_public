@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/files/routine_file_access.dart';
 import '/files_feature/edit_audio_name/edit_audio_name_widget.dart';
 import '/files_feature/edit_music_audio/edit_music_audio_widget.dart';
 import '/files_feature/edit_vid_name/edit_vid_name_widget.dart';
@@ -13,6 +14,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/components/global_list_controls/global_list_controls.dart';
 import '/flutter_flow/form_field_controller.dart';
+import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
 import '/index.dart';
@@ -93,7 +95,97 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
       ),
     });
 
-    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      safeSetState(() {});
+      unawaited(_openRequestedFile());
+    });
+  }
+
+  Future<void> _openRequestedFile() async {
+    final fileRef = widget.filesRef;
+    final routineRef = widget.routineRef;
+    if (fileRef == null || routineRef == null) return;
+
+    try {
+      final routineSnapshot = await routineRef.get();
+      if (!mounted) return;
+      if (!routineSnapshot.exists) {
+        _showUnavailableFileMessage();
+        return;
+      }
+
+      final fileSnapshot = await fileRef.get();
+      if (!mounted) return;
+      if (!fileSnapshot.exists) {
+        _showUnavailableFileMessage();
+        return;
+      }
+      final file = FilesRecord.fromSnapshot(fileSnapshot);
+      if (file.routineRef?.path != routineRef.path) {
+        _showUnavailableFileMessage();
+        return;
+      }
+
+      if (file.hasVideoUrl()) {
+        context.pushNamed(
+          VideoPlayerPageWidget.routeName,
+          queryParameters: {
+            'routineRef': serializeParam(
+              routineRef,
+              ParamType.DocumentReference,
+            ),
+            'videoURL': serializeParam(file.videoUrl, ParamType.String),
+            'videoName': serializeParam(file.fileName, ParamType.String),
+            'fileRef': serializeParam(
+              file.reference,
+              ParamType.DocumentReference,
+            ),
+            'isClass': serializeParam(
+              RoutinesRecord.fromSnapshot(routineSnapshot).isClass,
+              ParamType.bool,
+            ),
+          }.withoutNulls,
+        );
+      } else if (file.hasAudioUrl()) {
+        context.pushNamed(
+          AudioPlayerPageWidget.routeName,
+          queryParameters: {
+            'routineRef': serializeParam(
+              routineRef,
+              ParamType.DocumentReference,
+            ),
+            'audioURL': serializeParam(file.audioUrl, ParamType.String),
+            'audioName': serializeParam(file.fileName, ParamType.String),
+            'fileRef': serializeParam(
+              file.reference,
+              ParamType.DocumentReference,
+            ),
+          }.withoutNulls,
+        );
+      } else {
+        _showUnavailableFileMessage();
+      }
+    } on FirebaseException catch (error, stackTrace) {
+      if (!mounted) return;
+      if (error.code == 'permission-denied' || error.code == 'not-found') {
+        _showUnavailableFileMessage();
+        return;
+      }
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'routine file notification navigation',
+        ),
+      );
+      _showUnavailableFileMessage();
+    }
+  }
+
+  void _showUnavailableFileMessage() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('This file is no longer available.')),
+    );
   }
 
   @override
@@ -148,6 +240,11 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
           child: StreamBuilder<RoutinesRecord>(
             stream: RoutinesRecord.getDocument(widget!.routineRef!),
             builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return const Center(
+                  child: Text('These files are not available.'),
+                );
+              }
               // Customize what your widget looks like when it's loading.
               if (!snapshot.hasData) {
                 return Center(
@@ -166,7 +263,7 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                   gradient: LinearGradient(
                     colors: [
                       FlutterFlowTheme.of(context).fileGradientBase,
-                      FlutterFlowTheme.of(context).fileGradientStop
+                      FlutterFlowTheme.of(context).fileGradientStop,
                     ],
                     stops: [0.0, 0.75],
                     begin: AlignmentDirectional(-0.34, 1.0),
@@ -175,8 +272,12 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                   borderRadius: BorderRadius.circular(12.0),
                 ),
                 child: Padding(
-                  padding:
-                      EdgeInsetsDirectional.fromSTEB(30.0, 10.0, 30.0, 10.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    30.0,
+                    10.0,
+                    30.0,
+                    10.0,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     children: [
@@ -190,12 +291,12 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                               children: [
                                 TextSpan(
                                   text: containerRoutinesRecord.routineName,
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
+                                  style: FlutterFlowTheme.of(context).bodyMedium
                                       .override(
                                         fontFamily: 'Garet',
-                                        color:
-                                            FlutterFlowTheme.of(context).video,
+                                        color: FlutterFlowTheme.of(
+                                          context,
+                                        ).video,
                                         fontSize: 24.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.w600,
@@ -207,10 +308,9 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                   style: TextStyle(
                                     color: FlutterFlowTheme.of(context).video,
                                   ),
-                                )
+                                ),
                               ],
-                              style: FlutterFlowTheme.of(context)
-                                  .bodyMedium
+                              style: FlutterFlowTheme.of(context).bodyMedium
                                   .override(
                                     fontFamily: 'Garet',
                                     color: FlutterFlowTheme.of(context).video,
@@ -221,7 +321,8 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                             ),
                             textAlign: TextAlign.center,
                           ).animateOnPageLoad(
-                              animationsMap['richTextOnPageLoadAnimation']!),
+                            animationsMap['richTextOnPageLoadAnimation']!,
+                          ),
                         ],
                       ),
                       Row(
@@ -237,12 +338,14 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                     borderRadius: 12.0,
                                     borderWidth: 40.0,
                                     buttonSize: 40.0,
-                                    fillColor:
-                                        FlutterFlowTheme.of(context).secondary,
+                                    fillColor: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondary,
                                     icon: Icon(
                                       Icons.upload,
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryBackground,
+                                      color: FlutterFlowTheme.of(
+                                        context,
+                                      ).primaryBackground,
                                       size: 27.0,
                                     ),
                                     onPressed: () async {
@@ -253,16 +356,21 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                             elevation: 0,
                                             insetPadding: EdgeInsets.zero,
                                             backgroundColor: Colors.transparent,
-                                            alignment: AlignmentDirectional(
-                                                    0.0, 0.0)
-                                                .resolve(
-                                                    Directionality.of(context)),
+                                            alignment:
+                                                AlignmentDirectional(
+                                                  0.0,
+                                                  0.0,
+                                                ).resolve(
+                                                  Directionality.of(context),
+                                                ),
                                             child: GestureDetector(
                                               onTap: () {
-                                                FocusScope.of(dialogContext)
-                                                    .unfocus();
+                                                FocusScope.of(
+                                                  dialogContext,
+                                                ).unfocus();
                                                 FocusManager
-                                                    .instance.primaryFocus
+                                                    .instance
+                                                    .primaryFocus
                                                     ?.unfocus();
                                               },
                                               child: UploadPickerWidget(
@@ -298,39 +406,44 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                 highlightColor: Colors.transparent,
                                 onLongPress: () async {
                                   if ((valueOrDefault(
-                                              currentUserDocument?.userRole,
-                                              '') !=
+                                            currentUserDocument?.userRole,
+                                            '',
+                                          ) !=
                                           'parent') ||
                                       valueOrDefault<bool>(
-                                          currentUserDocument?.isIndependent,
-                                          false)) {
+                                        currentUserDocument?.isIndependent,
+                                        false,
+                                      )) {
                                     var confirmDialogResponse =
                                         await showDialog<bool>(
-                                              context: context,
-                                              builder: (alertDialogContext) {
-                                                return AlertDialog(
-                                                  content: Text(
-                                                      'Do you want to change the routine audio name?'),
-                                                  actions: [
-                                                    TextButton(
-                                                      onPressed: () =>
-                                                          Navigator.pop(
-                                                              alertDialogContext,
-                                                              false),
-                                                      child: Text('No'),
-                                                    ),
-                                                    TextButton(
-                                                      onPressed: () =>
-                                                          Navigator.pop(
-                                                              alertDialogContext,
-                                                              true),
-                                                      child: Text('Yes'),
-                                                    ),
-                                                  ],
-                                                );
-                                              },
-                                            ) ??
-                                            false;
+                                          context: context,
+                                          builder: (alertDialogContext) {
+                                            return AlertDialog(
+                                              content: Text(
+                                                'Do you want to change the routine audio name?',
+                                              ),
+                                              actions: [
+                                                TextButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(
+                                                        alertDialogContext,
+                                                        false,
+                                                      ),
+                                                  child: Text('No'),
+                                                ),
+                                                TextButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(
+                                                        alertDialogContext,
+                                                        true,
+                                                      ),
+                                                  child: Text('Yes'),
+                                                ),
+                                              ],
+                                            );
+                                          },
+                                        ) ??
+                                        false;
                                     if (confirmDialogResponse) {
                                       await showDialog(
                                         context: context,
@@ -339,16 +452,21 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                             elevation: 0,
                                             insetPadding: EdgeInsets.zero,
                                             backgroundColor: Colors.transparent,
-                                            alignment: AlignmentDirectional(
-                                                    0.0, 0.0)
-                                                .resolve(
-                                                    Directionality.of(context)),
+                                            alignment:
+                                                AlignmentDirectional(
+                                                  0.0,
+                                                  0.0,
+                                                ).resolve(
+                                                  Directionality.of(context),
+                                                ),
                                             child: GestureDetector(
                                               onTap: () {
-                                                FocusScope.of(dialogContext)
-                                                    .unfocus();
+                                                FocusScope.of(
+                                                  dialogContext,
+                                                ).unfocus();
                                                 FocusManager
-                                                    .instance.primaryFocus
+                                                    .instance
+                                                    .primaryFocus
                                                     ?.unfocus();
                                               },
                                               child: EditMusicAudioWidget(
@@ -367,22 +485,24 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                         },
                                       );
                                     } else {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
                                         SnackBar(
                                           content: Text(
                                             'This action has been canceled!',
                                             style: TextStyle(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryBackground,
+                                              color: FlutterFlowTheme.of(
+                                                context,
+                                              ).secondaryBackground,
                                             ),
                                           ),
-                                          duration:
-                                              Duration(milliseconds: 4000),
-                                          backgroundColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .secondary,
+                                          duration: Duration(
+                                            milliseconds: 4000,
+                                          ),
+                                          backgroundColor: FlutterFlowTheme.of(
+                                            context,
+                                          ).secondary,
                                         ),
                                       );
                                     }
@@ -408,25 +528,30 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                         .titleLarge
                                         .override(
                                           fontFamily: 'Garet',
-                                          color: FlutterFlowTheme.of(context)
-                                              .audio,
+                                          color: FlutterFlowTheme.of(
+                                            context,
+                                          ).audio,
                                           letterSpacing: 0.0,
                                         ),
                                     playbackDurationTextStyle:
-                                        FlutterFlowTheme.of(context)
-                                            .labelMedium
-                                            .override(
-                                              fontFamily: 'Garet',
-                                              letterSpacing: 0.0,
-                                            ),
-                                    fillColor: FlutterFlowTheme.of(context)
-                                        .secondaryBackground,
-                                    playbackButtonColor:
-                                        FlutterFlowTheme.of(context).audio,
-                                    activeTrackColor:
-                                        FlutterFlowTheme.of(context).tertiary,
-                                    inactiveTrackColor:
-                                        FlutterFlowTheme.of(context).alternate,
+                                        FlutterFlowTheme.of(
+                                          context,
+                                        ).labelMedium.override(
+                                          fontFamily: 'Garet',
+                                          letterSpacing: 0.0,
+                                        ),
+                                    fillColor: FlutterFlowTheme.of(
+                                      context,
+                                    ).secondaryBackground,
+                                    playbackButtonColor: FlutterFlowTheme.of(
+                                      context,
+                                    ).audio,
+                                    activeTrackColor: FlutterFlowTheme.of(
+                                      context,
+                                    ).tertiary,
+                                    inactiveTrackColor: FlutterFlowTheme.of(
+                                      context,
+                                    ).alternate,
                                     elevation: 0.0,
                                     pauseOnNavigate: false,
                                     playInBackground: PlayInBackground.enabled,
@@ -448,24 +573,26 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                   children: [
                                     Align(
                                       alignment: AlignmentDirectional(1.0, 1.0),
-                                      child: AutoSizeText(
-                                        'No routine music set',
-                                        textAlign: TextAlign.center,
-                                        maxLines: 1,
-                                        minFontSize: 12.0,
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              fontFamily: 'Garet',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
-                                              fontSize: 20.0,
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                      ).animateOnPageLoad(animationsMap[
-                                          'textOnPageLoadAnimation']!),
+                                      child:
+                                          AutoSizeText(
+                                            'No routine music set',
+                                            textAlign: TextAlign.center,
+                                            maxLines: 1,
+                                            minFontSize: 12.0,
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  fontFamily: 'Garet',
+                                                  color: FlutterFlowTheme.of(
+                                                    context,
+                                                  ).primaryText,
+                                                  fontSize: 20.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                          ).animateOnPageLoad(
+                                            animationsMap['textOnPageLoadAnimation']!,
+                                          ),
                                     ),
                                     Text(
                                       'Upload an audio file below, then tap\n \'Set as Routine Music',
@@ -493,57 +620,61 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                       FlutterFlowDropDown<String>(
                         controller: _model.dropDownValueController ??=
                             FormFieldController<String>(
-                          _model.dropDownValue ??= 'choreography',
-                        ),
-                        options: List<String>.from(
-                            ['choreography', 'rehearsal', 'performance']),
+                              _model.dropDownValue ??= 'choreography',
+                            ),
+                        options: List<String>.from([
+                          'choreography',
+                          'rehearsal',
+                          'performance',
+                        ]),
                         optionLabels: [
                           'Choreography',
                           'Rehearsal',
-                          'Performance'
+                          'Performance',
                         ],
                         onChanged: (val) =>
                             safeSetState(() => _model.dropDownValue = val),
                         width: 500.0,
                         height: 40.0,
-                        textStyle:
-                            FlutterFlowTheme.of(context).bodyMedium.override(
-                                  fontFamily: 'Garet',
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                  letterSpacing: 0.0,
-                                ),
+                        textStyle: FlutterFlowTheme.of(context).bodyMedium
+                            .override(
+                              fontFamily: 'Garet',
+                              color: FlutterFlowTheme.of(
+                                context,
+                              ).secondaryBackground,
+                              letterSpacing: 0.0,
+                            ),
                         hintText: 'Select a subfolder',
                         icon: Icon(
                           Icons.keyboard_arrow_down_rounded,
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
+                          color: FlutterFlowTheme.of(
+                            context,
+                          ).secondaryBackground,
                           size: 24.0,
                         ),
                         fillColor: FlutterFlowTheme.of(context).tertiary,
                         elevation: 5.0,
-                        borderColor:
-                            FlutterFlowTheme.of(context).secondaryBackground,
+                        borderColor: FlutterFlowTheme.of(
+                          context,
+                        ).secondaryBackground,
                         borderWidth: 2.0,
                         borderRadius: 12.0,
                         margin: EdgeInsetsDirectional.fromSTEB(
-                            12.0, 0.0, 12.0, 0.0),
+                          12.0,
+                          0.0,
+                          12.0,
+                          0.0,
+                        ),
                         hidesUnderline: true,
                         isOverButton: false,
                         isSearchable: false,
                         isMultiSelect: false,
                       ),
                       StreamBuilder<List<FilesRecord>>(
-                        stream: queryFilesRecord(
-                          queryBuilder: (filesRecord) => filesRecord
-                              .where(
-                                'routineRef',
-                                isEqualTo: containerRoutinesRecord.reference,
-                              )
-                              .where(
-                                'subFolder',
-                                isEqualTo: _model.dropDownValue,
-                              ),
+                        stream: queryRoutineFiles(
+                          containerRoutinesRecord.reference,
+                          currentUserReference!,
+                          subFolder: _model.dropDownValue,
                         ),
                         builder: (context, snapshot) {
                           // Customize what your widget looks like when it's loading.
@@ -556,13 +687,13 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                           }
                           List<FilesRecord> listViewFilesRecordList =
                               filterAndSortList(
-                            items: snapshot.data!,
-                            query: _listSearchController.text,
-                            searchableText: (file) =>
-                                '${file.fileName} ${file.musicName}',
-                            date: (file) => file.createdAt,
-                            sort: _listSort,
-                          );
+                                items: snapshot.data!,
+                                query: _listSearchController.text,
+                                searchableText: (file) =>
+                                    '${file.fileName} ${file.musicName}',
+                                date: (file) => file.createdAt,
+                                sort: _listSort,
+                              );
 
                           return Column(
                             children: [
@@ -652,9 +783,9 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                           },
                                           onLongPress: () async {
                                             if (valueOrDefault(
-                                                    currentUserDocument
-                                                        ?.userRole,
-                                                    '') !=
+                                                  currentUserDocument?.userRole,
+                                                  '',
+                                                ) !=
                                                 'parent') {
                                               if (listViewFilesRecord
                                                   .hasVideoUrl()) {
@@ -669,21 +800,24 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                           Colors.transparent,
                                                       alignment:
                                                           AlignmentDirectional(
-                                                                  0.0, 0.0)
-                                                              .resolve(
-                                                                  Directionality.of(
-                                                                      context)),
+                                                            0.0,
+                                                            0.0,
+                                                          ).resolve(
+                                                            Directionality.of(
+                                                              context,
+                                                            ),
+                                                          ),
                                                       child: GestureDetector(
                                                         onTap: () {
                                                           FocusScope.of(
-                                                                  dialogContext)
-                                                              .unfocus();
-                                                          FocusManager.instance
+                                                            dialogContext,
+                                                          ).unfocus();
+                                                          FocusManager
+                                                              .instance
                                                               .primaryFocus
                                                               ?.unfocus();
                                                         },
-                                                        child:
-                                                            EditVidNameWidget(
+                                                        child: EditVidNameWidget(
                                                           fileName:
                                                               listViewFilesRecord
                                                                   .fileName,
@@ -716,21 +850,24 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                           Colors.transparent,
                                                       alignment:
                                                           AlignmentDirectional(
-                                                                  0.0, 0.0)
-                                                              .resolve(
-                                                                  Directionality.of(
-                                                                      context)),
+                                                            0.0,
+                                                            0.0,
+                                                          ).resolve(
+                                                            Directionality.of(
+                                                              context,
+                                                            ),
+                                                          ),
                                                       child: GestureDetector(
                                                         onTap: () {
                                                           FocusScope.of(
-                                                                  dialogContext)
-                                                              .unfocus();
-                                                          FocusManager.instance
+                                                            dialogContext,
+                                                          ).unfocus();
+                                                          FocusManager
+                                                              .instance
                                                               .primaryFocus
                                                               ?.unfocus();
                                                         },
-                                                        child:
-                                                            EditAudioNameWidget(
+                                                        child: EditAudioNameWidget(
                                                           fileName:
                                                               listViewFilesRecord
                                                                   .fileName,
@@ -752,14 +889,15 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                             }
                                           },
                                           child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(12.0),
+                                            borderRadius: BorderRadius.circular(
+                                              12.0,
+                                            ),
                                             child: Container(
                                               height: 90.0,
                                               decoration: BoxDecoration(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
+                                                color: FlutterFlowTheme.of(
+                                                  context,
+                                                ).secondaryBackground,
                                                 borderRadius:
                                                     BorderRadius.circular(12.0),
                                                 shape: BoxShape.rectangle,
@@ -769,28 +907,30 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                       if (listViewFilesRecord
                                                               .fileType ==
                                                           'mark') {
-                                                        return FlutterFlowTheme
-                                                                .of(context)
-                                                            .mark;
+                                                        return FlutterFlowTheme.of(
+                                                          context,
+                                                        ).mark;
                                                       } else if (listViewFilesRecord
                                                               .fileType ==
                                                           'walkthrough') {
-                                                        return FlutterFlowTheme
-                                                                .of(context)
-                                                            .walkthrough;
+                                                        return FlutterFlowTheme.of(
+                                                          context,
+                                                        ).walkthrough;
                                                       } else if (listViewFilesRecord
                                                               .fileType ==
                                                           'full out') {
                                                         return Color(
-                                                            0x00000000);
+                                                          0x00000000,
+                                                        );
                                                       } else {
-                                                        return FlutterFlowTheme
-                                                                .of(context)
-                                                            .tertiary;
+                                                        return FlutterFlowTheme.of(
+                                                          context,
+                                                        ).tertiary;
                                                       }
                                                     }(),
-                                                    FlutterFlowTheme.of(context)
-                                                        .tertiary,
+                                                    FlutterFlowTheme.of(
+                                                      context,
+                                                    ).tertiary,
                                                   ),
                                                   width: 4.0,
                                                 ),
@@ -810,138 +950,110 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                           MainAxisAlignment
                                                               .center,
                                                       children: [
-                                                        FutureBuilder<int>(
-                                                          future:
-                                                              queryFilesRecordCount(
-                                                            queryBuilder:
-                                                                (filesRecord) =>
-                                                                    filesRecord
-                                                                        .where(
-                                                              'routineRef',
-                                                              isEqualTo:
-                                                                  containerRoutinesRecord
-                                                                      .reference,
-                                                            ),
-                                                          ),
-                                                          builder: (context,
-                                                              snapshot) {
-                                                            // Customize what your widget looks like when it's loading.
-                                                            if (!snapshot
-                                                                .hasData) {
-                                                              return Center(
-                                                                child:
-                                                                    LinearProgressIndicator(
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .primary,
-                                                                ),
-                                                              );
-                                                            }
-                                                            int rowCount =
-                                                                snapshot.data!;
-
-                                                            return Row(
+                                                        Row(
+                                                          mainAxisSize:
+                                                              MainAxisSize.max,
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                          children: [
+                                                            Row(
                                                               mainAxisSize:
                                                                   MainAxisSize
-                                                                      .max,
-                                                              mainAxisAlignment:
-                                                                  MainAxisAlignment
-                                                                      .center,
+                                                                      .min,
                                                               children: [
-                                                                Row(
-                                                                  mainAxisSize:
-                                                                      MainAxisSize
-                                                                          .min,
-                                                                  children: [
-                                                                    if (listViewFilesRecord
-                                                                        .isRecording)
-                                                                      Icon(
-                                                                        Icons
-                                                                            .mic_rounded,
-                                                                        color: Color(
-                                                                            0xFFB84CD2),
-                                                                        size:
-                                                                            50.0,
-                                                                      ),
-                                                                    if ((listViewFilesRecord.isRecording !=
-                                                                            true) &&
-                                                                        (listViewFilesRecord.audioUrl !=
-                                                                                null &&
-                                                                            listViewFilesRecord.audioUrl !=
-                                                                                ''))
-                                                                      Icon(
-                                                                        Icons
-                                                                            .graphic_eq_rounded,
-                                                                        color: Color(
-                                                                            0xFF693476),
-                                                                        size:
-                                                                            50.0,
-                                                                      ),
-                                                                    if (listViewFilesRecord.videoUrl !=
+                                                                if (listViewFilesRecord
+                                                                    .isRecording)
+                                                                  Icon(
+                                                                    Icons
+                                                                        .mic_rounded,
+                                                                    color: Color(
+                                                                      0xFFB84CD2,
+                                                                    ),
+                                                                    size: 50.0,
+                                                                  ),
+                                                                if ((listViewFilesRecord
+                                                                            .isRecording !=
+                                                                        true) &&
+                                                                    (listViewFilesRecord.audioUrl !=
                                                                             null &&
-                                                                        listViewFilesRecord.videoUrl !=
-                                                                            '')
-                                                                      Icon(
-                                                                        Icons
-                                                                            .videocam,
-                                                                        color: Color(
-                                                                            0xFF650B7E),
-                                                                        size:
-                                                                            50.0,
-                                                                      ),
-                                                                    if (listViewFilesRecord
-                                                                            .vidClassify ==
-                                                                        'full out')
-                                                                      Icon(
-                                                                        Icons
-                                                                            .bolt_rounded,
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .fullOut,
-                                                                        size:
-                                                                            40.0,
-                                                                      ),
-                                                                    if (listViewFilesRecord
-                                                                            .vidClassify ==
-                                                                        'walkthrough')
-                                                                      Icon(
-                                                                        Icons
-                                                                            .spoke_outlined,
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .walkthrough,
-                                                                        size:
-                                                                            40.0,
-                                                                      ),
-                                                                    if (listViewFilesRecord
-                                                                            .vidClassify ==
-                                                                        'mark')
-                                                                      Icon(
-                                                                        Icons
-                                                                            .draw_rounded,
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .mark,
-                                                                        size:
-                                                                            40.0,
-                                                                      ),
-                                                                  ],
-                                                                ),
+                                                                        listViewFilesRecord.audioUrl !=
+                                                                            ''))
+                                                                  Icon(
+                                                                    Icons
+                                                                        .graphic_eq_rounded,
+                                                                    color: Color(
+                                                                      0xFF693476,
+                                                                    ),
+                                                                    size: 50.0,
+                                                                  ),
+                                                                if (listViewFilesRecord
+                                                                            .videoUrl !=
+                                                                        null &&
+                                                                    listViewFilesRecord
+                                                                            .videoUrl !=
+                                                                        '')
+                                                                  Icon(
+                                                                    Icons
+                                                                        .videocam,
+                                                                    color: Color(
+                                                                      0xFF650B7E,
+                                                                    ),
+                                                                    size: 50.0,
+                                                                  ),
+                                                                if (listViewFilesRecord
+                                                                        .vidClassify ==
+                                                                    'full out')
+                                                                  Icon(
+                                                                    Icons
+                                                                        .bolt_rounded,
+                                                                    color: FlutterFlowTheme.of(
+                                                                      context,
+                                                                    ).fullOut,
+                                                                    size: 40.0,
+                                                                  ),
+                                                                if (listViewFilesRecord
+                                                                        .vidClassify ==
+                                                                    'walkthrough')
+                                                                  Icon(
+                                                                    Icons
+                                                                        .spoke_outlined,
+                                                                    color: FlutterFlowTheme.of(
+                                                                      context,
+                                                                    ).walkthrough,
+                                                                    size: 40.0,
+                                                                  ),
+                                                                if (listViewFilesRecord
+                                                                        .vidClassify ==
+                                                                    'mark')
+                                                                  Icon(
+                                                                    Icons
+                                                                        .draw_rounded,
+                                                                    color:
+                                                                        FlutterFlowTheme.of(
+                                                                          context,
+                                                                        ).mark,
+                                                                    size: 40.0,
+                                                                  ),
                                                               ],
-                                                            );
-                                                          },
+                                                            ),
+                                                          ],
                                                         ),
                                                         AutoSizeText(
                                                           listViewFilesRecord
                                                               .fileName,
                                                           maxLines: 1,
                                                           minFontSize: 12.0,
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
+                                                          style:
+                                                              FlutterFlowTheme.of(
+                                                                context,
+                                                              ).bodyMedium.override(
                                                                 fontFamily:
                                                                     'Garet',
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primaryText,
+                                                                color:
+                                                                    FlutterFlowTheme.of(
+                                                                      context,
+                                                                    ).primaryText,
                                                                 fontSize: 18.0,
                                                                 letterSpacing:
                                                                     0.0,
@@ -964,13 +1076,14 @@ class _RoutineFilesPageWidgetState extends State<RoutineFilesPageWidget>
                                                     children: [
                                                       Text(
                                                         dateTimeFormat(
-                                                            "yMd",
-                                                            listViewFilesRecord
-                                                                .createdAt!),
-                                                        style: FlutterFlowTheme
-                                                                .of(context)
-                                                            .bodyMedium
-                                                            .override(
+                                                          "yMd",
+                                                          listViewFilesRecord
+                                                              .createdAt!,
+                                                        ),
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                              context,
+                                                            ).bodyMedium.override(
                                                               fontFamily:
                                                                   'Garet',
                                                               fontSize: 12.0,

@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/notifications/notification_service.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -31,6 +32,9 @@ class SetReminderWidget extends StatefulWidget {
 
 class _SetReminderWidgetState extends State<SetReminderWidget> {
   late SetReminderModel _model;
+  bool _reminderStateLoaded = false;
+  bool _canConfigureReminders = false;
+  Object? _reminderLoadError;
 
   @override
   void setState(VoidCallback callback) {
@@ -43,7 +47,45 @@ class _SetReminderWidgetState extends State<SetReminderWidget> {
     super.initState();
     _model = createModel(context, () => SetReminderModel());
 
+    final event = widget.eventR;
+    if (event != null) {
+      _loadReminderOptions(event);
+    } else {
+      _reminderStateLoaded = true;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
+  }
+
+  Future<void> _loadReminderOptions(TimelineEventsRecord event) async {
+    const optionNames = {
+      'month': 'month',
+      'week': 'week',
+      'day': 'day',
+      'hour': 'hour',
+      'start': 'time',
+    };
+    try {
+      final offsets = await getEventCountdownOffsets(event);
+      if (!mounted) return;
+      setState(() {
+        _model.notifTimes
+          ..clear()
+          ..addAll(offsets.map((offset) => optionNames[offset]).whereType<String>());
+        _model.checkboxValue1 = _model.notifTimes.contains('month');
+        _model.checkboxValue2 = _model.notifTimes.contains('week');
+        _model.checkboxValue3 = _model.notifTimes.contains('day');
+        _model.checkboxValue4 = _model.notifTimes.contains('hour');
+        _model.checkboxValue5 = _model.notifTimes.contains('time');
+        _canConfigureReminders = true;
+        _reminderStateLoaded = true;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _reminderLoadError = error;
+        _reminderStateLoaded = true;
+      });
+    }
   }
 
   @override
@@ -125,7 +167,7 @@ class _SetReminderWidgetState extends State<SetReminderWidget> {
                             FlutterFlowTheme.of(context).primary,
                       ),
                       child: Checkbox(
-                        value: _model.checkboxValue1 ??= false,
+                        value: _model.notifTimes.contains('month'),
                         onChanged: (newValue) async {
                           safeSetState(() => _model.checkboxValue1 = newValue!);
                           if (newValue!) {
@@ -176,7 +218,7 @@ class _SetReminderWidgetState extends State<SetReminderWidget> {
                           FlutterFlowTheme.of(context).primary,
                     ),
                     child: Checkbox(
-                      value: _model.checkboxValue2 ??= false,
+                      value: _model.notifTimes.contains('week'),
                       onChanged: (newValue) async {
                         safeSetState(() => _model.checkboxValue2 = newValue!);
                         if (newValue!) {
@@ -227,7 +269,7 @@ class _SetReminderWidgetState extends State<SetReminderWidget> {
                           FlutterFlowTheme.of(context).primary,
                     ),
                     child: Checkbox(
-                      value: _model.checkboxValue3 ??= false,
+                      value: _model.notifTimes.contains('day'),
                       onChanged: (newValue) async {
                         safeSetState(() => _model.checkboxValue3 = newValue!);
                         if (newValue!) {
@@ -278,7 +320,7 @@ class _SetReminderWidgetState extends State<SetReminderWidget> {
                           FlutterFlowTheme.of(context).primary,
                     ),
                     child: Checkbox(
-                      value: _model.checkboxValue4 ??= false,
+                      value: _model.notifTimes.contains('hour'),
                       onChanged: (newValue) async {
                         safeSetState(() => _model.checkboxValue4 = newValue!);
                         if (newValue!) {
@@ -329,7 +371,7 @@ class _SetReminderWidgetState extends State<SetReminderWidget> {
                           FlutterFlowTheme.of(context).primary,
                     ),
                     child: Checkbox(
-                      value: _model.checkboxValue5 ??= false,
+                      value: _model.notifTimes.contains('time'),
                       onChanged: (newValue) async {
                         safeSetState(() => _model.checkboxValue5 = newValue!);
                         if (newValue!) {
@@ -385,23 +427,63 @@ class _SetReminderWidgetState extends State<SetReminderWidget> {
                         EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                     child: FFButtonWidget(
                       onPressed: () async {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Reminder(s) set!',
-                              style: TextStyle(
-                                color: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
+                        if (!_reminderStateLoaded || _reminderLoadError != null) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                _reminderLoadError == null
+                                    ? 'Reminder options are still loading.'
+                                    : 'Could not load current reminders: $_reminderLoadError',
                               ),
                             ),
-                            duration: Duration(milliseconds: 4000),
-                            backgroundColor:
-                                FlutterFlowTheme.of(context).secondary,
-                          ),
-                        );
-                        Navigator.pop(context);
-
-                        context.pushNamed(CalendarWidget.routeName);
+                          );
+                          return;
+                        }
+                        if (!_canConfigureReminders) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Only the event creator can configure reminders.',
+                              ),
+                            ),
+                          );
+                          return;
+                        }
+                        final event = widget.eventR;
+                        if (event == null) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Could not set reminders because the event is unavailable.',
+                              ),
+                            ),
+                          );
+                          return;
+                        }
+                        const offsets = {
+                          'month': 'month',
+                          'week': 'week',
+                          'day': 'day',
+                          'hour': 'hour',
+                          'time': 'start',
+                        };
+                        try {
+                          await scheduleEventCountdowns(
+                            event,
+                            _model.notifTimes
+                                .map((option) => offsets[option]!)
+                                .toSet(),
+                          );
+                        } catch (error) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Could not set event reminders: $error',
+                              ),
+                            ),
+                          );
+                          return;
+                        }
 
                         if (widget!.eventsList != null &&
                             (widget!.eventsList)!.isNotEmpty) {

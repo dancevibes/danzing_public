@@ -17,9 +17,14 @@ export 'event_details_model.dart';
 /// Header with back/delete; countdown card; progress bar; notes; checklist
 /// list
 class EventDetailsWidget extends StatefulWidget {
-  const EventDetailsWidget({super.key, required this.eventR});
+  const EventDetailsWidget({
+    super.key,
+    required this.eventR,
+    this.openEventBoard = false,
+  });
 
   final TimelineEventsRecord? eventR;
+  final bool openEventBoard;
 
   static String routeName = 'EventDetails';
   static String routePath = '/eventDetails';
@@ -38,6 +43,7 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => EventDetailsModel());
+    _showEventBoard = widget.openEventBoard;
 
     _model.textController ??= TextEditingController(
       text: widget!.eventR?.title,
@@ -56,6 +62,21 @@ class _EventDetailsWidgetState extends State<EventDetailsWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.eventR == null) {
+      return Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        appBar: AppBar(
+          title: const Text('Event unavailable'),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.safePop(),
+          ),
+        ),
+        body: const Center(
+          child: Text('This event is no longer available.'),
+        ),
+      );
+    }
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();

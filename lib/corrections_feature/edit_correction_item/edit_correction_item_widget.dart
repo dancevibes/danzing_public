@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/notifications/notification_service.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -321,11 +322,16 @@ class _EditCorrectionItemWidgetState extends State<EditCorrectionItemWidget> {
                               ),
                             );
                           } else {
-                            await widget!.correctionItems!.update(
-                              createCorrectionItemRecordData(
+                            await widget!.correctionItems!.update({
+                              ...createCorrectionItemRecordData(
                                 correctionText: _model.textController.text,
                                 createdTime: getCurrentTimestamp,
                               ),
+                              'updatedBy': currentUserReference,
+                              'updatedAt': FieldValue.serverTimestamp(),
+                            });
+                            await notifyCorrectionEdited(
+                              widget!.correctionItems!,
                             );
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(

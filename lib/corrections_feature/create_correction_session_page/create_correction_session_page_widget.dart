@@ -1,5 +1,6 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/notifications/notification_service.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
 import '/backend/schema/structs/index.dart';
 import '/corrections_feature/class_classify/class_classify_widget.dart';
@@ -1129,6 +1130,8 @@ class _CreateCorrectionSessionPageWidgetState
                                                       },
                                                     ),
                                                   });
+                                                  final createdItemRefs =
+                                                      <DocumentReference>[];
                                                   for (int loop1Index = 0;
                                                       loop1Index <
                                                           _model
@@ -1139,10 +1142,11 @@ class _CreateCorrectionSessionPageWidgetState
                                                         _model.tempCorrectionItems[
                                                             loop1Index];
 
-                                                    await CorrectionItemRecord
-                                                        .collection
-                                                        .doc()
-                                                        .set({
+                                                    final itemRef =
+                                                        CorrectionItemRecord
+                                                            .collection
+                                                            .doc();
+                                                    await itemRef.set({
                                                       ...createCorrectionItemRecordData(
                                                         sessionRef: _model
                                                             .newSessionRef
@@ -1177,7 +1181,14 @@ class _CreateCorrectionSessionPageWidgetState
                                                         },
                                                       ),
                                                     });
+                                                    createdItemRefs.add(itemRef);
                                                   }
+                                                  await notifyCorrectionCreated(
+                                                    sessionRef: _model
+                                                        .newSessionRef!
+                                                        .reference,
+                                                    itemRefs: createdItemRefs,
+                                                  );
                                                   FFAppState()
                                                       .deleteTaggedNameAS();
                                                   FFAppState().taggedNameAS =

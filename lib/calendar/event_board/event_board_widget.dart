@@ -9,7 +9,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/firebase_storage/storage.dart';
-import '/backend/push_notifications/push_notifications_util.dart';
 import '/backend/schema/timeline_events_record.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 
@@ -211,7 +210,6 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
             'type': _postTypeForCategory(postCategory),
             'isPinned': false,
           });
-          _notifyAttendees(postCategory);
         }
       }
     } on FirebaseException catch (error) {
@@ -262,25 +260,6 @@ class _EventBoardWidgetState extends State<EventBoardWidget> {
       });
     }
     return result;
-  }
-
-  void _notifyAttendees(String category) {
-    final recipients = widget.event.attendeeRefs
-        .where((reference) => reference != currentUserReference)
-        .toSet()
-        .toList();
-    if (recipients.isEmpty) return;
-    final isAnnouncement = category != _questionType;
-    triggerPushNotification(
-      notificationTitle: '${_categoryLabel(category)}: ${widget.event.title}',
-      notificationText: isAnnouncement
-          ? 'A new ${_categoryLabel(category).toLowerCase()} was posted on the event board.'
-          : 'A new question was posted on the event board.',
-      notificationSound: 'default',
-      userRefs: recipients,
-      initialPageName: 'EventDetails',
-      parameterData: {'eventR': widget.event},
-    );
   }
 
   Future<void> _togglePin(
