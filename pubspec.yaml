@@ -170,8 +170,6 @@ dependency_overrides:
   uuid: ^4.0.0
 
 dev_dependencies:
-  preview_binding:
-    path: c:\Users\sasiv\.vscode\extensions\felipefontes.flutter-widget-preview-0.1.15\packages\preview_binding
   flutter_launcher_icons: 0.13.1
   flutter_lints: 4.0.0
   image: 4.2.0
