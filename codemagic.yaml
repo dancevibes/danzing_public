@@ -21,3 +21,7 @@ workflows:
 
     artifacts:
       - build/ios/ipa/*.ipa
+      - "build/ios/archive/*.xcarchive"
+      - "build/ios/**/*.dSYM/**"
+      - "/tmp/xcodebuild_logs/*.log"
+      - "ios/Podfile.lock"
