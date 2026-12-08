@@ -7,7 +7,7 @@ workflows:
     max_build_duration: 60
 
     environment:
-      flutter: stable
+      flutter: 3.47.2
       xcode: latest
 
       ios_signing:
@@ -17,11 +17,23 @@ workflows:
     scripts:
       - flutter pub get
 
-      - flutter build ipa --release
+      - name: Record diagnostic toolchain versions
+        script: |
+          flutter --version
+          xcodebuild -version
+          pod --version
+
+      - name: Apply temporary audio plugin diagnostics
+        script: python3 tool/apply_assets_audio_player_diagnostics.py
+
+      - flutter build ipa --release --no-pub
+
+      - name: Verify diagnostic archive artifacts
+        script: bash tool/verify_ios_diagnostic_artifacts.sh
 
     artifacts:
       - build/ios/ipa/*.ipa
-      - "build/ios/archive/*.xcarchive"
-      - "build/ios/**/*.dSYM/**"
-      - "/tmp/xcodebuild_logs/*.log"
-      - "ios/Podfile.lock"
+      - build/ios/archive/Runner.xcarchive
+      - build/ios/archive/Runner.app.dSYM.zip
+      - /tmp/xcodebuild_logs/*.log
+      - ios/Podfile.lock
