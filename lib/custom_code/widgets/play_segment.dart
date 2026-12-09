@@ -8,6 +8,7 @@ import '/custom_code/actions/index.dart'; // Imports custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
 import '/components/media_download_button.dart';
+import '/flutter_flow/audio_features.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -34,7 +35,7 @@ class PlaySegment extends StatefulWidget {
 }
 
 class _PlaySegmentState extends State<PlaySegment> {
-  final AudioPlayer _player = AudioPlayer();
+  late final AudioPlayer _player;
 
   bool _isLoading = true;
   bool _hasError = false;
@@ -49,6 +50,10 @@ class _PlaySegmentState extends State<PlaySegment> {
   @override
   void initState() {
     super.initState();
+    if (!audioFeaturesEnabled) {
+      return;
+    }
+    _player = AudioPlayer();
     _initPlayer();
   }
 
@@ -118,7 +123,9 @@ class _PlaySegmentState extends State<PlaySegment> {
 
   @override
   void dispose() {
-    _player.dispose();
+    if (audioFeaturesEnabled) {
+      _player.dispose();
+    }
     super.dispose();
   }
 
@@ -131,6 +138,13 @@ class _PlaySegmentState extends State<PlaySegment> {
 
   @override
   Widget build(BuildContext context) {
+    if (!audioFeaturesEnabled) {
+      return SizedBox(
+        width: widget.width,
+        height: widget.height,
+        child: const AudioTemporarilyDisabledNotice(),
+      );
+    }
     final segmentDurationMs = widget.endMs - widget.startMs;
 
     // ── Loading ────────────────────────────────────────────────────────────

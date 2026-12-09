@@ -8,6 +8,7 @@ import '/backend/schema/correction_item_record.dart';
 import '/backend/schema/feedback_session_record.dart';
 import '/backend/schema/routines_record.dart';
 import '/components/media_download_button.dart';
+import '/flutter_flow/audio_features.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 
@@ -107,6 +108,9 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
     try {
       await controller.initialize();
       await controller.setLooping(true);
+      if (!audioFeaturesEnabled) {
+        await controller.setVolume(0);
+      }
       controller.addListener(_onVideoChanged);
       if (mounted) setState(() {});
     } catch (error) {
@@ -995,23 +999,24 @@ class _DanzingVideoPlayerState extends State<DanzingVideoPlayer>
                 ],
               ),
             ),
-            IconButton(
-              onPressed: canControl
-                  ? () async {
-                      if (controller == null) return;
-                      await controller.setVolume(
-                        controller.value.volume == 0 ? 1 : 0,
-                      );
-                    }
-                  : null,
-              tooltip: controller?.value.volume == 0 ? 'Unmute' : 'Mute',
-              icon: Icon(
-                controller?.value.volume == 0
-                    ? Icons.volume_off_rounded
-                    : Icons.volume_up_rounded,
-                color: Colors.white70,
+            if (audioFeaturesEnabled)
+              IconButton(
+                onPressed: canControl
+                    ? () async {
+                        if (controller == null) return;
+                        await controller.setVolume(
+                          controller.value.volume == 0 ? 1 : 0,
+                        );
+                      }
+                    : null,
+                tooltip: controller?.value.volume == 0 ? 'Unmute' : 'Mute',
+                icon: Icon(
+                  controller?.value.volume == 0
+                      ? Icons.volume_off_rounded
+                      : Icons.volume_up_rounded,
+                  color: Colors.white70,
+                ),
               ),
-            ),
             OutlinedButton.icon(
               onPressed: _openCorrections,
               icon: const Icon(Icons.menu_book_rounded),

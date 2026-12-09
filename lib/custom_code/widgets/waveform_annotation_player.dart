@@ -26,6 +26,7 @@ import 'dart:async';
 import 'package:flutter/scheduler.dart'; // required for Ticker
 import 'package:just_audio/just_audio.dart';
 import '/components/media_download_button.dart';
+import '/flutter_flow/audio_features.dart';
 
 /// ---------------------------------------------------------------------
 /// Category palette — blue/purple family, each visually distinct.
@@ -122,7 +123,7 @@ class WaveformAnnotationPlayer extends StatefulWidget {
 
 class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
     with SingleTickerProviderStateMixin {
-  final AudioPlayer _player = AudioPlayer();
+  late final AudioPlayer _player;
   Duration _duration = Duration.zero;
   Duration _position = Duration.zero;
   bool _isPlaying = false;
@@ -130,7 +131,7 @@ class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
 
   // Smooth playhead: interpolate between position-stream updates using a
   // ticker so the line doesn't visibly "step" between ~200ms stream events.
-  late final Ticker _ticker;
+  Ticker? _ticker;
   DateTime _lastTick = DateTime.now();
 
   String? _expandedAnnotationId;
@@ -138,6 +139,10 @@ class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
   @override
   void initState() {
     super.initState();
+    if (!audioFeaturesEnabled) {
+      return;
+    }
+    _player = AudioPlayer();
     _init();
     _ticker = createTicker(_onTick)..start();
   }
@@ -172,8 +177,10 @@ class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
 
   @override
   void dispose() {
-    _ticker.dispose();
-    _player.dispose();
+    _ticker?.dispose();
+    if (audioFeaturesEnabled) {
+      _player.dispose();
+    }
     super.dispose();
   }
 
@@ -248,6 +255,13 @@ class _WaveformAnnotationPlayerState extends State<WaveformAnnotationPlayer>
 
   @override
   Widget build(BuildContext context) {
+    if (!audioFeaturesEnabled) {
+      return SizedBox(
+        width: widget.width,
+        height: widget.height,
+        child: const AudioTemporarilyDisabledNotice(),
+      );
+    }
     return SizedBox(
       width: widget.width,
       height: widget.height,

@@ -21,6 +21,7 @@ import 'package:assets_audio_player/assets_audio_player.dart';
 import 'package:flutter/material.dart';
 
 import '/components/media_download_button.dart';
+import '/flutter_flow/audio_features.dart';
 import '/flutter_flow/flutter_flow_util.dart' show routeObserver;
 import '/flutter_flow/audio_waveform_loader.dart';
 
@@ -67,7 +68,9 @@ class _FlutterFlowAudioPlayerState extends State<FlutterFlowAudioPlayer>
   @override
   void initState() {
     super.initState();
-    openPlayer();
+    if (audioFeaturesEnabled) {
+      openPlayer();
+    }
   }
 
   Future openPlayer() async {
@@ -97,6 +100,9 @@ class _FlutterFlowAudioPlayerState extends State<FlutterFlowAudioPlayer>
   @override
   void didUpdateWidget(FlutterFlowAudioPlayer old) {
     super.didUpdateWidget(old);
+    if (!audioFeaturesEnabled) {
+      return;
+    }
     final changed =
         old.audio.path != widget.audio.path ||
         old.audio.audioType != widget.audio.audioType;
@@ -178,8 +184,11 @@ class _FlutterFlowAudioPlayerState extends State<FlutterFlowAudioPlayer>
   );
 
   @override
-  Widget build(BuildContext context) =>
-      _assetsAudioPlayer!.builderRealtimePlayingInfos(
+  Widget build(BuildContext context) {
+    if (!audioFeaturesEnabled) {
+      return const AudioTemporarilyDisabledNotice();
+    }
+    return _assetsAudioPlayer!.builderRealtimePlayingInfos(
         builder: (context, infos) => PlayerBuilder.isPlaying(
           player: _assetsAudioPlayer!,
           builder: (context, isPlaying) {
@@ -299,6 +308,7 @@ class _FlutterFlowAudioPlayerState extends State<FlutterFlowAudioPlayer>
           },
         ),
       );
+  }
 }
 
 const List<double> _playbackSpeeds = [

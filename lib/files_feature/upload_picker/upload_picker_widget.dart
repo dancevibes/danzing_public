@@ -1,6 +1,7 @@
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/audio_features.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/index.dart';
@@ -177,7 +178,8 @@ class _UploadPickerWidgetState extends State<UploadPickerWidget> {
                           ),
                         ),
                       ),
-                      if (containerRoutinesRecord.isClass != true)
+                      if (audioFeaturesEnabled &&
+                          containerRoutinesRecord.isClass != true)
                         Flexible(
                           fit: FlexFit.loose,
                           flex: 1,
@@ -249,7 +251,8 @@ class _UploadPickerWidgetState extends State<UploadPickerWidget> {
                             ),
                           ),
                         ),
-                      if (containerRoutinesRecord.isClass != true)
+                      if (audioFeaturesEnabled &&
+                          containerRoutinesRecord.isClass != true)
                         Flexible(
                           fit: FlexFit.loose,
                           flex: 1,

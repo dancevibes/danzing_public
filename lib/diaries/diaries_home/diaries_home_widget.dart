@@ -8,6 +8,7 @@ import '/diaries/note_picker/note_picker_widget.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/audio_features.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
@@ -273,8 +274,13 @@ class _DiariesHomeWidgetState extends State<DiariesHomeWidget> {
                                     _model.dropDownValue ??= 'notes',
                                   ),
                                   options: List<String>.from(
-                                      ['notes', 'recordings']),
-                                  optionLabels: ['Notes', 'Recordings'],
+                                    audioFeaturesEnabled
+                                        ? ['notes', 'recordings']
+                                        : ['notes'],
+                                  ),
+                                  optionLabels: audioFeaturesEnabled
+                                      ? ['Notes', 'Recordings']
+                                      : ['Notes'],
                                   onChanged: (val) => safeSetState(
                                       () => _model.dropDownValue = val),
                                   width: 230.0,

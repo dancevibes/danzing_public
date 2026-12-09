@@ -23,10 +23,13 @@ workflows:
           xcodebuild -version
           pod --version
 
-      - name: Apply temporary audio plugin diagnostics
-        script: python3 tool/apply_assets_audio_player_diagnostics.py
+      - name: Disable audio features for iOS diagnostic build
+        script: python3 tool/disable_ios_audio_plugins.py
 
       - flutter build ipa --release --no-pub
+
+      - name: Verify audio plugins remain excluded
+        script: python3 tool/disable_ios_audio_plugins.py --check --check-pods
 
       - name: Verify diagnostic archive artifacts
         script: bash tool/verify_ios_diagnostic_artifacts.sh

@@ -16,6 +16,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import 'uploaded_file.dart';
 import 'platform_utils/platform_util.dart';
+import 'audio_features.dart';
 
 import '../main.dart';
 
@@ -395,6 +396,9 @@ Future<void> startAudioRecording(
   BuildContext context, {
   required AudioRecorder audioRecorder,
 }) async {
+  if (!audioFeaturesEnabled) {
+    return;
+  }
   if (await audioRecorder.hasPermission()) {
     final String path;
     final AudioEncoder encoder;
@@ -433,7 +437,7 @@ Future<void> stopAudioRecording({
   required String audioName,
   required Function(String?, FFUploadedFile) onRecordingComplete,
 }) async {
-  if (audioRecorder == null) {
+  if (!audioFeaturesEnabled || audioRecorder == null) {
     return;
   }
   final recordedPath = await audioRecorder.stop();

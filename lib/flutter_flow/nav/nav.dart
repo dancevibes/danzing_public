@@ -13,6 +13,7 @@ import '/backend/push_notifications/push_notifications_handler.dart'
     show PushNotificationsHandler;
 import '/main.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/audio_features.dart';
 import '/flutter_flow/lat_lng.dart';
 import '/flutter_flow/place.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -226,16 +227,18 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: UploadAudioWidget.routeName,
           path: UploadAudioWidget.routePath,
-          builder: (context, params) => UploadAudioWidget(
-            routineRef: params.getParam(
-              'routineRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['routines'],
-            ),
-            uploadSource: params.getParam(
-              'uploadSource',
-              ParamType.String,
+          builder: (context, params) => audioPageOrUnavailable(
+            UploadAudioWidget(
+              routineRef: params.getParam(
+                'routineRef',
+                ParamType.DocumentReference,
+                isList: false,
+                collectionNamePath: ['routines'],
+              ),
+              uploadSource: params.getParam(
+                'uploadSource',
+                ParamType.String,
+              ),
             ),
           ),
         ),
@@ -312,26 +315,28 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: AudioPlayerPageWidget.routeName,
           path: AudioPlayerPageWidget.routePath,
-          builder: (context, params) => AudioPlayerPageWidget(
-            routineRef: params.getParam(
-              'routineRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['routines'],
-            ),
-            audioURL: params.getParam(
-              'audioURL',
-              ParamType.String,
-            ),
-            audioName: params.getParam(
-              'audioName',
-              ParamType.String,
-            ),
-            fileRef: params.getParam(
-              'fileRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['files'],
+          builder: (context, params) => audioPageOrUnavailable(
+            AudioPlayerPageWidget(
+              routineRef: params.getParam(
+                'routineRef',
+                ParamType.DocumentReference,
+                isList: false,
+                collectionNamePath: ['routines'],
+              ),
+              audioURL: params.getParam(
+                'audioURL',
+                ParamType.String,
+              ),
+              audioName: params.getParam(
+                'audioName',
+                ParamType.String,
+              ),
+              fileRef: params.getParam(
+                'fileRef',
+                ParamType.DocumentReference,
+                isList: false,
+                collectionNamePath: ['files'],
+              ),
             ),
           ),
         ),
@@ -517,16 +522,18 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: UploadRecordingWidget.routeName,
           path: UploadRecordingWidget.routePath,
-          builder: (context, params) => UploadRecordingWidget(
-            routineRef: params.getParam(
-              'routineRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['routines'],
-            ),
-            uploadSource: params.getParam(
-              'uploadSource',
-              ParamType.String,
+          builder: (context, params) => audioPageOrUnavailable(
+            UploadRecordingWidget(
+              routineRef: params.getParam(
+                'routineRef',
+                ParamType.DocumentReference,
+                isList: false,
+                collectionNamePath: ['routines'],
+              ),
+              uploadSource: params.getParam(
+                'uploadSource',
+                ParamType.String,
+              ),
             ),
           ),
         ),
@@ -555,7 +562,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: RecordNotesWidget.routeName,
           path: RecordNotesWidget.routePath,
-          builder: (context, params) => RecordNotesWidget(),
+          builder: (context, params) =>
+              audioPageOrUnavailable(RecordNotesWidget()),
         ),
         FFRoute(
           name: RecordingPlayerWidget.routeName,
@@ -563,16 +571,18 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           asyncParams: {
             'noteRef': getDoc(['notes'], NotesRecord.fromSnapshot),
           },
-          builder: (context, params) => RecordingPlayerWidget(
-            noteRef: params.getParam(
-              'noteRef',
-              ParamType.Document,
-            ),
-            notesRef: params.getParam(
-              'notesRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['notes'],
+          builder: (context, params) => audioPageOrUnavailable(
+            RecordingPlayerWidget(
+              noteRef: params.getParam(
+                'noteRef',
+                ParamType.Document,
+              ),
+              notesRef: params.getParam(
+                'notesRef',
+                ParamType.DocumentReference,
+                isList: false,
+                collectionNamePath: ['notes'],
+              ),
             ),
           ),
         ),

@@ -1,6 +1,7 @@
 import '/diaries/write_notes/write_notes_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/audio_features.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/index.dart';
@@ -156,9 +157,10 @@ class _NotePickerWidgetState extends State<NotePickerWidget> {
                           ),
                         ),
                       ),
-                      Expanded(
-                        flex: 1,
-                        child: InkWell(
+                      if (audioFeaturesEnabled)
+                        Expanded(
+                          flex: 1,
+                          child: InkWell(
                           splashColor: Colors.transparent,
                           focusColor: Colors.transparent,
                           hoverColor: Colors.transparent,
