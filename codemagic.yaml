@@ -15,6 +15,9 @@ workflows:
         bundle_identifier: com.mycompany.danzing
 
     scripts:
+      - name: Capture source and workflow provenance
+        script: bash tool/record_ios_build_provenance.sh
+
       - flutter pub get
 
       - name: Record diagnostic toolchain versions
@@ -23,20 +26,43 @@ workflows:
           xcodebuild -version
           pod --version
 
+      - name: Preflight Xcode binary inspection tools
+        script: |
+          set -euo pipefail
+          bash tool/preflight_ios_binary_tools.sh 2>&1 | tee build/diagnostics/binary-toolchain-preflight.log
+
       - name: Disable audio features for iOS diagnostic build
-        script: python3 tool/disable_ios_audio_plugins.py
+        script: |
+          set -euo pipefail
+          mkdir -p build/diagnostics
+          python3 tool/disable_ios_audio_plugins.py \
+            --diagnostics-dir build/diagnostics/post-filter \
+            2>&1 | tee build/diagnostics/audio-filter.log
+          python3 tool/disable_ios_audio_plugins.py --check \
+            2>&1 | tee build/diagnostics/audio-filter-verification.log
 
       - flutter build ipa --release --no-pub
 
-      - name: Verify audio plugins remain excluded
-        script: python3 tool/disable_ios_audio_plugins.py --check --check-pods
-
-      - name: Verify diagnostic archive artifacts
-        script: bash tool/verify_ios_diagnostic_artifacts.sh
+      - name: Verify archive artifacts and compiled IPA
+        script: |
+          set -uo pipefail
+          archive_status=0
+          bash tool/verify_ios_diagnostic_artifacts.sh \
+            2>&1 | tee build/diagnostics/archive-verification.log || archive_status=$?
+          binary_status=0
+          python3 tool/verify_ios_audio_build.py \
+            --diagnostics-dir build/diagnostics \
+            2>&1 | tee build/diagnostics/audio-build-verification.log || binary_status=$?
+          if [[ "$archive_status" -ne 0 || "$binary_status" -ne 0 ]]; then
+            echo "Diagnostic verification failed (archive=$archive_status, binary=$binary_status)." >&2
+            exit 1
+          fi
 
     artifacts:
       - build/ios/ipa/*.ipa
       - build/ios/archive/Runner.xcarchive
       - build/ios/archive/Runner.app.dSYM.zip
+      - build/diagnostics/*
+      - build/diagnostics/**/*
       - /tmp/xcodebuild_logs/*.log
       - ios/Podfile.lock
