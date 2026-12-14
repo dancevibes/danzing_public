@@ -20,13 +20,20 @@ AUDIO_PLUGINS = {
     "just_waveform": "JustWaveformPlugin",
     "record_ios": "RecordIosPlugin",
 }
-ADDITIONAL_AUDIO_IDENTIFIERS = {"SwiftAssetsAudioPlayerPlugin"}
+ADDITIONAL_AUDIO_IDENTIFIERS = {
+    "SwiftAssetsAudioPlayerPlugin",
+    "SwiftAssetsAudioPlayerWebPlugin",
+}
 RETAINED_IOS_PLUGINS = {
     "cloud_firestore",
+    "firebase_auth",
+    "firebase_core",
     "firebase_messaging",
     "video_player_avfoundation",
 }
 RETAINED_IOS_PLUGIN_CLASSES = {
+    "FLTFirebaseAuthPlugin",
+    "FLTFirebaseCorePlugin",
     "FLTFirebaseFirestorePlugin",
     "FLTFirebaseMessagingPlugin",
     "FVPVideoPlayerPlugin",
@@ -122,7 +129,36 @@ def _validate_retained_registrations(registrant):
         )
 
 
-def update_project(project_root, check_only=False, check_pods=False, diagnostics_dir=None):
+def _write_diagnostics(diagnostics_dir, metadata_bytes, registrant_bytes):
+    diagnostics_dir.mkdir(parents=True, exist_ok=True)
+    _atomic_write(
+        diagnostics_dir / "flutter-plugins-dependencies.json",
+        metadata_bytes,
+    )
+    _atomic_write(
+        diagnostics_dir / "GeneratedPluginRegistrant.m",
+        registrant_bytes,
+    )
+    manifest = {
+        "excluded_ios_plugins": sorted(AUDIO_PLUGINS),
+        "retained_ios_plugins": sorted(RETAINED_IOS_PLUGINS),
+        "filtered_metadata_sha256": _sha256(metadata_bytes),
+        "filtered_registrant_sha256": _sha256(registrant_bytes),
+        "android_plugins_unchanged": True,
+    }
+    _atomic_write(
+        diagnostics_dir / "filter-manifest.json",
+        (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8"),
+    )
+
+
+def update_project(
+    project_root,
+    check_only=False,
+    check_pods=False,
+    diagnostics_dir=None,
+    ensure_filtered=False,
+):
     metadata_path = project_root / ".flutter-plugins-dependencies"
     registrant_path = project_root / "ios" / "Runner" / "GeneratedPluginRegistrant.m"
     metadata = _read_metadata(metadata_path)
@@ -132,15 +168,35 @@ def update_project(project_root, check_only=False, check_pods=False, diagnostics
 
     ios_plugins = metadata["plugins"]["ios"]
     present_audio_plugins = {plugin.get("name") for plugin in ios_plugins} & AUDIO_PLUGINS.keys()
+    registrant_references = _registrant_audio_references(registrant)
+    expected_audio_plugins = set(AUDIO_PLUGINS)
+    metadata_is_filtered = not present_audio_plugins
+    metadata_is_complete = present_audio_plugins == expected_audio_plugins
+    registrant_references = set(registrant_references)
+    registrant_is_filtered = not registrant_references
+    registrant_is_complete = registrant_references == expected_audio_plugins
+    already_filtered = ensure_filtered and metadata_is_filtered and registrant_is_filtered
+
+    if ensure_filtered and not (
+        (metadata_is_filtered or metadata_is_complete)
+        and (registrant_is_filtered or registrant_is_complete)
+    ):
+        raise RuntimeError(
+            "iOS audio metadata or registrant is partially filtered; refusing an ambiguous state."
+        )
+
     missing_audio_plugins = AUDIO_PLUGINS.keys() - present_audio_plugins
-    if missing_audio_plugins and not check_only:
+    if missing_audio_plugins and not check_only and not ensure_filtered:
         raise RuntimeError(
             "Expected all six targeted plugins in generated iOS metadata; missing: "
             + ", ".join(sorted(missing_audio_plugins))
         )
 
-    registrant_references = _registrant_audio_references(registrant)
-    if not check_only and set(registrant_references) != set(AUDIO_PLUGINS):
+    if (
+        not check_only
+        and not ensure_filtered
+        and registrant_references != expected_audio_plugins
+    ):
         missing_registrations = set(AUDIO_PLUGINS) - set(registrant_references)
         unexpected_references = set(registrant_references) - set(AUDIO_PLUGINS)
         details = []
@@ -155,7 +211,7 @@ def update_project(project_root, check_only=False, check_pods=False, diagnostics
         )
 
     _validate_retained_plugins(ios_plugins)
-    if check_only:
+    if check_only or already_filtered:
         _validate_retained_registrations(registrant)
 
     remaining = [
@@ -173,12 +229,26 @@ def update_project(project_root, check_only=False, check_pods=False, diagnostics
                 + ", ".join(registrant_references)
             )
         print("Verified: generated iOS plugin metadata and registrant exclude audio plugins.")
+    elif already_filtered:
+        if diagnostics_dir is not None:
+            _write_diagnostics(
+                diagnostics_dir,
+                metadata_path.read_bytes(),
+                registrant.encode("utf-8"),
+            )
+        print("Verified: iOS audio plugins are already excluded before CocoaPods integration.")
     else:
-        filtered_registrant = _filter_registrant(registrant)
+        filtered_registrant = (
+            _filter_registrant(registrant)
+            if registrant_is_complete
+            else registrant
+        )
         if _registrant_audio_references(filtered_registrant):
             raise RuntimeError("Audio plugin references remain in the generated iOS registrant.")
         _validate_retained_registrations(filtered_registrant)
-        metadata["plugins"]["ios"] = remaining
+        metadata["plugins"]["ios"] = (
+            remaining if metadata_is_complete else ios_plugins
+        )
         if metadata["plugins"].get("android") != original_android_plugins:
             raise RuntimeError("Android plugin metadata changed during iOS filtering.")
         expected_non_audio = [
@@ -194,26 +264,7 @@ def update_project(project_root, check_only=False, check_pods=False, diagnostics
         _atomic_write(registrant_path, registrant_bytes)
 
         if diagnostics_dir is not None:
-            diagnostics_dir.mkdir(parents=True, exist_ok=True)
-            _atomic_write(
-                diagnostics_dir / "flutter-plugins-dependencies.json",
-                metadata_bytes,
-            )
-            _atomic_write(
-                diagnostics_dir / "GeneratedPluginRegistrant.m",
-                registrant_bytes,
-            )
-            manifest = {
-                "excluded_ios_plugins": sorted(AUDIO_PLUGINS),
-                "retained_ios_plugins": sorted(RETAINED_IOS_PLUGINS),
-                "filtered_metadata_sha256": _sha256(metadata_bytes),
-                "filtered_registrant_sha256": _sha256(registrant_bytes),
-                "android_plugins_unchanged": True,
-            }
-            _atomic_write(
-                diagnostics_dir / "filter-manifest.json",
-                (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8"),
-            )
+            _write_diagnostics(diagnostics_dir, metadata_bytes, registrant_bytes)
 
         print("Excluded iOS audio plugins: " + ", ".join(sorted(AUDIO_PLUGINS)))
         print("Verified retained iOS plugins: " + ", ".join(sorted(RETAINED_IOS_PLUGINS)))
@@ -241,6 +292,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--check-pods", action="store_true")
+    parser.add_argument(
+        "--ensure",
+        action="store_true",
+        help="filter fresh plugin metadata or verify an already-filtered state",
+    )
     parser.add_argument("--diagnostics-dir", type=Path)
     parser.add_argument("--project-root", type=Path, default=Path.cwd())
     args = parser.parse_args()
@@ -250,6 +306,7 @@ def main():
             args.check,
             args.check_pods,
             args.diagnostics_dir.resolve() if args.diagnostics_dir else None,
+            args.ensure,
         )
     except (OSError, RuntimeError) as error:
         print(f"iOS audio plugin exclusion failed: {error}", file=sys.stderr)

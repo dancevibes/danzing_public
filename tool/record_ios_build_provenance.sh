@@ -22,7 +22,7 @@ if [[ -z "$branch" || -z "$workflow_id" ]]; then
   exit 1
 fi
 
-if ! git diff --quiet HEAD -- codemagic.yaml tool/disable_ios_audio_plugins.py \
+if ! git diff --quiet HEAD -- codemagic.yaml ios/Podfile tool/disable_ios_audio_plugins.py \
   tool/record_ios_build_provenance.sh tool/verify_ios_audio_build.py \
   tool/verify_ios_diagnostic_artifacts.sh tool/preflight_ios_binary_tools.sh \
   tool/tests/test_ios_audio_build_tools.py; then
@@ -44,7 +44,7 @@ fi
   printf 'xcode_version:\n'
   xcodebuild -version
   printf 'sha256:\n'
-  shasum -a 256 codemagic.yaml \
+  shasum -a 256 codemagic.yaml ios/Podfile \
     tool/disable_ios_audio_plugins.py \
     tool/preflight_ios_binary_tools.sh \
     tool/record_ios_build_provenance.sh \

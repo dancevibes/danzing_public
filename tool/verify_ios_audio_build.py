@@ -25,11 +25,31 @@ AUDIO_REGISTRATION_IDENTIFIERS = {
     *AUDIO_PLUGINS,
     *AUDIO_PLUGINS.values(),
     "SwiftAssetsAudioPlayerPlugin",
+    "SwiftAssetsAudioPlayerWebPlugin",
 }
 RETAINED_REGISTRANT_CLASSES = {
+    "FLTFirebaseAuthPlugin",
+    "FLTFirebaseCorePlugin",
     "FLTFirebaseFirestorePlugin",
     "FLTFirebaseMessagingPlugin",
     "FVPVideoPlayerPlugin",
+}
+RETAINED_IOS_PLUGINS = {
+    "cloud_firestore",
+    "firebase_auth",
+    "firebase_core",
+    "firebase_messaging",
+    "video_player_avfoundation",
+}
+NATIVE_AUDIO_PLUGIN_MARKERS = {
+    "AssetsAudioPlayerPlugin",
+    "SwiftAssetsAudioPlayerPlugin",
+    "AssetsAudioPlayerWebPlugin",
+    "SwiftAssetsAudioPlayerWebPlugin",
+    "AudioSessionPlugin",
+    "JustAudioPlugin",
+    "JustWaveformPlugin",
+    "RecordIosPlugin",
 }
 METHOD_SYMBOL_MARKERS = ("GeneratedPluginRegistrant", "registerWithRegistry")
 MIN_REGISTRATION_CALLS = len(RETAINED_REGISTRANT_CLASSES)
@@ -109,9 +129,7 @@ def _check_filtered_inputs(root, diagnostics_dir):
         filter_manifest.get("filtered_metadata_sha256") != _sha256(saved_metadata)
         or filter_manifest.get("filtered_registrant_sha256") != _sha256(saved_registrant)
         or filter_manifest.get("excluded_ios_plugins") != sorted(AUDIO_PLUGINS)
-        or filter_manifest.get("retained_ios_plugins") != sorted(
-            {"cloud_firestore", "firebase_messaging", "video_player_avfoundation"}
-        )
+        or filter_manifest.get("retained_ios_plugins") != sorted(RETAINED_IOS_PLUGINS)
         or filter_manifest.get("android_plugins_unchanged") is not True
     ):
         raise VerificationError("Post-filter snapshot does not match its filter manifest.")
@@ -147,12 +165,16 @@ def _check_filtered_inputs(root, diagnostics_dir):
         )
     if not RETAINED_REGISTRANT_CLASSES:
         raise VerificationError("Internal retained-plugin verification set is empty.")
-    if not {"cloud_firestore", "firebase_messaging", "video_player_avfoundation"} <= ios_names:
-        raise VerificationError(
-            "Firestore, Firebase Messaging, or video plugin is absent in iOS metadata."
-        )
-    if not {"cloud_firestore", "firebase_messaging", "video_player_android"} <= android_names:
-        raise VerificationError("Android Firebase or video plugin metadata is missing.")
+    if not RETAINED_IOS_PLUGINS <= ios_names:
+        raise VerificationError("A required Firebase or video iOS plugin is absent.")
+    if not {
+        "cloud_firestore",
+        "firebase_auth",
+        "firebase_core",
+        "firebase_messaging",
+        "video_player_android",
+    } <= android_names:
+        raise VerificationError("A required Firebase or video Android plugin is missing.")
 
     try:
         registrant = current_registrant.decode("utf-8")
@@ -191,9 +213,7 @@ def _check_filtered_inputs(root, diagnostics_dir):
         "post_filter_metadata_sha256": _sha256(current_metadata),
         "post_filter_registrant_sha256": _sha256(current_registrant),
         "audio_plugins_excluded": sorted(AUDIO_PLUGINS),
-        "retained_ios_plugins": sorted(
-            {"cloud_firestore", "firebase_messaging", "video_player_avfoundation"}
-        ),
+        "retained_ios_plugins": sorted(RETAINED_IOS_PLUGINS),
     }
 
 
@@ -338,10 +358,59 @@ def _inspect_registration_method(runner_binary, dsym_binary, diagnostics_dir):
     }
 
 
+def _inspect_native_audio_linkage(runner_binary, diagnostics_dir):
+    strings = _run(["strings", "-a", str(runner_binary)])
+    if not strings.strip():
+        raise VerificationError(
+            "INCONCLUSIVE: no native strings could be read from the IPA Runner executable."
+        )
+
+    audio_markers = sorted(
+        marker for marker in NATIVE_AUDIO_PLUGIN_MARKERS if marker in strings
+    )
+    if audio_markers:
+        raise VerificationError(
+            "Audio plugin native implementation markers remain in the IPA Runner executable: "
+            + ", ".join(audio_markers)
+        )
+
+    retained_markers = sorted(
+        marker for marker in RETAINED_REGISTRANT_CLASSES if marker in strings
+    )
+    if set(retained_markers) != RETAINED_REGISTRANT_CLASSES:
+        missing = RETAINED_REGISTRANT_CLASSES - set(retained_markers)
+        raise VerificationError(
+            "INCONCLUSIVE: native string scan could not confirm retained plugin classes: "
+            + ", ".join(sorted(missing))
+        )
+
+    diagnostics_dir.mkdir(parents=True, exist_ok=True)
+    report_path = diagnostics_dir / "Runner.native-linkage-scan.txt"
+    report_path.write_text(
+        "\n".join(
+            [
+                "binary=IPA Runner executable",
+                "result=passed",
+                "audio_plugin_native_markers=none",
+                "retained_native_plugin_classes=" + ",".join(retained_markers),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "native_audio_linkage_check": "passed",
+        "native_audio_markers_found": [],
+        "retained_native_plugin_classes": retained_markers,
+        "native_linkage_scan": str(report_path),
+    }
+
+
 def verify_build(root, diagnostics_dir):
     report = {
         "result": "failed",
         "binary_registration_check": "not_run",
+        "native_audio_linkage_check": "not_run",
         "verification_errors": [],
     }
 
@@ -352,6 +421,9 @@ def verify_build(root, diagnostics_dir):
         if check == "binary_registration":
             report["binary_registration_check"] = result
             report["binary_registration_error"] = message
+        elif check == "native_audio_linkage":
+            report["native_audio_linkage_check"] = result
+            report["native_audio_linkage_error"] = message
         report["verification_errors"].append(
             {"check": check, "result": result, "message": message}
         )
@@ -458,6 +530,10 @@ def verify_build(root, diagnostics_dir):
             report["ipa_path"] = str(ipa_paths[0])
             ipa_uuids = _macho_uuids(ipa_runner)
             report["ipa_macho_uuids"] = ipa_uuids
+            try:
+                report.update(_inspect_native_audio_linkage(ipa_runner, diagnostics_dir))
+            except (OSError, VerificationError) as error:
+                record_error("native_audio_linkage", error)
             if archive_uuids != ipa_uuids:
                 record_error(
                     "ipa_archive_identity",

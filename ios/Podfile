@@ -27,7 +27,42 @@ require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelpe
 
 flutter_ios_podfile_setup
 
+AUDIO_PLUGIN_POD_NAMES = %w[
+  assets_audio_player
+  assets_audio_player_web
+  audio_session
+  just_audio
+  just_waveform
+  record_ios
+].freeze
+
+REQUIRED_IOS_PLUGIN_POD_NAMES = %w[
+  cloud_firestore
+  firebase_auth
+  firebase_core
+  firebase_messaging
+  video_player_avfoundation
+].freeze
+
+def ensure_danzing_ios_audio_plugins_excluded
+  project_root = File.expand_path('..', __dir__)
+  filter_script = File.join(project_root, 'tool', 'disable_ios_audio_plugins.py')
+  diagnostics_dir = File.join(project_root, 'build', 'diagnostics', 'post-filter')
+  success = system(
+    'python3',
+    filter_script,
+    '--ensure',
+    '--project-root',
+    project_root,
+    '--diagnostics-dir',
+    diagnostics_dir
+  )
+  raise 'Failed to exclude iOS audio plugins before CocoaPods integration.' unless success
+end
+
 target 'Runner' do
+  ensure_danzing_ios_audio_plugins_excluded
+
   pod 'GoogleUtilities'
   use_frameworks! :linkage => :static
   use_modular_headers!
@@ -37,6 +72,19 @@ target 'Runner' do
 end
 
 post_install do |installer|
+  installed_pod_names = installer.pods_project.targets.map(&:name)
+  audio_pods = AUDIO_PLUGIN_POD_NAMES & installed_pod_names
+  unless audio_pods.empty?
+    raise "Audio plugin CocoaPods targets remain after filtering: #{audio_pods.join(', ')}"
+  end
+
+  missing_required_pods = REQUIRED_IOS_PLUGIN_POD_NAMES - installed_pod_names
+  unless missing_required_pods.empty?
+    raise "Required Firebase/video CocoaPods targets are missing: #{missing_required_pods.join(', ')}"
+  end
+
+  ensure_danzing_ios_audio_plugins_excluded
+
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
     target.build_configurations.each do |config|

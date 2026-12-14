@@ -22,6 +22,8 @@ def _registrant():
         )
     sections.extend(
         [
+            "#import <firebase_auth/FLTFirebaseAuthPlugin.h>",
+            "#import <firebase_core/FLTFirebaseCorePlugin.h>",
             "#import <cloud_firestore/FLTFirebaseFirestorePlugin.h>",
             "#import <firebase_messaging/FLTFirebaseMessagingPlugin.h>",
             "#import <video_player_avfoundation/FVPVideoPlayerPlugin.h>",
@@ -34,6 +36,8 @@ def _registrant():
         )
     sections.extend(
         [
+            '[FLTFirebaseAuthPlugin registerWithRegistrar:[registry registrarForPlugin:@"FLTFirebaseAuthPlugin"]];',
+            '[FLTFirebaseCorePlugin registerWithRegistrar:[registry registrarForPlugin:@"FLTFirebaseCorePlugin"]];',
             '[FLTFirebaseFirestorePlugin registerWithRegistrar:[registry registrarForPlugin:@"FLTFirebaseFirestorePlugin"]];',
             '[FLTFirebaseMessagingPlugin registerWithRegistrar:[registry registrarForPlugin:@"FLTFirebaseMessagingPlugin"]];',
             '[FVPVideoPlayerPlugin registerWithRegistrar:[registry registrarForPlugin:@"FVPVideoPlayerPlugin"]];',
@@ -54,6 +58,8 @@ def _metadata():
                 )
             ],
             "android": [
+                {"name": "firebase_auth", "path": "android/auth"},
+                {"name": "firebase_core", "path": "android/core"},
                 {"name": "cloud_firestore", "path": "android/firestore"},
                 {"name": "firebase_messaging", "path": "android/messaging"},
                 {"name": "video_player_android", "path": "android/video"},
@@ -99,6 +105,55 @@ class AudioPluginFilterTests(unittest.TestCase):
         )
         audio_filter.update_project(self.root, check_only=True, check_pods=True)
         build_verifier._check_filtered_inputs(self.root, self.root / "build" / "diagnostics")
+
+    def test_podfile_ensure_refilters_regenerated_metadata_and_is_idempotent(self):
+        diagnostics = self.root / "build" / "diagnostics" / "post-filter"
+        original_registrant = _registrant()
+
+        audio_filter.update_project(
+            self.root,
+            diagnostics_dir=diagnostics,
+            ensure_filtered=True,
+        )
+        audio_filter.update_project(
+            self.root,
+            diagnostics_dir=diagnostics,
+            ensure_filtered=True,
+        )
+
+        self.metadata_path.write_text(json.dumps(_metadata()), encoding="utf-8")
+        audio_filter.update_project(
+            self.root,
+            diagnostics_dir=diagnostics,
+            ensure_filtered=True,
+        )
+        self.registrant_path.write_text(original_registrant, encoding="utf-8")
+        audio_filter.update_project(
+            self.root,
+            diagnostics_dir=diagnostics,
+            ensure_filtered=True,
+        )
+
+        metadata = json.loads(self.metadata_path.read_text(encoding="utf-8"))
+        ios_names = {plugin["name"] for plugin in metadata["plugins"]["ios"]}
+        self.assertFalse(ios_names & audio_filter.AUDIO_PLUGINS.keys())
+        self.assertEqual(
+            metadata["plugins"]["android"],
+            _metadata()["plugins"]["android"],
+        )
+        audio_filter.update_project(self.root, check_only=True)
+
+    def test_podfile_ensure_fails_closed_on_partial_plugin_metadata(self):
+        metadata = _metadata()
+        metadata["plugins"]["ios"] = [
+            plugin
+            for plugin in metadata["plugins"]["ios"]
+            if plugin["name"] != "record_ios"
+        ]
+        self.metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+
+        with self.assertRaisesRegex(RuntimeError, "partially filtered"):
+            audio_filter.update_project(self.root, ensure_filtered=True)
 
     def test_filter_fails_closed_before_writing_if_registration_is_incomplete(self):
         original_registrant = self.registrant_path.read_text(encoding="utf-8")
@@ -160,10 +215,12 @@ class AudioPluginFilterTests(unittest.TestCase):
     def _disassembly(self, audio_reference=False):
         lines = [
             "+[GeneratedPluginRegistrant registerWithRegistry:]:",
-            "1000: bl 0x2000 <_objc_msgSend> ; _OBJC_CLASS_$_FLTFirebaseFirestorePlugin",
-            "1004: bl 0x2000 <_objc_msgSend> ; _OBJC_CLASS_$_FLTFirebaseMessagingPlugin",
-            "1008: bl 0x2000 <_objc_msgSend> ; _OBJC_CLASS_$_FVPVideoPlayerPlugin",
-            "100c: adrp x1, registerWithRegistrar:",
+            "0ffc: bl 0x2000 <_objc_msgSend> ; _OBJC_CLASS_$_FLTFirebaseAuthPlugin",
+            "1000: bl 0x2000 <_objc_msgSend> ; _OBJC_CLASS_$_FLTFirebaseCorePlugin",
+            "1004: bl 0x2000 <_objc_msgSend> ; _OBJC_CLASS_$_FLTFirebaseFirestorePlugin",
+            "1008: bl 0x2000 <_objc_msgSend> ; _OBJC_CLASS_$_FLTFirebaseMessagingPlugin",
+            "100c: bl 0x2000 <_objc_msgSend> ; _OBJC_CLASS_$_FVPVideoPlayerPlugin",
+            "1010: adrp x1, registerWithRegistrar:",
         ]
         if audio_reference:
             lines.append("1010: adrp x0, _OBJC_CLASS_$_AssetsAudioPlayerPlugin")
@@ -187,6 +244,42 @@ class AudioPluginFilterTests(unittest.TestCase):
         result = self._inspect_fake_method(self._disassembly())
 
         self.assertEqual(result["binary_registration_check"], "passed")
+
+    def test_native_linkage_check_rejects_audio_plugin_implementation_markers(self):
+        output = "\n".join(build_verifier.RETAINED_REGISTRANT_CLASSES)
+        output += "\nAssetsAudioPlayerPlugin\n"
+        with patch.object(build_verifier, "_run", return_value=output):
+            with self.assertRaisesRegex(
+                build_verifier.VerificationError,
+                "native implementation markers remain",
+            ):
+                build_verifier._inspect_native_audio_linkage(
+                    self.root / "Runner", self.root / "build" / "diagnostics"
+                )
+
+    def test_native_linkage_check_passes_with_core_classes_and_no_audio_markers(self):
+        output = "\n".join(build_verifier.RETAINED_REGISTRANT_CLASSES)
+        with patch.object(build_verifier, "_run", return_value=output):
+            report = build_verifier._inspect_native_audio_linkage(
+                self.root / "Runner", self.root / "build" / "diagnostics"
+            )
+
+        self.assertEqual(report["native_audio_linkage_check"], "passed")
+        self.assertFalse(report["native_audio_markers_found"])
+
+    def test_native_linkage_check_requires_retained_core_plugin_classes(self):
+        with patch.object(
+            build_verifier,
+            "_run",
+            return_value="FLTFirebaseAuthPlugin\nFLTFirebaseCorePlugin\n",
+        ):
+            with self.assertRaisesRegex(
+                build_verifier.VerificationError,
+                "could not confirm retained plugin classes",
+            ):
+                build_verifier._inspect_native_audio_linkage(
+                    self.root / "Runner", self.root / "build" / "diagnostics"
+                )
 
     def test_binary_method_check_fails_closed_on_audio_reference(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -317,11 +410,17 @@ class AudioPluginFilterTests(unittest.TestCase):
                         "_inspect_registration_method",
                         return_value={"binary_registration_check": "passed"},
                     ) as inspect_method:
-                        report = build_verifier.verify_build(
-                            self.root, self.root / "build" / "diagnostics"
-                        )
+                        with patch.object(
+                            build_verifier,
+                            "_inspect_native_audio_linkage",
+                            return_value={"native_audio_linkage_check": "passed"},
+                        ) as inspect_native:
+                            report = build_verifier.verify_build(
+                                self.root, self.root / "build" / "diagnostics"
+                            )
 
         inspect_method.assert_called_once()
+        inspect_native.assert_called_once()
         self.assertEqual(report["result"], "failed")
         self.assertEqual(report["binary_registration_check"], "passed")
         self.assertEqual(report["filtered_inputs_result"], "failed")
