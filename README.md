@@ -36,6 +36,7 @@ The goal was to build something specifically for dancers rather than adapt a gen
 - GitHub
 - GitHub Copilot
 - Codemagic
+- **NOTE**: the repo has been removed of all firebase or backend config files that would jeopardize the security of the app (API keys, security rules, etc.)
 
 ## My Contributions
 
