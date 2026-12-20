@@ -5,6 +5,7 @@ A mobile organizational app built around the needs of competitive dancers.
 ## Overview
 
 danZING helps competitive dancers organize routines, videos, corrections, rehearsal notes, and calendars in one place. I (Prisha Sasikumar, founder of DanceVibes) started developing it after experiencing how difficult it was to keep track of team updates and routine-specific information across multiple group chats on a competitive dance team.
+
 <img width="300" height="582" alt="home_page" src="https://github.com/user-attachments/assets/5692a809-1bc4-4e08-9099-1e4b68568deb" />
 
 The goal was to build something specifically for dancers rather than adapt a general sports team-management app.
