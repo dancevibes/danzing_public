@@ -5,7 +5,7 @@ A mobile organizational app built around the needs of competitive dancers.
 ## Overview
 
 danZING helps competitive dancers organize routines, videos, corrections, rehearsal notes, and calendars in one place. I started developing it after experiencing how difficult it was to keep track of team updates and routine-specific information across multiple group chats.
-<img width="796" height="1600" alt="home_page" src="https://github.com/user-attachments/assets/5692a809-1bc4-4e08-9099-1e4b68568deb" />
+<img width="300" height="582" alt="home_page" src="https://github.com/user-attachments/assets/5692a809-1bc4-4e08-9099-1e4b68568deb" />
 
 The goal was to build something specifically for dancers rather than adapt a general sports team-management app.
 
@@ -13,16 +13,16 @@ The goal was to build something specifically for dancers rather than adapt a gen
 
 - **Routines:** Organize information like costumes and concepts around individual and group routines
 - **File storage:** Keep relevant videos, music, and audio files organized
-<img width="792" height="1600" alt="file_storage" src="https://github.com/user-attachments/assets/e5d72b08-fe78-4d54-a429-067f70052baa" />
+<img width="300" height="582" alt="file_storage" src="https://github.com/user-attachments/assets/e5d72b08-fe78-4d54-a429-067f70052baa" />
 
 - **Corrections:** Track feedback and rehearsal information
-<img width="793" height="1600" alt="corrections_notetaking" src="https://github.com/user-attachments/assets/4cf040ef-a0ba-4f49-bb87-37477a727568" />
+<img width="300" height="582" alt="corrections_notetaking" src="https://github.com/user-attachments/assets/4cf040ef-a0ba-4f49-bb87-37477a727568" />
 
 - **Calendar:** Manage individual events like rehearsals and competitions
-<img width="792" height="1600" alt="calendar" src="https://github.com/user-attachments/assets/abdbf17a-0018-46fc-89ee-f4678a1da521" />
+<img width="300" height="582" alt="calendar" src="https://github.com/user-attachments/assets/abdbf17a-0018-46fc-89ee-f4678a1da521" />
 
 - **Team management:** Support different user roles and permissions
-<img width="864" height="1674" alt="team_management" src="https://github.com/user-attachments/assets/6c83a325-55d6-41bb-b518-2d7fba0a3a65" />
+<img width="300" height="582" alt="team_management" src="https://github.com/user-attachments/assets/6c83a325-55d6-41bb-b518-2d7fba0a3a65" />
 
 - **Comp Mode:** An additional competition-focused experience currently in development
 
